@@ -1,0 +1,50 @@
+# The pull-request title follows Conventional Commits, checked by the same script as the commit-msg hook. It runs on
+# the events ci.yml runs on and also when the title is edited, which changes the subject the squash merge writes
+# without a new commit. Its own workflow, so an edit reruns only this check: an edit-only run of ci.yml would replace
+# its gate's verdict with one that ran nothing else. A draft skips it, as ci.yml's jobs do, and ci.yml's gate fails a
+# draft, so the skip never passes for the ready pull request. On a merge group it checks the subject of every commit
+# the group adds, each a pull request's squashed title, since a ruleset that requires this check requires it there too.
+name: pull request title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  merge_group:
+    types: [checks_requested]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: title (Conventional Commits, no AI attribution)
+    if: github.event_name == 'merge_group' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: check the title
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: python3 tools/lint/commit_message.py --subject "${TITLE}"
+      - name: check the subject of each commit the merge group adds
+        if: github.event_name == 'merge_group'
+        env:
+          BASE: ${{ github.event.merge_group.base_sha }}
+        run: |
+          git log --format=%s "${BASE}..HEAD" > "$RUNNER_TEMP/subjects.txt"
+          test -s "$RUNNER_TEMP/subjects.txt"
+          failed=0
+          while IFS= read -r subject; do
+            python3 tools/lint/commit_message.py --subject "${subject}" || failed=1
+          done < "$RUNNER_TEMP/subjects.txt"
+          exit "${failed}"

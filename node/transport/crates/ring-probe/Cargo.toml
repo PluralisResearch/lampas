@@ -1,0 +1,28 @@
+[package]
+name = "pluralis-ring-probe"
+description = "The probe ring: one endpoint of the ring's transport, QUIC or TCP inside TLS, per ring box that sends a model's frames on every hop at its round time and records what each link carried."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ring-probe"
+path = "src/main.rs"
+
+[dependencies]
+pluralis-frame.workspace = true
+pluralis-transport.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+# why: the record and the go file are read and written from the probe's async code, so through tokio's file API
+tokio = { workspace = true, features = ["fs"] }
+
+[dev-dependencies]
+# why: the probe ring's test starts each probe as the launcher does, a child process whose ready line it reads
+tokio = { workspace = true, features = ["fs", "process"] }
+
+[lints]
+workspace = true

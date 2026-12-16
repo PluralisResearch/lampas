@@ -1,0 +1,6 @@
+#!/bin/sh
+# tools/check <lane> [--only STEP]... : the lane runner. The logic is tools/runner/check.py, run by the workspace's
+# interpreter after `uv sync --frozen`. Exit codes and the result format are documented there.
+set -eu
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+exec uv run --no-sync python "$here/runner/check.py" "$@"

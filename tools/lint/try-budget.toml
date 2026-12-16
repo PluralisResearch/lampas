@@ -1,0 +1,415 @@
+# The try budget (tools/lint/try_budget.py). A catch (a try with an except or except* handler, or a contextlib.suppress
+# call) is allowed in production code only in a module listed here for its package, and each package's count stays
+# within its budget. A catch needs one of three reasons: an enumerated recoverable condition at a boundary with a
+# designed handler, resource cleanup with no context manager to do it, or the process supervisor. A package missing
+# from this file has a budget of zero. Raising a budget is reviewed like any other gate change.
+
+[package."pluralis.cli"]
+budget = 132
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/dispatch.py"
+reason = "the command's entry point: a setup the check refuses or a provider that fails it, and a preregistration, a local git or a model's ring shape that reproduce refuses, becomes the command's one line and its exit code, before anything rents"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/accounts.py"
+reason = "the setup check at the user's own files and providers: no settings file is no settings; a vast key the API refuses and the vast CLI's own failure are each named; Google's token info that can't be reached or read leaves GCP unused with why"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/provider_cli.py"
+reason = "one call of a provider's CLI: a CLI that can't start, doesn't answer within its time bound, or replies past its size or nesting bound or with something that isn't the JSON asked for is a failed call, named by its bound or in the CLI's own words"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/down.py"
+reason = "`down` ends a run through the providers: a settings file the check refuses, a refusal before any box is reached, or a provider failure no release settled, is the command's one line and its exit status, and one provider's listing that fails is named and the others are still listed"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/runs.py"
+reason = "a run folder's process table and lock: a pid that has ended or that this user can't read names no process, a process that ends between its check and its signal is already stopped, and a lock another command holds is waited out or named"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/probe_verdict.py"
+reason = "a probe's record comes home from a rented box: one that can't be read, or holds a line the probe never writes, is read as why, and the verdict names that box's probe unjudged after any hop fault the other records place"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/path_findings.py"
+reason = "the stages' event records come home from rented boxes in archives: an archive or record that can't be read gets its own line, and a line that isn't an event is counted and named in its record's line, so a run's end says what it couldn't read and never raises past the teardown"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/loss_recovery.py"
+reason = "a part's box samples come home from rented boxes in an archive: an archive that can't be read within the record's bounds is read as why, which the part's record and the run's log keep while its line stays plain, and a line that doesn't decode, as a stop's KILL can cut the last, holds no connection"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/ring_probe.py"
+reason = "the operator's interrupt in the launcher's thread sets the stop the probe ring's and the stage setup's threads share before it goes on, so their waits end and the teardown follows at once"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/ring_session.py"
+reason = "a session's operator commands on a kept ring: the local git that bundles the commit failing or running past the placement's deadline is a refusal before any step; a step refused, a provider call that failed or the operator's signal ends the setup with the ring left up and the command that ends it said; a refusal or a provider failure is reported in one line with its exit status"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/part_resume.py"
+reason = "a resumed part's held records, which an earlier part's tail wrote, and the operator's workload: a line that isn't JSON naming its request, or a file or archive that can't be read, is the part's one-line refusal before its gate, naming the file and the line"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/part_pull.py"
+reason = "a running part's minute pull: an archive and its stamps copied from the tail and proven against its manifest, unpacked onto this machine's disk, which a full disk, a refused archive or a corrupt stamps file can fail, is reported as that pull's failure and asked again at the next tick"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/ring_run.py"
+reason = "the cross-box ring's operator command: a refusal before any step, or a provider failure the teardown could not settle, is reported in one line with its exit status, the local git that bundles the commit failing or running past the placement's deadline among the refusals"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/launcher.py"
+reason = "the laptop's answers to the tail's stage asks: an ask or a manifest the tail wrote that doesn't decode, and a stage that never wrote its ready line or can't take its manifest, are each that ask's refusal written back to the tail, so the driver ends its run naming why rather than waiting out its bound; a box whose owner, read at a stage's start, delivery, stop or replay, is another's is that stage's reason in the answer, its stage left running there; a record's packing for the tail that the rental's deadline, the launcher's stop or this disk cuts is that record's reason in the close's answer, its archive removed"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/ring_teardown.py"
+reason = "the cross-box ring's teardown: a box whose owner the provider cannot show is left unreached, as another owner's is, and a vast CLI that can't be found, or a release that refuses before any destroy, leaves every box of the ring unreleased, each named"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/probe.py"
+reason = "the box's half of ring placement, at the box's own ports, the public internet and a burst's connection: a port another process holds is one the step cannot use, a trace the box cannot fetch is an egress nobody showed, and a burst whose connection closes, fails or goes silent, a keep-warm noop's error included, ends at each end's frames so far, which that end still prints"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/route.py"
+reason = "the box's half of ring placement's trace, at the box's routing table: a target the kernel has no route to is a trace with no source address, and its reason the trace's error, which the ring launcher then refuses"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/origin.py"
+reason = "the IP-to-ASN bulk whois over the public internet: a query that fails leaves every address without an origin AS, by name, so the host check keeps those candidates out instead of crashing before its record"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/gcp_boxes.py"
+reason = "the seed's GCP reads before any rent: a failed read is a refusal, since nothing exists yet to release; a create whose answer is lost, settled from the run's listing; a disk label GCP refuses, the created box's id kept so the host check destroys it; a rule change the provider fails, named as left so the release still writes its record; and a guard read that fails keeps the box out, so its release follows"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/messages.py"
+reason = "a candidate box's output is untrusted bytes; a message msgspec refuses, malformed or breaking its contract, becomes the reader's named refusal"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/records.py"
+reason = "a run's ownership log is bytes on the disk; a line before the last that msgspec refuses becomes the log's named refusal, since no interrupted append leaves one"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/cloud.py"
+reason = "the seed's AWS reads before any rent: a failed read is a refusal, since nothing exists yet to release; a launch whose answer is lost, settled from the run's listing; a group drop the provider fails, named as left so the release still writes its record; and a cloud whose account the environment refuses, which a release leaves unreached while it releases the other providers' boxes; a trace or a provider call that fails while a step admits this machine's address to the run's cloud rules is said in one line and the step goes on, so it still reaches every other box; and each cloud's rule writes run whatever another cloud's call did, their failures raised together once all were tried"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/areas.py"
+reason = "a user's plan before anything rents: vast's listing, the AS lookup or a cloud's price read that fails or is refused is the plan's one failed line, exit 1, with nothing rented"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/fleet.py"
+reason = "a release reaches every provider the run rented on; one whose listing fails is named as left and the others' boxes are still destroyed, so one provider's lapsed login ends no other provider's boxes late; and a pick vast refuses as gone is replaced from the step's own read when vast's offers can't be read again, since that read planned the set"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/command.py"
+reason = "the ring placement command: a refusal before acting, or a provider failure no step settled, reported in one line with its exit status"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/hunt.py"
+reason = "the seed's hunt for a named machine, at the provider's offer search: a search that fails is that look's reason for the machine, said and recorded, and the next look asks again, since a search rents nothing and the hunt's own bound ends it"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/trace.py"
+reason = "a placement's trace record is bytes on the disk an older tool or a hand may have written: one that doesn't decode strictly or holds a string that is no address becomes a refusal naming the record instead of a traceback, and one that Reading refuses joins the ring launcher's other refusals with what to do next"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/placement/sweep.py"
+reason = "the lost run sweep's command: a refusal before acting, or a provider failure, reported in one line with its exit status"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/up.py"
+reason = "up's run: the local git that names the commit, and a model with no ring of its own, are refused before anything rents; so is a file the seed's words name, a listing or its origins, that doesn't read as the seed reads it, in up's and reproduce's last checks; the serving driver's endpoint file comes home from the tail, untrusted, and one that doesn't read gives no port"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/prereg.py"
+reason = "a preregistration: the operator's file, which may be missing, unreadable or not a preregistration, and each workload it names, which may be missing, each refused in one line before anything rents"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/record.py"
+reason = "a preregistration's record: a part's records that ended short, which a rented box wrote and which may not read, recorded as none with the reason"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/published.py"
+reason = "a published record's fetch from the store over HTTP before anything rents: a 429, a 5xx or a failed connection is retried within the fetch's bound, and any other answer that isn't the bytes is the command's one failed line"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/reproduce.py"
+reason = "reproduce's run: an earlier run's records of a part that don't resume it, which a rented box wrote, read before anything rents, so the part runs whole; a stop while a part runs, which records the part stopped before the teardown and goes on; and a part's records that don't read as a report, which end the run with the part ended short"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/run_steps.py"
+reason = "a run command's shared steps: the operator's ^C or SIGTERM, a placement record that doesn't read or this machine's disk failing ends the placement, and every candidate is released however it ends short of a ring; once anything is set up the teardown runs however the setup or the command's work ends, a stop, a refused step, a provider call or this machine's disk among the causes; and a teardown that can't hold the placement or whose provider call fails leaves the run to `down`, named in the closing line; and a placement record that doesn't read or a disk that refuses the history line costs the next plan that placement's measurements, never the run"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/serve_loop.py"
+reason = "the tail's round records and event lines come home from a rented box, untrusted, and a line that doesn't decode as a round record or a session's event counts nothing in the footer's rate or the chat's toolbar"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/chat_stream.py"
+reason = "the chat's turn crosses the tunnel to a rented box's endpoint: a connection the tunnel refuses or drops is the turn's one failed line, never retried, a socket the turn closed meanwhile refuses Ctrl-C's shutdown, and a line or an error body that doesn't decode, from an untrusted box, ends the turn by name"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/chat.py"
+reason = "the chat's drawing: a terminal whose writes fail once it closes under the run ends the chat with one line while the ring serves on; prompt_toolkit ends its prompt at Ctrl-D and at the chat's end with an exception each; and a prompt that ended meanwhile has closed the loop the chat's end would close it on"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/chat_terminal.py"
+reason = "the terminal the chat holds: one that closes under the run, or goes to another job, fails its reads and settings, which ends the chat with one line while the ring serves on, and a closed one has no settings to give back; tcgetpgrp refuses with ENOTTY a terminal that isn't this process's controlling one, which job control doesn't reach"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/costs.py"
+reason = "the tail's event lines and each box's fetch record come home from rented boxes, untrusted, and a line that isn't an admitted request's or a fetch's event prices nothing"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/lines.py"
+reason = "a terminal or pipe that closed under a command fails its write, and `written` says the stream no longer takes lines instead of raising, so its lines go to the other streams alone and a closed terminal never ends a run or a release; a log that refuses a write, as on a full disk, leaves the terminal alone taking lines, so no line skips the teardown after it"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/awake.py"
+reason = "the sleep inhibitor is another program, which may not be installed, and one that doesn't end when asked is killed"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/tunnel.py"
+reason = "the local port the endpoint is offered on may be taken, refuses until ssh has bound it, and a tunnel that doesn't end when asked is killed"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/mailbox.py"
+reason = "the tail's half of the stage asks: an answer the laptop wrote that doesn't decode is the run's refusal by name, and an archive of a stage's record that tarfile's data filter refuses, or a full disk, leaves that stage's record named as never copied rather than half unpacked"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/provision.py"
+reason = "renting the box: a create whose answer is lost may still have made the instance, so the listing settles it; a run folder another command holds refuses this one before it acts"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/pack.py"
+reason = "a kept box's exec pack: a pack from the box with a member that would leave out/ is refused by name and kept whole"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/vast.py"
+reason = "the vast CLI and its API, a remote boundary: a call past its deadline or answering without JSON becomes a failed call, and in a destroy a failed listing keeps every box to the next look and a box's failed call that box alone, its failure the reason the box is left once the looks end, so every teardown writes its record"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/coalesce.py"
+reason = "one read shared by the threads that ask at once: the read's error, as its result does, answers every call it covers and wakes the next, then goes on as raised"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/box.py"
+reason = "the rented box over ssh, a remote boundary: an ssh or scp call past its deadline becomes its exit status"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/deadline.py"
+reason = "a process read within a wait (`communicated`, which `Wait.run` and uvx's lookup use): a look that finds it still running looks again while the wait lasts, and the wait's end or stop, the operator's in a pool's worker among them, kills its session, which no signal from the terminal reaches, and reaps it"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/stage_history.py"
+reason = "a remote stage's event record is copied back from a box, untrusted bytes; a line msgspec refuses as the events envelope becomes the stage's refusal by its line number"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/udp_probe.py"
+reason = "the UDP probe's socket on this machine, at the public internet: a socket error sending to a box's public port or reading its echo, as from a firewall here or a route gone, is that box's named probe failure in its host check"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/tcp_probe.py"
+reason = "the TCP probe's connection from this machine to a box's public port across the internet: a refused, reset or timed-out try is that box's named probe failure in its host check, and the next try runs"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/rental.py"
+reason = "the lane result and the checkpoint record a rented box wrote are untrusted bytes; bytes that are not JSON are a missing result, and a record that is not XML a missing measurement, each named by the result check"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/nsight.py"
+reason = "Nsight Compute and Nsight Systems, external tools that run the workload: a tool past its bound, or whose step is interrupted, is killed with every process it started, and what it printed stays in the step's log"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/aws.py"
+reason = "the AWS CLI and its API: a call that hangs, exits nonzero or answers with something that is not JSON is a named failed call, and a destroy that meets one says why its box is left, so the release goes on to write its record"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/gcp.py"
+reason = "gcloud and the Compute Engine API: a call that hangs, exits nonzero or answers with something that is not JSON is a named failed call, a destroy that meets one says why its box is left so the release goes on to write its record, a failed delete is settled by the listings after it, and a termination time GCP writes that is no instant reads as none, so the host check keeps the box out"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/gcp_prices.py"
+reason = "the Cloud Billing Catalog over the public internet: a page that fails or doesn't read is a named failed read, which the seed refuses before any rent and gpu-run reads again; and the price file this machine kept, which, missing or unreadable, is no record"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/gcp_capacity.py"
+reason = "Compute Engine's capacity advisor over the public internet: a token gcloud can't print, or a zone's request that fails or doesn't read, leaves that zone without advice, named in one line, and it ranks after every advised zone by price, so a failed read never stops a rental"
+
+[[package."pluralis.cli".module]]
+path = "cli/src/pluralis/cli/public_address.py"
+reason = "the operator's address from the egress trace, outside input refused when it is no IPv4 address, a trace whose process a failed call's wait ended naming none; and its admission again after a call to a cloud box fails, where a trace or provider write that fails is said in one line and the failed call's step goes on to ask its box again"
+
+[package."pluralis.contracts"]
+budget = 3
+
+[[package."pluralis.contracts".module]]
+path = "contracts/src/pluralis/contracts/canonical.py"
+reason = "a peer's bytes are untrusted input; msgspec's DecodeError becomes the contract's named refusal"
+
+[[package."pluralis.contracts".module]]
+path = "contracts/src/pluralis/contracts/manifest.py"
+reason = "a TLS host and a direct address are untrusted input; ipaddress's ValueError becomes manifest_invalid with its detail"
+
+[[package."pluralis.contracts".module]]
+path = "contracts/src/pluralis/contracts/chat.py"
+reason = "a client's chat request is untrusted input; msgspec's ValidationError and DecodeError become the request's named refusal with the path at fault"
+
+[package."pluralis.engine"]
+budget = 23
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/control.py"
+reason = "a launcher's go file is outside input; msgspec's DecodeError and UnicodeDecodeError become the held stage's named refusal, go_mismatch"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/plugins/checkpoint.py"
+reason = "torch's allocators: CUDA's refusal to pin a file's read buffers makes the load read fewer files at once, and a device with no memory for a file's tensors becomes that file's named refusal; a worker's failure of any kind stops the load's queue at once and propagates unchanged, as a TaskGroup cancels its other tasks at the first failure"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/plugins/safetensors.py"
+reason = "a checkpoint file is untrusted bytes until its digest matches; a byte that is not UTF-8, json's syntax error and a value the strict reading refuses become the file's named refusal"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/frames/links.py"
+reason = "the bridge's TimeoutError at a wait's deadline is the designed poll, so a link thread sees the stop signal; its TransportError is the link's close, which ends the thread; a peer's frame the contracts or the codec refuse becomes stage.frame.refused and closes the link"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/fetch.py"
+reason = "the stage fetch: a lock another fetch or writer holds is the designed answer to a lock taken without waiting, and a folder another fetch holds is a refusal before any request"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/fetch_http.py"
+reason = "the stage fetch's two HTTP sources: a range or a body a source fails, by status, timeout or connection, becomes that source's reason, and the range goes to the next source or its file is missed; a socket already closed when the deadline shuts them all is skipped"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/__main__.py"
+reason = "the process supervisor turns any failure into one engine.process.failed event and exit status 1"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/coordinator/chat_api.py"
+reason = "a client's request is untrusted input: each named refusal (the decoder's, the rendering's, the endpoint's checks and its own) becomes its OpenAI error body, a body that doesn't arrive in time becomes 408, a client that goes before its body gets nothing, a keep-alive tick is the designed wait, and the coordinator's stop ends a stream with its error event"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/coordinator/http.py"
+reason = "the process supervisor's channel for the HTTP server: an exception the app lets escape, which uvicorn would answer with a 500 and keep serving, goes to the fatal channel that fails the node"
+
+[[package."pluralis.engine".module]]
+path = "node/engine/src/pluralis/engine/plugins/chat_template.py"
+reason = "a vendored chat template refuses a conversation it can't render through raise_exception, a jinja2 TemplateError with the template's fixed message, which becomes the request's named refusal"
+
+[package."pluralis.telemetry"]
+budget = 0
+
+[package."pluralis.transport"]
+budget = 0
+
+[package."pluralis.testing"]
+budget = 51
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/fixtures.py"
+reason = "the shared test fixtures' port claim: a slot another test process locked is passed over, and a port that can't be bound on every address is counted as held"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/plugin.py"
+reason = "the lane table and the registry are files a pull request edits; a malformed one becomes a pytest usage error"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/stage_process.py"
+reason = "a stage process that outlives its stop bound is killed, so no process outlives the test that started it"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/gpu_run.py"
+reason = "the gpu lane's operator command: a provider failure or a refusal while the box runs still ends in the teardown, a provider failure while destroy fetches a kept box's results stops a box the command started, and the command reports a refusal or an unsettled provider failure in one line with its exit status"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/profiling/width_gate.py"
+reason = "the width gate's measure ends a run that outlives its bound, an export that fails or a report of a range that names no frame in one line"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/profiling/width_verdict.py"
+reason = "a stage's width records come home from a rented box: one the gate cannot judge (missing, unreadable, of another stage or commit, or short of the protocol's cells and frames) is refused in one line with no verdict"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/devbox.py"
+reason = "the development box: a provider failure or a refusal while a kept box starts still ends in its destroy"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/fetch.py"
+reason = "the checkpoint fetch reports every pinned file its downloads left out in one line with its exit status"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/warm_up.py"
+reason = "a stage process that ends or hangs during its start fails the warm-up's write to its stdin, a link's open or close or the stop's wait, which becomes StageStartError with its exit status and its record's reasons; the command reports a stage whose start failed in one line with its exit status; a stage's record folder that exists, made before or at the same moment by another command, fails its claim, which refuses the command before any stage starts"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/fetch_worker.py"
+reason = "the Hugging Face Hub, a remote boundary: an HTTP, request or file error that huggingface_hub raises after its retries, or a read, lock or move of a file that fails, names the file it left out"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/weights_manifest.py"
+reason = "a weights manifest read back from a box or the object store is untrusted bytes; msgspec's DecodeError becomes the manifest's named refusal"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/links.py"
+reason = "a links file is bytes handed to a box; msgspec's DecodeError becomes the file's named refusal, whose message never holds a link, and a signature date the calendar refuses becomes the link's"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/transfers.py"
+reason = "the weights store over the network, a remote boundary: a socket, TLS or protocol failure becomes a TransferError naming the link's method and key and the error's class, never the URL, an address that refuses a connection or whose attempt times out leaves the next address to try, as socket.create_connection does, and a socket already closed when the client stops refuses its shutdown, with nothing left to end"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/repackage.py"
+reason = "an upstream pickle is untrusted bytes, so the restricted loader's refusal becomes the repackage's named one, and a refusal is reported in one line with exit status 2 before any file is written"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/publish.py"
+reason = "the publisher's commands: a store's refusal or failure names the object and the publish goes on to the others, a manifest, multipart plan, links file or folder refused before any request is reported in one line with exit status 2, and a `sign` that fails after its first request in one line with exit status 1, naming each upload it started"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/codec_state.py"
+reason = "the codec state's commands: a model with no pinned state, a stage outside it, a store or key the environment lacks, a links file refused or lacking a file's link, an existing links file and a folder another fetch holds are reported in one line with exit status 2 before any request"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/r2_put.py"
+reason = "the records upload's command: a store's refusal or failure names the object and the upload goes on to the others, a store or key the environment lacks, a folder that is none and a chosen file it won't put, a link among them, are reported in one line with exit status 2 before any request, and a list the disk refuses in one line with exit status 1"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/multipart.py"
+reason = "a multipart plan is bytes from the box; msgspec's DecodeError becomes the plan's named refusal, by the place of its fault and never by a value the plan holds"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/fetch_folder.py"
+reason = "a checkpoint folder's .partial, every file opened through a descriptor: a .partial or lock another task or fetch made first is opened as it is"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/fidelity.py"
+reason = "a stage's frame digest record is copied back from a box, untrusted bytes; a line that is not JSON becomes the record's refusal by its line number"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/gcp_rental.py"
+reason = "a GCP rental for the box group: a read before the rent that fails is a refusal, since nothing exists to release; a region the billing catalog prices no spot box in is passed over; a create's failure is settled by the VMs listed under its labels; a read of a box's state between polls that fails leaves the wait to its deadline; and a firewall rule left once its VM is gone is named with the command that deletes it"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/renters.py"
+reason = "vast's renter for the box group: an invoice the provider cannot give after the destroy is recorded unread"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/ring_replay.py"
+reason = "the tail's replay past REPLAY_S is the replay's designed end, its child killed and reaped and its status 124, as a remote replay's wait ends at its deadline"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/stage_replay.py"
+reason = "a replayed stage's answer that never comes and a link that closes are the replay's two designed ends of a wait, each counted as an input the stage never answered; the coordinator's stop, once a differing plan closes the tail's links, is the designed end of the tail's requests, its result still written"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/output_checks.py"
+reason = "a model's output is the input under check: bytes that aren't UTF-8 become the output's flag at its token instead of ending the session's checks"
+
+[[package."pluralis.testing".module]]
+path = "tools/testing/src/pluralis/testing/tool_calls.py"
+reason = "a model's tool calls are the input under check: a block the template's parser refuses and arguments that aren't JSON each become the output's flag at its block instead of ending the session's checks"

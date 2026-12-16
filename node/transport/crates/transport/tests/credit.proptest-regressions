@@ -1,0 +1,10 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+#
+# A decode frame sent before the first grant, with a credit snapshot that read the limit before the started count,
+# showed `limit: 0, sent: 1` when the grant and the frame's start fell between the snapshot's two reads.
+cc 096b25e14e78e6a1d2329bca030d7941bad74bc754c8c0c67d0c1828b4636167 # shrinks to decode_window = 1, prefill_window = 2, steps = [Send(Decode), Receive, Receive, Receive, Consume(Decode), Consume(Prefill), Receive, Consume(Decode), Consume(Prefill), Consume(Prefill), Receive, Send(Prefill), Send(Decode), Receive]

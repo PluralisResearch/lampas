@@ -1,0 +1,68 @@
+{
+ "inputs": {
+  "seed.json#terms": "89e70749b68ea3d54dc348e26d3ad005376c13f862ec35b46b83d989f3710f0c",
+  "seed.json#c1": "a132c7edcbd11e8ddac9242e1ee46e218e7f546849fb388db80ec10a1525ec64",
+  "seed.json#c2": "c88d18d9d27d39e60c53fbe5353d63dad5529e0ce94187476651a2d75e0e3a8d",
+  "seed.json#c3": "2f28b81f4073358b07d35c2663ec1954dec1a9c48cc6b838146df15aec9c804e",
+  "check.json#terms": "fa34afb8eff471e2659d9163d33200c447512a400f54af510c88a49432b3c1e1",
+  "check.json#c1": "6902193631fb06a3e12489b54462a4a4dc4529994437be8a96e4769a78587c9d",
+  "check.json#c2": "f27c63592942d0ec3a14d16f300c8515f1907f5dda43f782133b11217e6a0b70",
+  "check.json#c3": "5c5a9eef3f5ebb07537568a20add9c1ffe7ffba48ffd1569c97cc55d75543875",
+  "probe.json#terms": "d38f5fd751145a1806177a97869baf8f2a0c4f6cc3d68cb08643a0aa515c38aa",
+  "probe.json#c1": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "probe.json#c2": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "probe.json#c3": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "probe.json#c1>c2": "2b2889bb7ea379f79938818af890ecb4800cd8e3ba1ac05de00895483be6cb3b",
+  "probe.json#c2>c1": "cced9fc99401a0af7236a81cec4d1ee7f882bf8e59f32f7f51f410c54e0cd4ec"
+ },
+ "problems": [],
+ "frame_bytes": 197225,
+ "period_s": 0.5,
+ "frames": 30,
+ "edges": [
+  {
+   "src": "c1",
+   "dst": "c2",
+   "connected": true,
+   "sent": 30,
+   "logged": 30,
+   "frames": 26,
+   "read_ms_p50": 2.45,
+   "read_ms_p95": 2.79,
+   "mbit_s_p50": 642.9,
+   "problem": null,
+   "mean_delivery_ms": 2.478,
+   "slowest_delivery_ms": 3.0
+  },
+  {
+   "src": "c2",
+   "dst": "c3",
+   "connected": false,
+   "sent": 0,
+   "sender_error": "ECONNREFUSED",
+   "logged": 0,
+   "frames": 0,
+   "read_ms_p50": null,
+   "read_ms_p95": null,
+   "mbit_s_p50": null,
+   "problem": "the sender never connected: ECONNREFUSED"
+  },
+  {
+   "src": "c3",
+   "dst": "c1",
+   "connected": null,
+   "sent": null,
+   "logged": null,
+   "frames": null,
+   "read_ms_p50": null,
+   "read_ms_p95": null,
+   "mbit_s_p50": null,
+   "problem": "the sender was refused: the command exited 255"
+  }
+ ],
+ "copies": {
+  "c1": 0,
+  "c2": 0,
+  "c3": 0
+ }
+}

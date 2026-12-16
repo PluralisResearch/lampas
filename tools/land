@@ -1,0 +1,7 @@
+#!/bin/sh
+# tools/land N: land pull request N on its checks: wait for CI, run the gpu lane and require the review where they
+# apply, enqueue the head, wait for the merge, prove the squash and remove the worktree and branch. Run it from the
+# repository root, under `op run` when the change may need the gpu lane. The logic and its usage are
+# pluralis.testing.land, run by the workspace's interpreter after `uv sync --frozen`.
+set -eu
+exec uv run --no-sync python -m pluralis.testing.land "$@"

@@ -1,0 +1,18 @@
+{
+ "head": {
+  "name": "c9",
+  "instance_id": "gcp:europe-west10-b:1124359189157145233",
+  "host_id": null,
+  "machine_id": null,
+  "public_ip": "11.100.6.44",
+  "location": "europe-west10-b, DE"
+ },
+ "tail": {
+  "name": "c11",
+  "instance_id": 62397556,
+  "host_id": 687675,
+  "machine_id": 154407,
+  "public_ip": "11.100.5.210",
+  "location": "Poland, PL"
+ }
+}

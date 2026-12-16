@@ -1,0 +1,92 @@
+{
+  "lans": [
+    {
+      "exchange": "LONAP",
+      "prefix": "5.57.80.0/22",
+      "registry": "RIPE NCC",
+      "handle": "5.57.80.0 - 5.57.83.255",
+      "netname": "LONAP-PEERING",
+      "read_utc": "2026-11-25T11:24:37Z"
+    },
+    {
+      "exchange": "DE-CIX Frankfurt",
+      "prefix": "80.81.192.0/21",
+      "registry": "RIPE NCC",
+      "handle": "80.81.192.0 - 80.81.199.255",
+      "netname": "DE-CIX-FRA-IXP",
+      "read_utc": "2026-11-25T11:24:39Z"
+    },
+    {
+      "exchange": "AMS-IX",
+      "prefix": "80.249.208.0/22",
+      "registry": "RIPE NCC",
+      "handle": "80.249.208.0 - 80.249.211.255",
+      "netname": "NL-AMSIX-PEERINGLAN1",
+      "read_utc": "2026-11-25T11:24:38Z"
+    },
+    {
+      "exchange": "Open Peering",
+      "prefix": "82.150.157.0/24",
+      "registry": "RIPE NCC",
+      "handle": "82.150.157.0 - 82.150.157.255",
+      "netname": "NL-OPEN-PEERING",
+      "read_utc": "2026-11-25T11:24:40Z"
+    },
+    {
+      "exchange": "Open Peering",
+      "prefix": "82.150.158.0/24",
+      "registry": "RIPE NCC",
+      "handle": "82.150.158.0 - 82.150.158.255",
+      "netname": "NL-OPEN-PEERING",
+      "read_utc": "2026-11-25T11:24:40Z"
+    },
+    {
+      "exchange": "NIX.CZ",
+      "prefix": "91.210.16.0/22",
+      "registry": "RIPE NCC",
+      "handle": "91.210.16.0 - 91.210.19.255",
+      "netname": "NIXCZ-PEERING-NET",
+      "read_utc": "2026-11-25T11:24:35Z"
+    },
+    {
+      "exchange": "Peering.cz",
+      "prefix": "185.0.20.0/23",
+      "registry": "RIPE NCC",
+      "handle": "185.0.20.0 - 185.0.21.255",
+      "netname": "PEERING-CZ",
+      "read_utc": "2026-11-25T11:24:41Z"
+    },
+    {
+      "exchange": "DE-CIX Leipzig",
+      "prefix": "185.1.245.0/24",
+      "registry": "RIPE NCC",
+      "handle": "185.1.245.0 - 185.1.245.255",
+      "netname": "DE-CIX-LEJ-IXP-IPv4",
+      "read_utc": "2026-11-25T11:24:35Z"
+    },
+    {
+      "exchange": "SIX.SK",
+      "prefix": "192.108.148.0/24",
+      "registry": "RIPE NCC",
+      "handle": "192.108.148.0 - 192.108.148.255",
+      "netname": "SIX-BACKBONE",
+      "read_utc": "2026-11-25T11:24:36Z"
+    },
+    {
+      "exchange": "VIX",
+      "prefix": "193.203.0.0/23",
+      "registry": "RIPE NCC",
+      "handle": "193.203.0.0 - 193.203.1.255",
+      "netname": "VIX",
+      "read_utc": "2026-11-25T11:24:37Z"
+    },
+    {
+      "exchange": "DE-CIX Dallas",
+      "prefix": "206.53.202.0/24",
+      "registry": "ARIN",
+      "handle": "NET-206-53-202-0-1",
+      "netname": "DE-CIX-DFW-IXP-IPV4",
+      "read_utc": "2026-11-25T11:24:41Z"
+    }
+  ]
+}

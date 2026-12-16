@@ -1,0 +1,1 @@
+{"samples_ms": [9.7, 9.8], "failures": ["ECONNREFUSED"], "warmup_ms": [10.2], "warmup_failures": [], "requested": 3, "loadavg": [0.21, 0.3, 0.25]}

@@ -1,0 +1,222 @@
+{
+  "$defs": {
+    "ChatCompletionChunk": {
+      "description": "One server-sent event of a streamed completion; the usage chunk, last before the end, has no choice.",
+      "properties": {
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/ChunkChoice"
+          },
+          "type": "array"
+        },
+        "created": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "object": {
+          "enum": [
+            "chat.completion.chunk"
+          ]
+        },
+        "pluralis": {
+          "$ref": "#/$defs/ChunkExtension"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Usage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "object",
+        "created",
+        "model",
+        "choices",
+        "pluralis"
+      ],
+      "title": "ChatCompletionChunk",
+      "type": "object"
+    },
+    "ChunkChoice": {
+      "description": "A chunk's one choice: its delta, and the finish reason on the last.",
+      "properties": {
+        "delta": {
+          "$ref": "#/$defs/Delta"
+        },
+        "finish_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "length",
+                "stop"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "index": {
+          "type": "integer"
+        },
+        "logprobs": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "index",
+        "delta",
+        "finish_reason",
+        "logprobs"
+      ],
+      "title": "ChunkChoice",
+      "type": "object"
+    },
+    "ChunkExtension": {
+      "description": "A chunk's extension: the session on the first chunk, with the prompt's ids when asked; the offset and count of\n    a delivery's committed tokens on each delivery's chunk, with their ids when asked.",
+      "properties": {
+        "offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prompt_token_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "token_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "token_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [],
+      "title": "ChunkExtension",
+      "type": "object"
+    },
+    "Delta": {
+      "description": "What one chunk adds: the role, on the first chunk alone, the answer's text and the reasoning's text.",
+      "properties": {
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reasoning_content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "assistant"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [],
+      "title": "Delta",
+      "type": "object"
+    },
+    "Usage": {
+      "description": "The prompt's tokens and the committed tokens, the stop token included, as the rate counts them.",
+      "properties": {
+        "completion_tokens": {
+          "type": "integer"
+        },
+        "prompt_tokens": {
+          "type": "integer"
+        },
+        "total_tokens": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt_tokens",
+        "completion_tokens",
+        "total_tokens"
+      ],
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ChatCompletionChunk"
+}

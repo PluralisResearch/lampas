@@ -1,0 +1,16 @@
+Start (ns),Duration (ns),CorrId,GrdX,GrdY,GrdZ,BlkX,BlkY,BlkZ,Reg/Trd,StcSMem (B),DymSMem (B),Bytes (B),Throughput (B/s),SrcMemKd,DstMemKd,Device,Ctx,GreenCtx,Strm,Name
+35281314,768,130857,3,1,1,128,1,1,16,0,0,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"
+563456256,704,739904,1,1,1,128,1,1,22,0,0,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"
+563462560,288,739916,,,,,,,,,,8,27777776,Pageable,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+565177611,1024,741784,1,1,1,256,1,1,30,44,0,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void at_cuda_detail::cub::detail::reduce::DeviceReduceSingleTileKernel<at_cuda_detail::cub::detail::reduce::policy_hub<int, unsigned long long, cuda::std::__4::plus<void>>::Policy1000, thrust::THRUST_300001_SM_750_800_860_900_1000_1200_NS::transform_iterator<at::native::<unnamed>::NonZeroOp<bool>, const bool *, thrust::THRUST_300001_SM_750_800_860_900_1000_1200_NS::use_default, thrust::THRUST_300001_SM_750_800_860_900_1000_1200_NS::use_default>, int *, unsigned long long, cuda::std::__4::plus<void>, int, int, cuda::std::__4::__identity>(T2, T3, T4, T5, T6, T8)"
+589081288,384,769637,,,,,,,,,,2048,5333331968,Device,Pageable,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+589119048,736,769650,1,1,1,128,1,1,22,0,0,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"
+589126504,256,769662,,,,,,,,,,8,31250000,Pageable,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+614779183,384,799383,,,,,,,,,,2048,5333331968,Device,Pageable,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+614815727,704,799396,1,1,1,128,1,1,22,0,0,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"
+614822095,288,799408,,,,,,,,,,8,27777776,Pageable,Device,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Host-to-Device]
+640528886,384,829129,,,,,,,,,,2048,5333331968,Device,Pageable,NVIDIA GeForce RTX 5090 (0),1,,7,[CUDA memcpy Device-to-Host]
+1309736926,640,1600845,1,1,1,128,1,1,16,0,0,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"
+1309756222,18080,1600854,8,1,1,128,1,1,128,0,82048,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,fp8_gemm_kernel__kernel
+1309775550,640,1600864,1,1,1,128,1,1,16,0,0,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"
+1309778654,17951,1600873,8,1,1,128,1,1,128,0,82048,,,,,NVIDIA GeForce RTX 5090 (0),1,,7,fp8_gemm_kernel__kernel

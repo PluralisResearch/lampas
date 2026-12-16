@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 220" width="832" height="220" role="img" aria-label="A frame reaching DeepSeek V4 Pro&#x27;s tail, not to scale. A 14 B prefix and a header of about 1.2 KB, with the plan and 10 stage stamps, come before 344 KB of activations, one row for the current token and five for the drafts. Each stamp records arrival, start and departure on one stage&#x27;s clock.">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14px; fill: #B4BDC8 }
+.k { font-size: 11.5px; font-weight: 600; letter-spacing: .07em; fill: #95A1AE }
+.i { fill: #E7EAF0 }
+.b { font-weight: 600; fill: #E7EAF0 }
+.n { font-size: 13px; fill: #95A1AE }
+.m { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; fill: #95A1AE }
+.c { text-anchor: middle }
+.e { text-anchor: end }
+.kb { fill: #9CC1E6 }
+.kg { fill: #E6C567 }
+.card { fill: #151B24; stroke: #3D4858 }
+.halo { fill: none; stroke: #1F3D5C; stroke-width: 8; stroke-linecap: round }
+.hop { fill: none; stroke: #9CC1E6; stroke-width: 1.8 }
+.back { fill: none; stroke: #9CC1E6; stroke-width: 1.5; stroke-dasharray: 3 3.5 }
+.lead { fill: none; stroke: #566274 }
+.on { fill: #2B2513; stroke: #D4AF37; stroke-width: 1.2 }
+.new { fill: #14212F; stroke: #7FA6CC; stroke-width: 1.2 }
+.gone { fill: none; stroke: #7A8794; stroke-width: 1.2; stroke-dasharray: 4 3 }
+.drop { fill: none; stroke: #7A8794; stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round }
+.halfrtt { fill: #7FA6CC }
+.comp { fill: #6CA8E8 }
+.oncomp { fill: #0D1117 }
+.span { fill: #1F3D5C }
+.tick { fill: #2C3D50 }
+.paper { fill: #0D1117 }
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8L10 5L0 9.2L2.4 5z" fill="#9CC1E6"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8L10 5L0 9.2L2.4 5z" fill="#95A1AE"/></marker>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#14212F"/><path d="M1 0V4" stroke="#7FA6CC" stroke-width="1.4"/></pattern>
+</defs>
+<rect width="832" height="220" class="paper"/>
+<rect x="1" y="66" width="56" height="40" rx="5" class="card"/>
+<text x="29" y="91" class="c">prefix</text>
+<rect x="65" y="66" width="80" height="40" rx="5" class="card"/>
+<text x="105" y="91" class="c">plan</text>
+<rect x="151" y="66" width="20.4" height="40" rx="4" class="card" style="stroke:#6CA8E8;stroke-width:2.4"/>
+<rect x="176.4" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="201.8" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="227.2" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="252.6" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="278" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="303.4" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="328.8" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="354.2" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="379.6" y="66" width="20.4" height="40" rx="4" class="card"/>
+<rect x="422" y="66" width="63" height="40" rx="5" class="on"/>
+<text x="453.5" y="91" class="i c">x<tspan dy="4" font-size="10.5">n</tspan></text>
+<rect x="490.4" y="66" width="63" height="40" rx="5" class="new"/>
+<text x="521.9" y="91" class="i c">d<tspan dy="4" font-size="10.5">1</tspan></text>
+<rect x="558.8" y="66" width="63" height="40" rx="5" class="new"/>
+<text x="590.3" y="91" class="i c">d<tspan dy="4" font-size="10.5">2</tspan></text>
+<rect x="627.2" y="66" width="63" height="40" rx="5" class="new"/>
+<text x="658.7" y="91" class="i c">d<tspan dy="4" font-size="10.5">3</tspan></text>
+<rect x="695.6" y="66" width="63" height="40" rx="5" class="new"/>
+<text x="727.1" y="91" class="i c">d<tspan dy="4" font-size="10.5">4</tspan></text>
+<rect x="764" y="66" width="63" height="40" rx="5" class="new"/>
+<text x="795.5" y="91" class="i c">d<tspan dy="4" font-size="10.5">5</tspan></text>
+<path d="M65 58V52H400V58" class="lead"/>
+<path d="M422 58V52H827V58" class="lead"/>
+<text x="232.5" y="20" class="b c">header, about 1.2 KB</text>
+<text x="232.5" y="40" class="n c">the plan and 10 stamps, one per stage passed</text>
+<text x="624.5" y="20" class="b c">payload, 344 KB</text>
+<text x="624.5" y="40" class="n c">6 rows × 4 streams × 7,168 values in bf16</text>
+<text x="29" y="124" class="n c">14 B</text>
+<path d="M151 110L190 156" class="lead"/>
+<path d="M171.4 110L640 156" class="lead"/>
+<rect x="190" y="160" width="160" height="26" rx="0" class="span"/>
+<rect x="350" y="160" width="290" height="26" rx="0" class="comp"/>
+<path d="M150 190H680" class="lead"/>
+<path d="M190 186V195" class="lead"/>
+<text x="190" y="211" class="m c">arrival_us</text>
+<path d="M350 186V195" class="lead"/>
+<text x="350" y="211" class="m c">started_us</text>
+<path d="M640 186V195" class="lead"/>
+<text x="640" y="211" class="m c">departure_us</text>
+<text x="270" y="178" class="i c">queue wait</text>
+<text x="495" y="178" class="oncomp c">compute and send</text>
+<text x="140" y="194" class="n e">stage&#x27;s clock</text>
+<text x="827" y="211" class="n e">not to scale</text>
+</svg>

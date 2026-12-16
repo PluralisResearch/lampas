@@ -1,0 +1,153 @@
+# The lane table. tools/check runs a lane by its kind; the test kit's pytest plugin derives the --run-<lane> flag and
+# each test file's lane from `paths`; the registry refuses an assertion that names a lane missing here. A test file
+# belongs to the lane whose paths contain it, and to the unit lane when no lane's paths do. A lane with `unsupported`
+# reports that outcome, with the text as its reason, until its runner exists. `env` is the environment every test of a
+# lane needs: the plugin sets each variable the caller has not set before any test runs, so a replay gets it too.
+#
+# `inputs` are the data and configuration a lane reads that no import shows: files its tests open by path, Rust sources
+# behind the transport's compiled module, processes started by module name. `tools/check select` chooses a lane when a
+# change touches a file under its paths, one of its inputs, a repository module its tests import, transitively, which
+# it computes from the tests at selection time (tools/runner/import_graph.py) and never reads from here, or a data file
+# inside a workspace member beside the Python its tests run or import, such as a golden by a test or a package's JSON.
+# A data file the lane opens by path from elsewhere still needs its input here. A pattern is a repository path, a file
+# or a folder, or `**/` and a file name pattern for a file of that name in any folder.
+
+[unit]
+kind = "pytest"
+summary = "pure functions and their properties, on every commit"
+budget_s = 30
+# why: the operator commands, the review skill's scripts and the tests' recorded data, which its tests run, load or
+# read by path
+inputs = ["tools/gpu-setup", "tools/warm-kernels", "tools/fetch-checkpoint",
+  "tools/gpu-build-requirements.txt", "tools/review-bar.toml", ".claude/skills/review/scripts",
+  "tools/testing/tests/data", "cli/tests/data"]
+
+[contracts]
+kind = "pytest"
+summary = "the message formats and the assertion registry, on every commit"
+paths = ["contracts/tests"]
+budget_s = 30
+# why: the goldens, the schemas, the registry and the glossary and knob files its tests read
+inputs = ["contracts"]
+
+[lint]
+kind = "lint"
+summary = "every static gate, then the proofs that each gate fails on a planted violation"
+paths = ["tests/lint"]
+# why: every Python file is the static gates' input, and these are their configuration, the hard checks and the
+# scripts the proofs run by path
+inputs = ["**/*.py", "tools/lint", "tools/scaffold", "tools/new", ".claude", ".pre-commit-config.yaml", "ruff.toml",
+  "pyrightconfig.json", ".importlinter", ".coveragerc", "CONTRIBUTING.md"]
+
+[rust]
+kind = "cargo"
+summary = "rustfmt, clippy, nextest, rustdoc, cargo deny, cargo machete and cargo vet over the workspace"
+# why: the Rust sources and the test data the crates read, the probe's records its reader's tests share among them,
+# each cargo gate's configuration, which rustfmt and clippy also read from any folder above a source file, and the
+# registry the lane's verdict joins its tests to
+inputs = ["node/transport", "contracts/goldens", "contracts/schemas", "tests/fuzz",
+  "cli/tests/placement/probe_records", "**/clippy.toml", "**/.clippy.toml", "**/rustfmt.toml",
+  "**/.rustfmt.toml", "contracts/assertions.toml"]
+
+[ring]
+kind = "pytest"
+summary = "three stage processes on the CPU started from a manifest, against a one-process reference"
+paths = ["tests/ring"]
+# why: the stages run as processes started by module name, over the transport's compiled module, against the vendored
+# oracle, which the reference loads by path; CI's parts of the lane are cut by the seconds its tests took
+inputs = ["node", "contracts", "tools/testing/src", "tools/testing/vendor", "tools/durations"]
+
+[network]
+kind = "cargo"
+summary = "the transport adapters over localhost, real sockets and a peer process: memory, TCP and Iroh"
+paths = ["node/transport/tests"]
+# why: the plan's ring and network inputs, the nextest profile that names the network suite among them, and the
+# probe's committed records, whose shape the probe ring's cases hold their own records to
+inputs = ["node", "contracts", "tools/testing/src", "tools/testing/vendor", "tests/ring",
+  "cli/tests/placement/probe_records"]
+
+[fuzz]
+kind = "pytest"
+summary = "the parsers against saved corpora: the frame decoder's corpus here; the cargo fuzz targets join in phase 2"
+paths = ["tests/fuzz"]
+# why: the Rust replay of the corpus, its nextest profile and the cargo gates' configuration, with the goldens the
+# corpus is written from, and the registry the lane's verdict joins its tests to; the Python replay's decoder and
+# builders come from its tests' imports
+inputs = ["node/transport", "contracts/goldens", "contracts/schemas", "**/clippy.toml", "**/.clippy.toml",
+  "**/rustfmt.toml", "**/.rustfmt.toml", "contracts/assertions.toml"]
+
+[clis]
+kind = "pytest"
+summary = "each argument list the rental tools build, on the real gcloud, AWS CLI, vast CLI, ssh and scp, with no key"
+paths = ["tools/testing/tests/clis"]
+# why: the stand-ins its cases run, which their fixtures write out by path or start by module name, the module the
+# gpu-run stand-in imports, and the vast CLI's pinned closure, which the lane's CI job installs and its cases read
+inputs = ["tools/testing/tests/conftest.py", "tools/testing/tests/stand_in.py", "tools/testing/tests/gcp_stand_in.py",
+  "tools/testing/tests/aws_stand_in.py", "cli/tests/placement/stand_in.py",
+  "tools/testing/src/pluralis/testing/fixtures.py", "tools/testing/src/pluralis/testing/vast_parser.py",
+  "tools/testing/src/pluralis/testing/ssh_stand_in.py",
+  "tools/nightly/vast-requirements.txt"]
+
+# The probe behind emulated NATs in Linux network namespaces. Root builds them, itself or through sudo that asks for no
+# password, and every probe runs in its namespace as the caller, so the netns job in rust.yml runs it on GitHub's
+# runner. A Linux box or container can too when its root holds CAP_SYS_ADMIN, which `ip netns add` needs, and
+# CAP_NET_ADMIN (a privileged container has both), with ip, sysctl, nft, conntrack, wg, setpriv and traceroute
+# installed; without root it reports unsupported, and on any other system "not run: network namespaces need Linux".
+# Its first step builds the release probe command for the target CARGO_BUILD_TARGET names, the job's static
+# x86_64-unknown-linux-musl build, so the suite runs the binary placement copies to a box.
+[netns]
+kind = "pytest"
+summary = "the probe behind emulated NATs in Linux network namespaces, on GitHub's runner"
+paths = ["tools/testing/tests/netns"]
+# why: the probe command its first step builds, and placement's route tool, which its tests run by path in each box's
+# namespace
+inputs = ["node/transport", "cli/src/pluralis/cli/placement/route.py"]
+# why: the folder each test keeps its decoded reports in, as the run's evidence (pluralis.testing.netns.RECORDS_ENV)
+env = { NETNS_RECORDS = "out/netns" }
+
+# On a machine where torch sees no CUDA device (a Mac, the Linux mirror, CI's hosted runners) the gpu lane runs
+# nothing and reports unsupported, "not run: no CUDA device"; `box run` runs it on a rented box.
+[gpu]
+kind = "pytest"
+summary = "the kernels, the tiny model and the three-stage ring on one GPU, run on a rented box"
+paths = ["node/engine/tests/gpu"]
+# why: the engine, its vendored kernels loaded by name, the transport behind its compiled module, the contracts
+# package, which engine modules loaded by name import where no test's import shows it, and the vendored oracle; the
+# test kit's modules come from its tests' imports. The lane reads no golden, schema or other data file of contracts/.
+# It reads the registry, and the lint lane checks that join from source on the CPU (REGISTRY-5 and REGISTRY-6), so a
+# registry change doesn't rent a box. The transport's entries leave out the workspace's gate files (rustfmt's,
+# clippy's, nextest's, cargo deny's and cargo vet's), which no build of the module reads, so editing one doesn't rent a
+# box either; the manifests and the lock are in `[select].every`.
+inputs = ["node/engine", "node/transport/crates", "node/transport/fuzz", "node/transport/src", "node/transport/tests",
+  "node/transport/vendor", "node/transport/README.md", "contracts/src", "tools/testing/vendor"]
+# why: cuBLAS is deterministic only with a fixed workspace, set before a process makes its first cuBLAS call; under
+# deterministic algorithms torch refuses a cuBLAS call without it
+env = { CUBLAS_WORKSPACE_CONFIG = ":4096:8" }
+
+[bench]
+kind = "operator"
+summary = "the rates on rented rings with paired statistics, run by an operator outside CI"
+unsupported = "phase 5 adds this lane; an operator runs it on rented rings, never CI"
+
+[e2e]
+kind = "operator"
+summary = "the end-to-end rungs on rented rings, run by an operator outside CI"
+unsupported = "phase 5 adds this lane; an operator runs it on rented rings, never CI"
+
+# How `tools/check select` chooses the lanes a change runs (tools/runner/selection.py). In shadow mode, the one mode for
+# now, every lane runs and the selection records in <out>/selection.json the lanes it would have skipped. Live mode,
+# which skips them behind a green full run within 26 hours on an ancestor of the base, is a reviewed change of its own
+# once the shadow week shows no skipped lane that failed. `always` names the lanes every change runs; a change to a
+# path `every` names, or to a module the `machinery` files import when they load, runs every lane; a change to a path
+# no lane's paths, inputs, imports or nearby Python name runs every lane too, unless `docs` names it; and a lane whose
+# tests import a repository module no file holds runs, as after a change deletes one.
+[select]
+mode = "shadow"
+always = ["unit", "contracts", "lint"]
+every = ["uv.lock", "**/Cargo.lock", "**/Cargo.toml", "**/rust-toolchain.toml", "**/rust-toolchain",
+  ".python-version", ".github/workflows", "tools/lanes.toml", "tools/check", "tools/runner", "pytest.ini",
+  "**/pyproject.toml"]
+# why: every lane runs through the lane runner, and every pytest session loads the test kit's plugin
+machinery = ["tools/runner/check.py", "tools/testing/src/pluralis/testing/plugin.py"]
+# why: the figures are the SVGs the Markdown pages show, which no test, tool or workflow reads
+docs = ["**/*.md", "LICENSE", "NOTICE", "docs/figures"]

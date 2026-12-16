@@ -1,0 +1,99 @@
+{
+ "inputs": {
+  "seed.json#terms": "89e70749b68ea3d54dc348e26d3ad005376c13f862ec35b46b83d989f3710f0c",
+  "seed.json#c1": "a132c7edcbd11e8ddac9242e1ee46e218e7f546849fb388db80ec10a1525ec64",
+  "seed.json#c2": "c88d18d9d27d39e60c53fbe5353d63dad5529e0ce94187476651a2d75e0e3a8d",
+  "seed.json#c3": "2f28b81f4073358b07d35c2663ec1954dec1a9c48cc6b838146df15aec9c804e"
+ },
+ "problems": [],
+ "trace_url": "https://1.1.1.1/cdn-cgi/trace",
+ "hosts": [
+  {
+   "name": "c1",
+   "instance_id": 7001,
+   "public_ip": "192.31.196.1",
+   "ssh": true,
+   "egress_ip": "192.31.196.1",
+   "egress_loc": "XX",
+   "colo": "YUL",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA GeForce RTX 3060, 12288 MiB",
+   "nproc": 16,
+   "loadavg": [
+    0.21,
+    0.3,
+    0.25
+   ],
+   "probe_port": 40000,
+   "burst_port": 40001,
+   "problems": [],
+   "origin": {
+    "asn": 64496,
+    "prefix": "192.31.196.0/24",
+    "country": "XX",
+    "registry": "other",
+    "name": "EXAMPLE-C1 - Example Network c1, XX"
+   }
+  },
+  {
+   "name": "c2",
+   "instance_id": 7002,
+   "public_ip": "192.52.193.1",
+   "ssh": true,
+   "egress_ip": "192.52.193.1",
+   "egress_loc": "XX",
+   "colo": "YUL",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA GeForce RTX 3060, 12288 MiB",
+   "nproc": 16,
+   "loadavg": [
+    0.21,
+    0.3,
+    0.25
+   ],
+   "probe_port": 40000,
+   "burst_port": 40001,
+   "problems": [],
+   "origin": {
+    "asn": 64497,
+    "prefix": "192.52.193.0/24",
+    "country": "XX",
+    "registry": "other",
+    "name": "EXAMPLE-C2 - Example Network c2, XX"
+   }
+  },
+  {
+   "name": "c3",
+   "instance_id": 7003,
+   "public_ip": "192.175.48.1",
+   "ssh": true,
+   "egress_ip": "192.175.48.1",
+   "egress_loc": "XX",
+   "colo": "YUL",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA GeForce RTX 3060, 12288 MiB",
+   "nproc": 16,
+   "loadavg": [
+    0.21,
+    0.3,
+    0.25
+   ],
+   "probe_port": 40000,
+   "burst_port": 40001,
+   "problems": [],
+   "origin": {
+    "asn": 64498,
+    "prefix": "192.175.48.0/24",
+    "country": "XX",
+    "registry": "other",
+    "name": "EXAMPLE-C3 - Example Network c3, XX"
+   }
+  }
+ ]
+}

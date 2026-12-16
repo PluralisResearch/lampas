@@ -1,0 +1,131 @@
+# The x86 CPU families a vast offer's cpu_name can name, each with whether its cores have avx512_bf16, read by
+# pluralis.cli.cpu_families. A `pattern` is a Python regular expression searched in the name once it is lowercased,
+# with "(r)", "(tm)", the registered and trade mark signs dropped and each run of spaces made one. The first family
+# whose pattern matches names the CPU, so a narrower family sits above a wider one (Cooper Lake above Ice Lake). A name
+# no family matches is unknown, and the box's own /proc/cpuinfo decides.
+#
+# Intel's sources: "Intel Architecture Instruction Set Extensions and Future Features Programming Reference" (document
+# 319433), table 1-2, which introduces AVX512_BF16 with Cooper Lake and Sapphire Rapids and leaves Ice Lake out of it;
+# Intel ARK's "Instruction Set Extensions" row for each processor. AMD's sources: the Software Optimization Guides for
+# Family 17h (55723, Zen), Family 17h Models 30h and later (56305, Zen 2), EPYC 7003 (56665, Zen 3), Zen 4 (57647) and
+# Zen 5 (58455); AVX-512, and AVX512_BF16 with it, arrive with Zen 4.
+
+[[family]]
+name = "Intel Xeon Scalable 3rd generation, Cooper Lake (83xxH, 63xxH, 53xxH)"
+pattern = '\bxeon (?:platinum|gold) [568]3\d{2}hl?\b'
+bf16 = true
+source = "Intel 319433, table 1-2: AVX512_BF16 from Cooper Lake"
+
+[[family]]
+name = "Intel Xeon Scalable 4th generation, Sapphire Rapids (x4xx)"
+pattern = '\bxeon (?:platinum|gold|silver|bronze) [3-9]4\d{2}'
+bf16 = true
+source = "Intel 319433, table 1-2: AVX512_BF16 on Sapphire Rapids"
+
+[[family]]
+name = "Intel Xeon W-2400, W-3400, W-2500 and W-3500, Sapphire Rapids"
+pattern = '\bxeon w[3579]-[23][45]\d{2}'
+bf16 = true
+source = "Intel 319433, table 1-2: AVX512_BF16 on Sapphire Rapids; Intel ARK"
+
+[[family]]
+name = "Intel Xeon Scalable 5th generation, Emerald Rapids (x5xx)"
+pattern = '\bxeon (?:platinum|gold|silver|bronze) [3-9]5\d{2}'
+bf16 = true
+source = "Intel 319433, table 1-2: Sapphire Rapids and later; Intel ARK"
+
+[[family]]
+name = "Intel Xeon 6 with P-cores, Granite Rapids (6500P, 6700P, 6900P)"
+pattern = '\bxeon 6[5-9]\d{2}p\b'
+bf16 = true
+source = "Intel 319433, table 1-2: Sapphire Rapids and later; Intel ARK"
+
+[[family]]
+name = "Intel Xeon Scalable 3rd generation, Ice Lake (x3xx)"
+pattern = '\bxeon (?:platinum|gold|silver) [4-8]3\d{2}'
+bf16 = false
+source = "Intel 319433, table 1-2: Ice Lake has AVX-512 without AVX512_BF16"
+
+[[family]]
+name = "Intel Xeon Scalable 1st and 2nd generation, Skylake and Cascade Lake (x1xx, x2xx)"
+pattern = '\bxeon (?:platinum|gold|silver|bronze) [3-9][12]\d{2}'
+bf16 = false
+source = "Intel 319433, table 1-2: AVX512_BF16 arrives after Cascade Lake"
+
+[[family]]
+name = "Intel Xeon W-2100, W-2200, W-3100 and W-3200, Skylake and Cascade Lake"
+pattern = '\bxeon w-[23][12]\d{2}'
+bf16 = false
+source = "Intel 319433, table 1-2: AVX512_BF16 arrives after Cascade Lake"
+
+[[family]]
+name = "Intel Xeon E3, E5 and E7, Broadwell and earlier"
+pattern = '\bxeon e[357]-\d{4}'
+bf16 = false
+source = "Intel ARK: no AVX-512"
+
+[[family]]
+name = "Intel Xeon 6 with E-cores, Sierra Forest (6700E)"
+pattern = '\bxeon 67\d{2}e\b'
+bf16 = false
+source = "Intel ARK: no AVX-512"
+
+[[family]]
+name = "Intel Core i3 to i9 and Core Ultra, client"
+pattern = '\bcore (?:i[3579]-\d{4,5}|ultra [3579] \d{3})'
+bf16 = false
+source = "Intel ARK: no AVX512_BF16 (AVX-512 only on some 11th generation and X-series parts, without BF16)"
+
+[[family]]
+name = "AMD EPYC 9004 and 9005, Zen 4 and Zen 5 (Genoa, Bergamo, Turin)"
+pattern = '\bepyc 9[0-9a-z]{3}'
+bf16 = true
+source = "AMD 57647 and 58455: AVX-512 with BF16 on Zen 4 and Zen 5"
+
+[[family]]
+name = "AMD EPYC 8004, Zen 4 (Siena)"
+pattern = '\bepyc 8[0-9a-z]{3}'
+bf16 = true
+source = "AMD 57647: AVX-512 with BF16 on Zen 4"
+
+[[family]]
+name = "AMD EPYC 4004 and 4005, Zen 4 and Zen 5"
+pattern = '\bepyc 4\d{2}[45]'
+bf16 = true
+source = "AMD 57647 and 58455: AVX-512 with BF16 on Zen 4 and Zen 5"
+
+[[family]]
+name = "AMD Ryzen Threadripper 7000 and 9000, Zen 4 and Zen 5"
+pattern = '\bthreadripper (?:pro )?[79]9\d{2}'
+bf16 = true
+source = "AMD 57647 and 58455: AVX-512 with BF16 on Zen 4 and Zen 5"
+
+[[family]]
+name = "AMD Ryzen 7000 and 9000 desktop and 8000G, Zen 4 and Zen 5"
+pattern = '\bryzen [3579] (?:[79]\d{2}0|8\d{2}0[fg])(?:x3d2?|xt|x|f)?\b'
+bf16 = true
+source = "AMD 57647 and 58455: AVX-512 with BF16 on Zen 4 and Zen 5"
+
+[[family]]
+name = "AMD Ryzen 7000HX, 8000HX and 9000HX mobile (Dragon Range, Fire Range), Zen 4 and Zen 5"
+pattern = '\bryzen [3579] (?:[78]\d4[05]hx|9\d5[05]hx)(?:3d)?\b'
+bf16 = true
+source = "AMD 57647 and 58455: AVX-512 with BF16 on Zen 4 and Zen 5"
+
+[[family]]
+name = "AMD EPYC 7001, 7002 and 7003, Zen to Zen 3 (Naples, Rome, Milan)"
+pattern = '\bepyc 7[0-9a-z]{3}'
+bf16 = false
+source = "AMD 55723, 56305 and 56665: no AVX-512 before Zen 4"
+
+[[family]]
+name = "AMD Ryzen Threadripper 1000 to 5000, Zen to Zen 3"
+pattern = '\bthreadripper (?:pro )?[1-5]9\d{2}'
+bf16 = false
+source = "AMD 55723, 56305 and 56665: no AVX-512 before Zen 4"
+
+[[family]]
+name = "AMD Ryzen 1000 to 5000, Zen to Zen 3"
+pattern = '\bryzen [3579] [1-5]\d{3}'
+bf16 = false
+source = "AMD 55723, 56305 and 56665: no AVX-512 before Zen 4"

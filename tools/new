@@ -1,0 +1,5 @@
+#!/bin/sh
+# tools/new package|lane ...: the generators. The logic is tools/scaffold/new.py, run by the workspace's interpreter.
+set -eu
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+exec uv run --no-sync python "$here/scaffold/new.py" "$@"

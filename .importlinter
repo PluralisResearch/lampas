@@ -1,0 +1,101 @@
+; The import law. Every contract here is proven able to fail by tests/lint/test_import_contracts.py, which plants one
+; violating import per contract in a copy of the tree. tools/new package adds a new package to root_packages and to
+; the production side of the test-kit contract; its place in the layers is the author's decision.
+
+[importlinter]
+root_packages =
+    pluralis.cli
+    pluralis.contracts
+    pluralis.engine
+    pluralis.telemetry
+    pluralis.testing
+    pluralis.transport
+
+[importlinter:contract:object-model]
+name = the engine's object model: root above roles above model above ports above base
+type = layers
+layers =
+    pluralis.engine.__main__ | pluralis.engine.fetch
+    pluralis.engine.composition_root
+    pluralis.engine.coordinator : pluralis.engine.engine : pluralis.engine.stage : pluralis.engine.state : pluralis.engine.frames
+    pluralis.engine.plugins | pluralis.engine.backends
+    pluralis.engine.ports : pluralis.engine.executor
+    pluralis.engine.sampling : pluralis.engine.kernels : pluralis.engine.config : pluralis.telemetry : pluralis.transport : pluralis.contracts
+
+[importlinter:contract:roles-without-adapters]
+name = no role imports a model plugin or an execution backend; the composition root passes the adapters in
+type = forbidden
+source_modules =
+    pluralis.engine.coordinator
+    pluralis.engine.engine
+    pluralis.engine.stage
+    pluralis.engine.state
+    pluralis.engine.frames
+forbidden_modules =
+    pluralis.engine.plugins
+    pluralis.engine.backends
+
+[importlinter:contract:coordinator-through-executor-port]
+name = the coordinator reaches the ring only through ExecutorPort
+type = forbidden
+source_modules =
+    pluralis.engine.coordinator
+forbidden_modules =
+    pluralis.engine.engine
+    pluralis.engine.stage
+    pluralis.engine.state
+    pluralis.engine.frames
+
+[importlinter:contract:engine-role-without-coordinator]
+name = the engine role never depends on the tail-only coordinator
+type = forbidden
+source_modules =
+    pluralis.engine.engine
+    pluralis.engine.stage
+    pluralis.engine.state
+    pluralis.engine.frames
+forbidden_modules =
+    pluralis.engine.coordinator
+
+[importlinter:contract:runtime-programs]
+name = the engine and the daemon never import each other, and both stand on telemetry and the contracts
+type = layers
+layers =
+    (pluralis.nodelet) | pluralis.engine
+    pluralis.telemetry
+    pluralis.contracts
+
+[importlinter:contract:test-kit-not-in-production]
+name = production code never imports the test kit
+type = forbidden
+source_modules =
+    pluralis.contracts
+    pluralis.engine
+    pluralis.telemetry
+    pluralis.transport
+forbidden_modules =
+    pluralis.cli
+    pluralis.testing
+; The CLI is forbidden beside the test kit: the operator's command is no more production code than the kit it uses.
+
+[importlinter:contract:cli-without-the-node]
+name = the CLI imports neither the test kit, the engine nor the transport
+type = forbidden
+source_modules =
+    pluralis.cli
+forbidden_modules =
+    pluralis.engine
+    pluralis.testing
+    pluralis.transport
+; An installed command holds no torch and no Rust build: each model's facts come from its generated table, and `box`
+; runs the test kit by name where the kit is installed.
+
+[importlinter:contract:composition-root-imported-by-nothing]
+name = nothing imports the composition root
+type = protected
+protected_modules =
+    pluralis.engine.composition_root
+; Its only importers are the process entry point and the test kit's ring launcher, for a node built in the test process.
+allowed_importers =
+    pluralis.engine.__main__
+    pluralis.testing.ring

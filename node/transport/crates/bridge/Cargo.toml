@@ -1,0 +1,24 @@
+[package]
+name = "pluralis-bridge"
+description = "The Python view of the transport port: PyO3 bindings that hand each received frame to Python without a copy."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# The extension module that maturin builds as `pluralis.transport._bridge`. It links no libpython (maturin sets
+# PYO3_BUILD_EXTENSION_MODULE), so it has no Rust test binary; the network lane tests it from Python.
+[lib]
+name = "_bridge"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+pluralis-transport.workspace = true
+pyo3.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

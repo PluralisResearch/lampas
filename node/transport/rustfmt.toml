@@ -1,0 +1,2 @@
+# rustfmt at its defaults, so max_width stays at the standard 100 (Python and TypeScript use 119).
+style_edition = "2024"

@@ -1,0 +1,4029 @@
+{
+ "inputs": {
+  "seed.json": "90b6a360db01090127885ec658116c0d4c8514bd9f773e0f9f11f32bcb89940e",
+  "check.json": "1d57b1da7a8f6bfd48e16f369303abb62d6c6c1e9bac25c52f815dda5303f41b",
+  "probe.json": "725406edf4a64f357ee57f398678dd5e1e17b1c4a6130e32e61d2142114a232d",
+  "burst.json": "27c5a6df8accbaaa7a79d41c82d1d85b12cf1ec5de9772fbfc7141e2c7fcfcd0",
+  "choice.json": "69bcdf49a3b0810a6da74c1919e8aeaaa19d1642676e317d2d9098fe7553963d"
+ },
+ "problems": [
+  "the hop c1->c9 is not shown to cross the public internet: no address outside c1's network answered on the route c1->c9",
+  "the hop c5->c10 is not shown to cross the public internet: no address outside c5's network answered on the route c5->c10"
+ ],
+ "utc": "2026-11-24T03:01:50.528257+00:00",
+ "hops": [
+  {
+   "src": "c1",
+   "dst": "c9",
+   "target": "192.0.2.9",
+   "source": "172.17.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.031,
+        0.007,
+        0.007
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "10.1.40.1"
+       ],
+       "rtt_ms": [
+        1.878,
+        3.157,
+        3.136
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.27"
+       ],
+       "rtt_ms": [
+        3.771,
+        3.75,
+        4.43
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 5,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.63"
+       ],
+       "rtt_ms": [
+        4.281,
+        4.228,
+        5.018
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 8,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 9,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 10,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 11,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 12,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 13,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      201838,
+      43515
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "10.1.40.1": null,
+    "192.31.196.27": {
+     "asn": 201838,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB"
+    },
+    "192.31.196.63": {
+     "asn": 201838,
+     "prefix": "192.0.0.0/8",
+     "country": "GB",
+     "registry": "ripencc",
+     "name": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB"
+    },
+    "192.0.2.9": {
+     "asn": 43515,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "YOUTUBE - Google Ireland Limited, IE"
+    }
+   },
+   "shown_by": [],
+   "proven": false
+  },
+  {
+   "src": "c9",
+   "dst": "c5",
+   "target": "192.0.2.5",
+   "source": "10.154.0.8",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "192.31.196.121"
+       ],
+       "rtt_ms": [
+        1.439,
+        1.885,
+        1.901
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 3,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.141"
+       ],
+       "rtt_ms": [
+        9.883,
+        9.92
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.141",
+        "192.31.196.142"
+       ],
+       "rtt_ms": [
+        9.972,
+        9.895,
+        9.947
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.55",
+        "192.31.196.56"
+       ],
+       "rtt_ms": [
+        9.395,
+        8.791,
+        8.381
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.31.196.111",
+        "192.31.196.56",
+        "192.31.196.112"
+       ],
+       "rtt_ms": [
+        9.081,
+        8.568,
+        10.199
+       ]
+      },
+      {
+       "ttl": 8,
+       "addresses": [
+        "192.31.196.112",
+        "192.0.2.5"
+       ],
+       "rtt_ms": [
+        10.182,
+        13.473,
+        13.308
+       ]
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.0.2.5"
+       ],
+       "rtt_ms": [
+        13.678,
+        14.408,
+        12.936
+       ]
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      15169,
+      6830,
+      15435
+     ]
+    }
+   ],
+   "origins": {
+    "192.31.196.121": {
+     "asn": 15169,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "GOOGLE - Google LLC, US"
+    },
+    "192.31.196.141": {
+     "asn": 6830,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "LibertyGlobal - Liberty Global Europe Holding B.V., NL"
+    },
+    "192.31.196.142": {
+     "asn": 6830,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "LibertyGlobal - Liberty Global Europe Holding B.V., NL"
+    },
+    "192.31.196.55": {
+     "asn": 6830,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "LibertyGlobal - Liberty Global Europe Holding B.V., NL"
+    },
+    "192.31.196.56": {
+     "asn": 6830,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "LibertyGlobal - Liberty Global Europe Holding B.V., NL"
+    },
+    "192.31.196.111": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.31.196.112": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.0.2.5": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c5",
+   "dst": "c10",
+   "target": "192.0.2.10",
+   "source": "172.17.0.3",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.055,
+        0.009,
+        0.008
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.168.2.1"
+       ],
+       "rtt_ms": [
+        0.213,
+        0.184,
+        0.168
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.134"
+       ],
+       "rtt_ms": [
+        5.707,
+        5.993,
+        6.218
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.117"
+       ],
+       "rtt_ms": [
+        5.419
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 7,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 8,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 9,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 10,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 11,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 12,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 13,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      15435,
+      43515
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "192.168.2.1": null,
+    "192.31.196.134": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.31.196.117": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.0.2.10": {
+     "asn": 43515,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "YOUTUBE - Google Ireland Limited, IE"
+    }
+   },
+   "shown_by": [],
+   "proven": false
+  },
+  {
+   "src": "c10",
+   "dst": "c6",
+   "target": "192.0.2.6",
+   "source": "10.164.0.37",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "192.31.196.26"
+       ],
+       "rtt_ms": [
+        8.529,
+        8.518,
+        8.539
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.31.196.69",
+        "192.31.196.68"
+       ],
+       "rtt_ms": [
+        10.458,
+        11.0,
+        10.289
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.65",
+        "192.31.196.68",
+        "192.31.196.80"
+       ],
+       "rtt_ms": [
+        10.576,
+        11.136,
+        11.004
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.72"
+       ],
+       "rtt_ms": [
+        15.015,
+        14.424,
+        14.717
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.79"
+       ],
+       "rtt_ms": [
+        14.46,
+        14.657,
+        15.457
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.13",
+        "192.31.196.79"
+       ],
+       "rtt_ms": [
+        13.505,
+        13.527,
+        14.317
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.31.196.14",
+        "192.31.196.13"
+       ],
+       "rtt_ms": [
+        13.446,
+        13.503,
+        13.862
+       ]
+      },
+      {
+       "ttl": 8,
+       "addresses": [
+        "192.31.196.14"
+       ],
+       "rtt_ms": [
+        13.622,
+        13.659,
+        14.448
+       ]
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.31.196.16"
+       ],
+       "rtt_ms": [
+        14.151,
+        13.803,
+        13.59
+       ]
+      },
+      {
+       "ttl": 10,
+       "addresses": [
+        "192.31.196.16",
+        "192.31.196.17"
+       ],
+       "rtt_ms": [
+        13.926,
+        14.541,
+        14.45
+       ]
+      },
+      {
+       "ttl": 11,
+       "addresses": [
+        "192.31.196.17"
+       ],
+       "rtt_ms": [
+        13.983,
+        13.942,
+        14.227
+       ]
+      },
+      {
+       "ttl": 12,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 13,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      15169,
+      13030
+     ]
+    }
+   ],
+   "origins": {
+    "192.31.196.26": {
+     "asn": 15169,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "GOOGLE - Google LLC, US"
+    },
+    "192.31.196.69": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.68": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.65": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.80": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.72": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.79": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.13": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.14": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.16": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.17": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.0.2.6": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c6",
+   "dst": "c7",
+   "target": "192.0.2.7",
+   "source": "172.17.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.044,
+        0.013,
+        0.011
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "10.10.2.1"
+       ],
+       "rtt_ms": [
+        0.287,
+        0.318,
+        0.288
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.143"
+       ],
+       "rtt_ms": [
+        2.087,
+        2.133,
+        2.315
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.18"
+       ],
+       "rtt_ms": [
+        0.936,
+        0.831,
+        0.89
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.19"
+       ],
+       "rtt_ms": [
+        1.285,
+        1.263,
+        1.144
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.20"
+       ],
+       "rtt_ms": [
+        1.679,
+        1.952,
+        2.225
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.31.196.12"
+       ],
+       "rtt_ms": [
+        2.718,
+        2.696,
+        1.838
+       ]
+      },
+      {
+       "ttl": 8,
+       "addresses": [
+        "192.31.196.78"
+       ],
+       "rtt_ms": [
+        2.015,
+        1.678,
+        1.922
+       ]
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.31.196.73"
+       ],
+       "rtt_ms": [
+        5.721,
+        5.981,
+        6.044
+       ]
+      },
+      {
+       "ttl": 10,
+       "addresses": [
+        "192.31.196.66"
+       ],
+       "rtt_ms": [
+        5.758,
+        5.6,
+        5.77
+       ]
+      },
+      {
+       "ttl": 11,
+       "addresses": [
+        "192.31.196.136"
+       ],
+       "rtt_ms": [
+        5.171,
+        5.158,
+        5.391
+       ]
+      },
+      {
+       "ttl": 12,
+       "addresses": [
+        "192.31.196.135"
+       ],
+       "rtt_ms": [
+        11.575,
+        11.506,
+        11.32
+       ]
+      },
+      {
+       "ttl": 13,
+       "addresses": [
+        "192.31.196.132"
+       ],
+       "rtt_ms": [
+        11.903,
+        11.959,
+        11.94
+       ]
+      },
+      {
+       "ttl": 14,
+       "addresses": [
+        "192.31.196.100"
+       ],
+       "rtt_ms": [
+        11.922,
+        11.777,
+        11.75
+       ]
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      13030,
+      201011,
+      13036
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "10.10.2.1": null,
+    "192.31.196.143": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.18": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.19": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.20": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.12": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.78": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.73": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.66": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.136": {
+     "asn": 201011,
+     "prefix": "192.0.0.0/8",
+     "country": "DE",
+     "registry": "ripencc",
+     "name": "CORE-BACKBONE - Core-Backbone GmbH, DE"
+    },
+    "192.31.196.135": {
+     "asn": 201011,
+     "prefix": "192.0.0.0/8",
+     "country": "DE",
+     "registry": "ripencc",
+     "name": "CORE-BACKBONE - Core-Backbone GmbH, DE"
+    },
+    "192.31.196.132": {
+     "asn": 201011,
+     "prefix": "192.0.0.0/8",
+     "country": "DE",
+     "registry": "ripencc",
+     "name": "CORE-BACKBONE - Core-Backbone GmbH, DE"
+    },
+    "192.31.196.100": {
+     "asn": 13036,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "TMOBILE-CZ - T-Mobile Czech Republic a.s., CZ"
+    },
+    "192.0.2.7": {
+     "asn": 13036,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "TMOBILE-CZ - T-Mobile Czech Republic a.s., CZ"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c7",
+   "dst": "c8",
+   "target": "192.0.2.8",
+   "source": "172.17.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.036,
+        0.004,
+        0.003
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.168.2.1"
+       ],
+       "rtt_ms": [
+        0.136,
+        0.139,
+        0.153
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.100"
+       ],
+       "rtt_ms": [
+        1.0,
+        0.992,
+        0.975
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.144"
+       ],
+       "rtt_ms": [
+        6.795,
+        6.787,
+        6.7
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.38",
+        "192.31.196.37"
+       ],
+       "rtt_ms": [
+        2.67,
+        2.634
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.0.2.8"
+       ],
+       "rtt_ms": [
+        1.935,
+        1.929,
+        1.933
+       ]
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      13036,
+      47232,
+      210712
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "192.168.2.1": null,
+    "192.31.196.100": {
+     "asn": 13036,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "TMOBILE-CZ - T-Mobile Czech Republic a.s., CZ"
+    },
+    "192.31.196.144": null,
+    "192.31.196.38": {
+     "asn": 47232,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "ISPAlliance - ISP Alliance a.s., CZ"
+    },
+    "192.31.196.37": {
+     "asn": 47232,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "ISPAlliance - ISP Alliance a.s., CZ"
+    },
+    "192.0.2.8": {
+     "asn": 210712,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "GRAPESC-ISP - ISP Alliance a.s., CZ"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c8",
+   "dst": "c3",
+   "target": "192.0.2.3",
+   "source": "172.17.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.032,
+        0.007,
+        0.005
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.31.196.146"
+       ],
+       "rtt_ms": [
+        0.681,
+        0.995,
+        1.1
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.39"
+       ],
+       "rtt_ms": [
+        0.495,
+        0.495,
+        0.473
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.32"
+       ],
+       "rtt_ms": [
+        2.413,
+        2.408,
+        2.452
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.98"
+       ],
+       "rtt_ms": [
+        0.634,
+        0.632,
+        0.692
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.91"
+       ],
+       "rtt_ms": [
+        24.293,
+        24.137,
+        24.164
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.31.196.87"
+       ],
+       "rtt_ms": [
+        33.36,
+        33.666,
+        33.686
+       ]
+      },
+      {
+       "ttl": 8,
+       "addresses": [
+        "192.31.196.85"
+       ],
+       "rtt_ms": [
+        15.94,
+        15.898,
+        15.914
+       ]
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.31.196.97"
+       ],
+       "rtt_ms": [
+        15.944,
+        15.925,
+        15.725
+       ]
+      },
+      {
+       "ttl": 10,
+       "addresses": [
+        "192.31.196.105"
+       ],
+       "rtt_ms": [
+        17.266,
+        17.109,
+        17.034
+       ]
+      },
+      {
+       "ttl": 11,
+       "addresses": [
+        "192.31.196.53"
+       ],
+       "rtt_ms": [
+        17.405,
+        17.283,
+        17.118
+       ]
+      },
+      {
+       "ttl": 12,
+       "addresses": [
+        "192.31.196.50"
+       ],
+       "rtt_ms": [
+        16.959,
+        16.817,
+        16.813
+       ]
+      },
+      {
+       "ttl": 13,
+       "addresses": [
+        "192.31.196.106"
+       ],
+       "rtt_ms": [
+        17.076,
+        16.735,
+        16.772
+       ]
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      210712,
+      47232,
+      204064,
+      1299,
+      5410
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "192.31.196.146": {
+     "asn": 210712,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "GRAPESC-ISP - ISP Alliance a.s., CZ"
+    },
+    "192.31.196.39": {
+     "asn": 47232,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "ISPAlliance - ISP Alliance a.s., CZ"
+    },
+    "192.31.196.32": {
+     "asn": 204064,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "CEZNET-AS - CEZNET s.r.o., CZ"
+    },
+    "192.31.196.98": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.91": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.87": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.85": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.97": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.105": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.53": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.50": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.106": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.0.2.3": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c3",
+   "dst": "c1",
+   "target": "192.0.2.1",
+   "source": "172.17.0.3",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.046,
+        0.005,
+        0.004
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.168.54.1"
+       ],
+       "rtt_ms": [
+        0.272,
+        0.244,
+        0.232
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.31"
+       ],
+       "rtt_ms": [
+        1.622,
+        1.653,
+        1.643
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.107"
+       ],
+       "rtt_ms": [
+        1.633,
+        1.625,
+        1.594
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.49"
+       ],
+       "rtt_ms": [
+        2.556,
+        2.501,
+        2.538
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.52"
+       ],
+       "rtt_ms": [
+        2.638,
+        2.449,
+        2.494
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 8,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.31.196.30"
+       ],
+       "rtt_ms": [
+        10.456,
+        10.416,
+        10.439
+       ]
+      },
+      {
+       "ttl": 10,
+       "addresses": [
+        "192.31.196.58"
+       ],
+       "rtt_ms": [
+        10.127,
+        9.301,
+        10.216
+       ]
+      },
+      {
+       "ttl": 11,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 12,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 13,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      5410,
+      3356,
+      201838
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "192.168.54.1": null,
+    "192.31.196.31": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.107": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.49": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.52": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.30": {
+     "asn": 3356,
+     "prefix": "192.0.0.0/8",
+     "country": "GB",
+     "registry": "ripencc",
+     "name": "LEVEL3 - Level 3 Parent, LLC, US"
+    },
+    "192.31.196.58": {
+     "asn": 3356,
+     "prefix": "192.0.0.0/8",
+     "country": "GB",
+     "registry": "ripencc",
+     "name": "LEVEL3 - Level 3 Parent, LLC, US"
+    },
+    "192.0.2.1": {
+     "asn": 201838,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c9",
+   "dst": "c1",
+   "target": "192.0.2.1",
+   "source": "10.154.0.8",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "192.31.196.121",
+        "192.31.196.124"
+       ],
+       "rtt_ms": [
+        1.825,
+        1.067,
+        1.398
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 3,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 4,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 5,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 6,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 7,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 8,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 9,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 10,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 11,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 12,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 13,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      15169,
+      201838
+     ]
+    }
+   ],
+   "origins": {
+    "192.31.196.121": {
+     "asn": 15169,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "GOOGLE - Google LLC, US"
+    },
+    "192.31.196.124": {
+     "asn": 15169,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "GOOGLE - Google LLC, US"
+    },
+    "192.0.2.1": {
+     "asn": 201838,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": false
+  },
+  {
+   "src": "c5",
+   "dst": "c9",
+   "target": "192.0.2.9",
+   "source": "172.17.0.3",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.054,
+        0.009,
+        0.008
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.168.2.1"
+       ],
+       "rtt_ms": [
+        0.195,
+        0.167,
+        0.152
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.134"
+       ],
+       "rtt_ms": [
+        5.158,
+        6.362,
+        6.123
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.138",
+        "192.31.196.139"
+       ],
+       "rtt_ms": [
+        5.177,
+        4.987,
+        4.473
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.60"
+       ],
+       "rtt_ms": [
+        10.066,
+        10.007,
+        10.547
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.31.196.82"
+       ],
+       "rtt_ms": [
+        11.578,
+        11.572,
+        11.569
+       ]
+      },
+      {
+       "ttl": 8,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 9,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 10,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 11,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 12,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 13,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      15435,
+      24785,
+      43515
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "192.168.2.1": null,
+    "192.31.196.134": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.31.196.138": null,
+    "192.31.196.139": null,
+    "192.31.196.60": {
+     "asn": 24785,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "JOINTTRANSIT-AS - Broadband Hosting B.V., NL"
+    },
+    "192.31.196.82": null,
+    "192.0.2.9": {
+     "asn": 43515,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "YOUTUBE - Google Ireland Limited, IE"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c10",
+   "dst": "c5",
+   "target": "192.0.2.5",
+   "source": "10.164.0.37",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "192.31.196.120"
+       ],
+       "rtt_ms": [
+        4.901,
+        4.448,
+        5.036
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.31.196.116",
+        "192.31.196.22",
+        "192.31.196.118"
+       ],
+       "rtt_ms": [
+        5.084,
+        4.86,
+        4.763
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.112",
+        "192.31.196.115"
+       ],
+       "rtt_ms": [
+        5.118,
+        5.368,
+        5.538
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.112",
+        "192.0.2.5"
+       ],
+       "rtt_ms": [
+        5.281,
+        8.655,
+        5.173
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.0.2.5"
+       ],
+       "rtt_ms": [
+        9.066,
+        8.411,
+        9.302
+       ]
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      15169,
+      15435
+     ]
+    }
+   ],
+   "origins": {
+    "192.31.196.120": {
+     "asn": 15169,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "GOOGLE - Google LLC, US"
+    },
+    "192.31.196.116": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.31.196.22": {
+     "asn": 15169,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "GOOGLE - Google LLC, US"
+    },
+    "192.31.196.118": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.31.196.112": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.31.196.115": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    },
+    "192.0.2.5": {
+     "asn": 15435,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": false
+  },
+  {
+   "src": "c6",
+   "dst": "c10",
+   "target": "192.0.2.10",
+   "source": "172.17.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.043,
+        0.009,
+        0.008
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "10.10.2.1"
+       ],
+       "rtt_ms": [
+        0.217,
+        0.172,
+        0.146
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.143"
+       ],
+       "rtt_ms": [
+        1.291,
+        1.369,
+        1.35
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.18"
+       ],
+       "rtt_ms": [
+        0.938,
+        1.327,
+        0.821
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.19"
+       ],
+       "rtt_ms": [
+        1.288,
+        1.278,
+        1.351
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.20"
+       ],
+       "rtt_ms": [
+        2.394,
+        2.539,
+        1.904
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.31.196.12"
+       ],
+       "rtt_ms": [
+        1.976,
+        4.763,
+        4.958
+       ]
+      },
+      {
+       "ttl": 8,
+       "addresses": [
+        "192.31.196.78"
+       ],
+       "rtt_ms": [
+        2.461,
+        2.472,
+        2.05
+       ]
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.31.196.73"
+       ],
+       "rtt_ms": [
+        5.93,
+        6.094,
+        6.396
+       ]
+      },
+      {
+       "ttl": 10,
+       "addresses": [
+        "192.31.196.66"
+       ],
+       "rtt_ms": [
+        22.321,
+        24.869,
+        23.552
+       ]
+      },
+      {
+       "ttl": 11,
+       "addresses": [
+        "192.31.196.81"
+       ],
+       "rtt_ms": [
+        8.612,
+        8.38,
+        8.717
+       ]
+      },
+      {
+       "ttl": 12,
+       "addresses": [
+        "192.31.196.126"
+       ],
+       "rtt_ms": [
+        8.049,
+        7.85,
+        7.838
+       ]
+      },
+      {
+       "ttl": 13,
+       "addresses": [
+        "192.31.196.45"
+       ],
+       "rtt_ms": [
+        13.059,
+        12.794,
+        12.971
+       ]
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      13030,
+      1273,
+      43515
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "10.10.2.1": null,
+    "192.31.196.143": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.18": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.19": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.20": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.12": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.78": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.73": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.66": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.81": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.126": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.45": {
+     "asn": 1273,
+     "prefix": "192.0.0.0/8",
+     "country": "GB",
+     "registry": "ripencc",
+     "name": "CW - IDDQD-AS, EU"
+    },
+    "192.0.2.10": {
+     "asn": 43515,
+     "prefix": "192.0.0.0/8",
+     "country": "US",
+     "registry": "arin",
+     "name": "YOUTUBE - Google Ireland Limited, IE"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c7",
+   "dst": "c6",
+   "target": "192.0.2.6",
+   "source": "172.17.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.027,
+        0.004,
+        0.003
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.168.2.1"
+       ],
+       "rtt_ms": [
+        0.481,
+        0.488,
+        0.505
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.100"
+       ],
+       "rtt_ms": [
+        1.61,
+        1.624,
+        1.641
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "10.92.6.149"
+       ],
+       "rtt_ms": [
+        2.776,
+        3.514,
+        3.529
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.131"
+       ],
+       "rtt_ms": [
+        2.684,
+        2.721,
+        2.691
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.130"
+       ],
+       "rtt_ms": [
+        8.892,
+        8.871,
+        8.86
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.31.196.137"
+       ],
+       "rtt_ms": [
+        9.755,
+        9.782,
+        10.065
+       ]
+      },
+      {
+       "ttl": 8,
+       "addresses": [
+        "192.31.196.65"
+       ],
+       "rtt_ms": [
+        9.363,
+        10.055,
+        9.736
+       ]
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.31.196.72"
+       ],
+       "rtt_ms": [
+        13.491,
+        13.011,
+        12.516
+       ]
+      },
+      {
+       "ttl": 10,
+       "addresses": [
+        "192.31.196.79"
+       ],
+       "rtt_ms": [
+        13.198,
+        13.508,
+        13.209
+       ]
+      },
+      {
+       "ttl": 11,
+       "addresses": [
+        "192.31.196.13"
+       ],
+       "rtt_ms": [
+        11.706,
+        12.382,
+        12.368
+       ]
+      },
+      {
+       "ttl": 12,
+       "addresses": [
+        "192.31.196.14"
+       ],
+       "rtt_ms": [
+        12.364,
+        12.482,
+        12.47
+       ]
+      },
+      {
+       "ttl": 13,
+       "addresses": [
+        "192.31.196.15"
+       ],
+       "rtt_ms": [
+        12.115,
+        11.819,
+        12.047
+       ]
+      },
+      {
+       "ttl": 14,
+       "addresses": [
+        "192.31.196.16"
+       ],
+       "rtt_ms": [
+        11.735,
+        12.28,
+        12.164
+       ]
+      },
+      {
+       "ttl": 15,
+       "addresses": [
+        "192.31.196.17"
+       ],
+       "rtt_ms": [
+        12.277,
+        11.833,
+        12.57
+       ]
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      13036,
+      201011,
+      13030
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "192.168.2.1": null,
+    "192.31.196.100": {
+     "asn": 13036,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "TMOBILE-CZ - T-Mobile Czech Republic a.s., CZ"
+    },
+    "10.92.6.149": null,
+    "192.31.196.131": {
+     "asn": 201011,
+     "prefix": "192.0.0.0/8",
+     "country": "DE",
+     "registry": "ripencc",
+     "name": "CORE-BACKBONE - Core-Backbone GmbH, DE"
+    },
+    "192.31.196.130": {
+     "asn": 201011,
+     "prefix": "192.0.0.0/8",
+     "country": "DE",
+     "registry": "ripencc",
+     "name": "CORE-BACKBONE - Core-Backbone GmbH, DE"
+    },
+    "192.31.196.137": {
+     "asn": 201011,
+     "prefix": "192.0.0.0/8",
+     "country": "DE",
+     "registry": "ripencc",
+     "name": "CORE-BACKBONE - Core-Backbone GmbH, DE"
+    },
+    "192.31.196.65": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.72": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.79": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.13": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.14": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.15": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.16": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.31.196.17": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    },
+    "192.0.2.6": {
+     "asn": 13030,
+     "prefix": "192.0.0.0/8",
+     "country": "CH",
+     "registry": "ripencc",
+     "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c8",
+   "dst": "c7",
+   "target": "192.0.2.7",
+   "source": "172.17.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.029,
+        0.007,
+        0.006
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.31.196.146"
+       ],
+       "rtt_ms": [
+        0.86,
+        0.84,
+        1.127
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.36",
+        "192.31.196.39"
+       ],
+       "rtt_ms": [
+        0.332,
+        1.217,
+        1.262
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.145"
+       ],
+       "rtt_ms": [
+        1.053,
+        1.125,
+        1.212
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.100"
+       ],
+       "rtt_ms": [
+        0.701,
+        0.562,
+        0.669
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.0.2.7"
+       ],
+       "rtt_ms": [
+        1.41,
+        1.389,
+        1.354
+       ]
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      210712,
+      47232,
+      13036
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "192.31.196.146": {
+     "asn": 210712,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "GRAPESC-ISP - ISP Alliance a.s., CZ"
+    },
+    "192.31.196.36": {
+     "asn": 47232,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "ISPAlliance - ISP Alliance a.s., CZ"
+    },
+    "192.31.196.39": {
+     "asn": 47232,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "ISPAlliance - ISP Alliance a.s., CZ"
+    },
+    "192.31.196.145": null,
+    "192.31.196.100": {
+     "asn": 13036,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "TMOBILE-CZ - T-Mobile Czech Republic a.s., CZ"
+    },
+    "192.0.2.7": {
+     "asn": 13036,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "TMOBILE-CZ - T-Mobile Czech Republic a.s., CZ"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c3",
+   "dst": "c8",
+   "target": "192.0.2.8",
+   "source": "172.17.0.3",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.046,
+        0.004,
+        0.003
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "192.168.54.1"
+       ],
+       "rtt_ms": [
+        0.213,
+        0.184,
+        0.403
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.31"
+       ],
+       "rtt_ms": [
+        1.455,
+        1.407,
+        1.438
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.107"
+       ],
+       "rtt_ms": [
+        2.425,
+        1.386,
+        2.45
+       ]
+      },
+      {
+       "ttl": 5,
+       "addresses": [
+        "192.31.196.49"
+       ],
+       "rtt_ms": [
+        2.555,
+        3.483,
+        3.522
+       ]
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.54"
+       ],
+       "rtt_ms": [
+        2.428,
+        3.39,
+        2.443
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 8,
+       "addresses": [
+        "192.31.196.96"
+       ],
+       "rtt_ms": [
+        2.646,
+        2.44,
+        3.225
+       ]
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.31.196.84"
+       ],
+       "rtt_ms": [
+        29.077,
+        29.024,
+        27.995
+       ]
+      },
+      {
+       "ttl": 10,
+       "addresses": [
+        "192.31.196.88"
+       ],
+       "rtt_ms": [
+        29.262,
+        28.322,
+        29.145
+       ]
+      },
+      {
+       "ttl": 11,
+       "addresses": [
+        "192.31.196.92"
+       ],
+       "rtt_ms": [
+        18.809,
+        18.351,
+        17.892
+       ]
+      },
+      {
+       "ttl": 12,
+       "addresses": [
+        "192.31.196.99"
+       ],
+       "rtt_ms": [
+        20.31,
+        20.226,
+        19.963
+       ]
+      },
+      {
+       "ttl": 13,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [
+        "192.0.2.8"
+       ],
+       "rtt_ms": [
+        18.199,
+        17.298,
+        18.484
+       ]
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      5410,
+      1299,
+      210712
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "192.168.54.1": null,
+    "192.31.196.31": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.107": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.49": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.54": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.96": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.84": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.88": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.92": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.31.196.99": {
+     "asn": 1299,
+     "prefix": "192.0.0.0/8",
+     "country": "SE",
+     "registry": "ripencc",
+     "name": "TWELVE99 - Arelion Sweden AB, SE"
+    },
+    "192.0.2.8": {
+     "asn": 210712,
+     "prefix": "192.0.0.0/8",
+     "country": "CZ",
+     "registry": "ripencc",
+     "name": "GRAPESC-ISP - ISP Alliance a.s., CZ"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c1",
+   "dst": "c3",
+   "target": "192.0.2.3",
+   "source": "172.17.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "172.17.0.1"
+       ],
+       "rtt_ms": [
+        0.032,
+        0.011,
+        0.01
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [
+        "10.1.40.1"
+       ],
+       "rtt_ms": [
+        1.634,
+        1.61,
+        1.584
+       ]
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "192.31.196.27"
+       ],
+       "rtt_ms": [
+        3.122,
+        3.098,
+        3.082
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 5,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 6,
+       "addresses": [
+        "192.31.196.63"
+       ],
+       "rtt_ms": [
+        3.594,
+        3.544,
+        3.523
+       ]
+      },
+      {
+       "ttl": 7,
+       "addresses": [
+        "192.31.196.57"
+       ],
+       "rtt_ms": [
+        24.162,
+        3.703,
+        3.673
+       ]
+      },
+      {
+       "ttl": 8,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 9,
+       "addresses": [
+        "192.31.196.47"
+       ],
+       "rtt_ms": [
+        10.442,
+        10.469,
+        10.437
+       ]
+      },
+      {
+       "ttl": 10,
+       "addresses": [
+        "192.31.196.102"
+       ],
+       "rtt_ms": [
+        11.162,
+        11.173,
+        11.144
+       ]
+      },
+      {
+       "ttl": 11,
+       "addresses": [
+        "192.31.196.51"
+       ],
+       "rtt_ms": [
+        11.37,
+        11.457,
+        11.433
+       ]
+      },
+      {
+       "ttl": 12,
+       "addresses": [
+        "192.31.196.50"
+       ],
+       "rtt_ms": [
+        11.416,
+        10.876,
+        10.857
+       ]
+      },
+      {
+       "ttl": 13,
+       "addresses": [
+        "192.31.196.106"
+       ],
+       "rtt_ms": [
+        11.304,
+        11.284,
+        11.364
+       ]
+      },
+      {
+       "ttl": 14,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 15,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 16,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 17,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 18,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 19,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 20,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 21,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 22,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 23,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 24,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 25,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 26,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 27,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 28,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 29,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 30,
+       "addresses": [],
+       "rtt_ms": []
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      201838,
+      3356,
+      5410
+     ]
+    }
+   ],
+   "origins": {
+    "172.17.0.1": null,
+    "10.1.40.1": null,
+    "192.31.196.27": {
+     "asn": 201838,
+     "prefix": "192.0.0.0/8",
+     "country": "NL",
+     "registry": "ripencc",
+     "name": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB"
+    },
+    "192.31.196.63": {
+     "asn": 201838,
+     "prefix": "192.0.0.0/8",
+     "country": "GB",
+     "registry": "ripencc",
+     "name": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB"
+    },
+    "192.31.196.57": {
+     "asn": 3356,
+     "prefix": "192.0.0.0/8",
+     "country": "GB",
+     "registry": "ripencc",
+     "name": "LEVEL3 - Level 3 Parent, LLC, US"
+    },
+    "192.31.196.47": {
+     "asn": 3356,
+     "prefix": "192.0.0.0/8",
+     "country": "GB",
+     "registry": "ripencc",
+     "name": "LEVEL3 - Level 3 Parent, LLC, US"
+    },
+    "192.31.196.102": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.51": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.50": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.31.196.106": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    },
+    "192.0.2.3": {
+     "asn": 5410,
+     "prefix": "192.0.0.0/8",
+     "country": "FR",
+     "registry": "ripencc",
+     "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  }
+ ]
+}

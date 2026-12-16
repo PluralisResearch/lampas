@@ -1,0 +1,129 @@
+{
+ "inputs": {},
+ "problems": [],
+ "trace_url": "https://1.1.1.1/cdn-cgi/trace",
+ "hosts": [
+  {
+   "name": "c1",
+   "instance_id": 7001,
+   "public_ip": "192.0.2.1",
+   "ssh": true,
+   "egress_ip": "192.0.2.1",
+   "egress_loc": "SE",
+   "colo": "ARN",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 20,
+   "loadavg": [
+    0.67,
+    0.39,
+    0.3
+   ],
+   "probe_port": 16055,
+   "burst_port": 16110,
+   "problems": [],
+   "origin": {
+    "asn": 29518,
+    "prefix": "192.0.2.0/24",
+    "country": "SE",
+    "registry": "ripencc",
+    "name": "BREDBAND2 - Bredband2 AB, SE"
+   },
+   "ring_port": 16832
+  },
+  {
+   "name": "c2",
+   "instance_id": 7002,
+   "public_ip": "192.0.2.2",
+   "ssh": true,
+   "egress_ip": "192.0.2.2",
+   "egress_loc": "SE",
+   "colo": "CPH",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 32,
+   "loadavg": [
+    0.88,
+    0.26,
+    0.24
+   ],
+   "probe_port": 50036,
+   "burst_port": 50045,
+   "problems": [],
+   "origin": {
+    "asn": 8434,
+    "prefix": "192.0.2.0/24",
+    "country": "SE",
+    "registry": "ripencc",
+    "name": "TELENOR-SE - Telenor Sverige AB, SE"
+   },
+   "ring_port": 50187
+  },
+  {
+   "name": "c3",
+   "instance_id": 7003,
+   "public_ip": "192.0.2.3",
+   "ssh": true,
+   "egress_ip": "192.0.2.3",
+   "egress_loc": "SE",
+   "colo": "ARN",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 24,
+   "loadavg": [
+    0.39,
+    0.22,
+    0.2
+   ],
+   "probe_port": 50051,
+   "burst_port": 50344,
+   "problems": [
+    "no router outside its network answered its UDP and ICMP traceroutes toward c1, c2, c4, so no hop from it can be shown to cross the public internet; it can serve once its network's routers answer either probe"
+   ],
+   "origin": {
+    "asn": 206170,
+    "prefix": "192.0.2.0/24",
+    "country": "SE",
+    "registry": "ripencc",
+    "name": "Inleed - Yelles AB, SE"
+   },
+   "ring_port": 50818
+  },
+  {
+   "name": "c4",
+   "instance_id": 7004,
+   "public_ip": "192.0.2.4",
+   "ssh": true,
+   "egress_ip": "192.0.2.4",
+   "egress_loc": "NO",
+   "colo": "OSL",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 192,
+   "loadavg": [
+    0.4,
+    0.23,
+    1.0
+   ],
+   "probe_port": 14702,
+   "burst_port": 14712,
+   "problems": [],
+   "origin": {
+    "asn": 29695,
+    "prefix": "192.0.2.0/24",
+    "country": "NO",
+    "registry": "ripencc",
+    "name": "Altibox_AS - Lyse Tele AS, NO"
+   },
+   "ring_port": 14753
+  }
+ ]
+}

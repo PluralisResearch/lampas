@@ -1,0 +1,33 @@
+[project]
+name = "pluralis-transport"
+version = "0.1.0"
+description = "The Python view of the transport port: the PyO3 bridge to the Rust transport, which hands each frame over without a copy."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = []
+
+[build-system]
+requires = ["maturin==1.15.0"]
+build-backend = "maturin"
+
+# maturin builds the crate pluralis-bridge as the extension module pluralis.transport._bridge, beside the Python
+# sources under src/, with the workspace's Cargo.lock.
+[tool.maturin]
+manifest-path = "crates/bridge/Cargo.toml"
+python-source = "src"
+module-name = "pluralis.transport._bridge"
+locked = true
+
+# uv rebuilds the extension when a Rust source, a vendored crate's source or the lock changes, not only this file.
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "crates/**/*.rs" },
+    { file = "crates/**/Cargo.toml" },
+    { file = "vendor/**/*.rs" },
+    { file = "vendor/**/Cargo.toml" },
+    { file = "Cargo.lock" },
+]
+
+[tool.deptry]
+known_first_party = ["pluralis"]

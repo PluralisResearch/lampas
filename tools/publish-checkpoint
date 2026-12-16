@@ -1,0 +1,8 @@
+#!/bin/sh
+# tools/publish-checkpoint manifest|sign|put MODEL_ID ...: publish a model's pinned checkpoint, fetched by
+# tools/fetch-checkpoint, into the weights store through signed links. `manifest` and `put` run on the box, which holds
+# only the links; `sign` runs on the operator's machine, under op run, with the store's place and its write key in the
+# environment. The logic and its usage are pluralis.testing.publish, run by the workspace's interpreter after
+# `uv sync --frozen`.
+set -eu
+exec uv run --no-sync python -m pluralis.testing.publish "$@"

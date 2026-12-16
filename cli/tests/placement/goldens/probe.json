@@ -1,0 +1,54 @@
+{
+ "inputs": {
+  "seed.json#terms": "89e70749b68ea3d54dc348e26d3ad005376c13f862ec35b46b83d989f3710f0c",
+  "seed.json#c1": "a132c7edcbd11e8ddac9242e1ee46e218e7f546849fb388db80ec10a1525ec64",
+  "seed.json#c2": "c88d18d9d27d39e60c53fbe5353d63dad5529e0ce94187476651a2d75e0e3a8d",
+  "seed.json#c3": "2f28b81f4073358b07d35c2663ec1954dec1a9c48cc6b838146df15aec9c804e",
+  "check.json#terms": "fa34afb8eff471e2659d9163d33200c447512a400f54af510c88a49432b3c1e1",
+  "check.json#c1": "6902193631fb06a3e12489b54462a4a4dc4529994437be8a96e4769a78587c9d",
+  "check.json#c2": "f27c63592942d0ec3a14d16f300c8515f1907f5dda43f782133b11217e6a0b70",
+  "check.json#c3": "5c5a9eef3f5ebb07537568a20add9c1ffe7ffba48ffd1569c97cc55d75543875"
+ },
+ "problems": [
+  "the visit c2->c1 was refused: the command exited 255"
+ ],
+ "connects": 3,
+ "pause_s": 0.25,
+ "listeners": {
+  "c1": null,
+  "c2": null,
+  "c3": null
+ },
+ "visits": [
+  {
+   "src": "c1",
+   "dst": "c2",
+   "round": 1,
+   "refused": null,
+   "samples_ms": [
+    9.7,
+    9.8,
+    9.6
+   ],
+   "failures": [],
+   "warmup_ms": [
+    10.2
+   ],
+   "requested": 3,
+   "loadavg": [
+    0.2
+   ]
+  },
+  {
+   "src": "c2",
+   "dst": "c1",
+   "round": 1,
+   "refused": "the command exited 255",
+   "samples_ms": [],
+   "failures": [],
+   "warmup_ms": [],
+   "requested": 3,
+   "loadavg": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+# pip-audit over the locked Python dependencies; cargo deny covers the Rust lock. A reusable workflow, run by ci.yml
+# when a change selects it (tools/runner/gate.py), as a change to uv.lock or this workflow does, by nightly.yml on
+# every run, and on a dispatch. Its callers hold the concurrency group: a called workflow's github.workflow is its
+# caller's, so a group here would be the caller's own and deadlock it.
+name: audit
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  pip-audit:
+    name: audit (pip-audit over uv.lock)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      # pip-audit reads the lock, never the installed bridge, so the sync leaves the bridge out and builds no Rust.
+      - run: uv sync --frozen --no-install-package pluralis-transport
+      # A PEP 751 lock, not a requirements file: torch's CPU and CUDA builds sit in conflicting extras, a requirements
+      # file cannot mark which build each install takes, and pip-audit refuses the duplicate pins. pip-audit audits
+      # every package of a pylock.toml, so both builds and the gpu group's packages are audited.
+      - run: uv export --frozen --format pylock.toml --no-emit-workspace --all-groups -o out/audit/pylock.toml
+      # OSV, not the PyPI feed: OSV carries the GitHub advisories that the PyPI feed lacks, and it checks a build that
+      # PyPI does not host, such as a local +cpu version, against each advisory's version ranges.
+      - run: uv run --no-sync pip-audit --strict --locked --vulnerability-service osv out/audit

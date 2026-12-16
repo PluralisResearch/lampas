@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ac731a14bf91fd6cdc20260aed8f80820943be124262e2e38b64d760ec1e2e3f # shrinks to ceiling = 12000, flights = [(15, [], true, false)]

@@ -1,0 +1,383 @@
+{
+ "inputs": {
+  "seed.json#terms": "157fc4239725b69c0b82939737a56f618ccf503146b13634d8c05da7ed0b7428",
+  "seed.json#c1": "1cfcbae8fd4691089e08efc7d3e994ae9cdc569a5d421fb45dad8bc6b50be0c8",
+  "seed.json#c2": "76cdf09a08bc5b11481b3d2a54de3a15d0e2103ce751a694e286f8570b3a7f90",
+  "seed.json#c3": "09bc93ba7ca7fd7fa91b2b420393f487b88b1015868b18cfe0e245755bf54d5b",
+  "seed.json#c4": "2dd1917547266dab59946271fb633473080161d8dc6c336a39c6eb016472c73d",
+  "seed.json#c5": "367900b789b88b65187a6f2bfa7ed261bc18b66816e96a02cb5f30f5b84b6547",
+  "seed.json#c6": "2cce37eaf10359c0a01b2c6910f4c5f182f77c313f476d7c6c55e0aa03598e45",
+  "seed.json#c7": "63d3b61ebb59e2c3cca7d9c9dcc4764171e2112629cee8aa0d73343915560ffd",
+  "seed.json#c8": "b612aa11261d82d08c382086c914730da953058a259270d2ef72eeec5b9d8f6f",
+  "seed.json#c9": "8786d59b553cbf5b7b9724f71a7095e0026296c60d3c70c79a9442365377a909",
+  "seed.json#c10": "2eb6735dea6a8d620c4399301ee27e1c41232fe9ad7f24ccbf3d3a4756b91c1c",
+  "seed.json#c11": "a41b357e92731e1d9353c55e2edd94f471a124c30db720085543ad224e79a929",
+  "seed.json#c12": "ae3f148ca511e3be1230e8c8912752f9cf61a5e41eca698e0c30c27988fd0320",
+  "seed.json#c13": "7c963e37231f34e142f6b5cefc08b491a0db783e9298320d8f8ff16ba119595c",
+  "seed.json#c14": "19aaa48799ff7e9a772551c44e9fd1acd8dc336abaa2a1d83e01980c7e67dc57"
+ },
+ "problems": [],
+ "trace_url": "https://1.1.1.1/cdn-cgi/trace",
+ "hosts": [
+  {
+   "name": "c1",
+   "instance_id": 62270062,
+   "public_ip": "192.0.2.1",
+   "ssh": true,
+   "egress_ip": "192.0.2.1",
+   "egress_loc": "GB",
+   "colo": "LHR",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+   "nproc": 256,
+   "loadavg": [
+    1.13,
+    1.72,
+    2.65
+   ],
+   "probe_port": 16753,
+   "burst_port": 16905,
+   "problems": [],
+   "origin": {
+    "asn": 16247,
+    "prefix": "192.0.0.0/8",
+    "country": "GB",
+    "registry": "ripencc",
+    "name": "M247-UK - Convergence Group (Wireless) Networks Limited, GB"
+   },
+   "ring_port": 31656
+  },
+  {
+   "name": "c2",
+   "instance_id": 62270064,
+   "public_ip": "192.0.2.2",
+   "ssh": true,
+   "egress_ip": "192.0.2.2",
+   "egress_loc": "GB",
+   "colo": "LHR",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 24,
+   "loadavg": [
+    0.07,
+    0.07,
+    0.04
+   ],
+   "probe_port": 12014,
+   "burst_port": 12092,
+   "problems": [],
+   "origin": {
+    "asn": 201838,
+    "prefix": "192.0.0.0/8",
+    "country": "NL",
+    "registry": "ripencc",
+    "name": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB"
+   },
+   "ring_port": 12939
+  },
+  {
+   "name": "c3",
+   "instance_id": 62270068,
+   "public_ip": "192.0.2.3",
+   "ssh": true,
+   "egress_ip": "192.0.2.3",
+   "egress_loc": "FR",
+   "colo": "CDG",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 32,
+   "loadavg": [
+    0.17,
+    0.17,
+    0.4
+   ],
+   "probe_port": 45323,
+   "burst_port": 45362,
+   "problems": [],
+   "origin": {
+    "asn": 5410,
+    "prefix": "192.0.0.0/8",
+    "country": "FR",
+    "registry": "ripencc",
+    "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+   },
+   "ring_port": 45392
+  },
+  {
+   "name": "c5",
+   "instance_id": 62270079,
+   "public_ip": "192.0.2.5",
+   "ssh": true,
+   "egress_ip": "192.0.2.5",
+   "egress_loc": "CZ",
+   "colo": "PRG",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 64,
+   "loadavg": [
+    1.85,
+    1.85,
+    1.87
+   ],
+   "probe_port": 10582,
+   "burst_port": 10967,
+   "problems": [],
+   "origin": {
+    "asn": 211816,
+    "prefix": "192.0.0.0/8",
+    "country": "CZ",
+    "registry": "ripencc",
+    "name": "ASERONX - ERON X s.r.o., CZ"
+   },
+   "ring_port": 18669
+  },
+  {
+   "name": "c6",
+   "instance_id": 62270083,
+   "public_ip": "192.0.2.6",
+   "ssh": true,
+   "egress_ip": "192.0.2.6",
+   "egress_loc": "SE",
+   "colo": "ARN",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 24,
+   "loadavg": [
+    0.01,
+    0.14,
+    0.15
+   ],
+   "probe_port": 50084,
+   "burst_port": 50177,
+   "problems": [],
+   "origin": {
+    "asn": 206170,
+    "prefix": "192.0.0.0/8",
+    "country": "SE",
+    "registry": "ripencc",
+    "name": "Inleed - Yelles AB, SE"
+   },
+   "ring_port": 50648
+  },
+  {
+   "name": "c7",
+   "instance_id": 62270088,
+   "public_ip": "192.0.2.7",
+   "ssh": true,
+   "egress_ip": "192.0.2.7",
+   "egress_loc": "NL",
+   "colo": "AMS",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+   "nproc": 64,
+   "loadavg": [
+    0.07,
+    0.52,
+    1.99
+   ],
+   "probe_port": 37031,
+   "burst_port": 42852,
+   "problems": [],
+   "origin": {
+    "asn": 15435,
+    "prefix": "192.0.0.0/8",
+    "country": "NL",
+    "registry": "ripencc",
+    "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+   },
+   "ring_port": 49461
+  },
+  {
+   "name": "c8",
+   "instance_id": 62270091,
+   "public_ip": "192.0.2.8",
+   "ssh": true,
+   "egress_ip": "192.0.2.8",
+   "egress_loc": "CH",
+   "colo": "ZRH",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 32,
+   "loadavg": [
+    0.04,
+    0.03,
+    0.05
+   ],
+   "probe_port": 41040,
+   "burst_port": 41049,
+   "problems": [],
+   "origin": {
+    "asn": 13030,
+    "prefix": "192.0.0.0/8",
+    "country": "CH",
+    "registry": "ripencc",
+    "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+   },
+   "ring_port": 41142
+  },
+  {
+   "name": "c9",
+   "instance_id": 62270093,
+   "public_ip": "192.0.2.9",
+   "ssh": true,
+   "egress_ip": "192.0.2.9",
+   "egress_loc": "SE",
+   "colo": "ARN",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 128,
+   "loadavg": [
+    2.27,
+    2.68,
+    2.9
+   ],
+   "probe_port": 23114,
+   "burst_port": 23134,
+   "problems": [],
+   "origin": {
+    "asn": 211927,
+    "prefix": "192.0.0.0/8",
+    "country": "SE",
+    "registry": "ripencc",
+    "name": "ARTILECT - Artilect AB, SE"
+   },
+   "ring_port": 23195
+  },
+  {
+   "name": "c10",
+   "instance_id": 62270099,
+   "public_ip": "192.0.2.10",
+   "ssh": true,
+   "egress_ip": "192.0.2.10",
+   "egress_loc": "CH",
+   "colo": "FRA",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 24,
+   "loadavg": [
+    0.84,
+    0.85,
+    0.87
+   ],
+   "probe_port": 60082,
+   "burst_port": 60165,
+   "problems": [],
+   "origin": {
+    "asn": 21040,
+    "prefix": "192.0.0.0/8",
+    "country": "CH",
+    "registry": "ripencc",
+    "name": "DATAPARK - EKT AG, CH"
+   },
+   "ring_port": 60661
+  },
+  {
+   "name": "c11",
+   "instance_id": 62270101,
+   "public_ip": "192.0.2.11",
+   "ssh": true,
+   "egress_ip": "192.0.2.11",
+   "egress_loc": "CZ",
+   "colo": "PRG",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+   "nproc": 128,
+   "loadavg": [
+    3.44,
+    5.3,
+    8.53
+   ],
+   "probe_port": 42555,
+   "burst_port": 42653,
+   "problems": [],
+   "origin": {
+    "asn": 5610,
+    "prefix": "192.0.0.0/8",
+    "country": "CZ",
+    "registry": "ripencc",
+    "name": "O2-CZECH-REPUBLIC - O2 Czech Republic, a.s., CZ"
+   },
+   "ring_port": 42785
+  },
+  {
+   "name": "c13",
+   "instance_id": 62270112,
+   "public_ip": "192.0.2.13",
+   "ssh": true,
+   "egress_ip": "192.0.2.13",
+   "egress_loc": "HU",
+   "colo": "BUD",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 192,
+   "loadavg": [
+    2.99,
+    8.48,
+    12.24
+   ],
+   "probe_port": 34697,
+   "burst_port": 34911,
+   "problems": [],
+   "origin": {
+    "asn": 5483,
+    "prefix": "192.0.0.0/8",
+    "country": "HU",
+    "registry": "ripencc",
+    "name": "MAGYAR-TELEKOM-MAIN-AS - Magyar Telekom Plc., HU"
+   },
+   "ring_port": 34948
+  },
+  {
+   "name": "c14",
+   "instance_id": 62270116,
+   "public_ip": "192.0.2.14",
+   "ssh": true,
+   "egress_ip": "192.0.2.14",
+   "egress_loc": "HU",
+   "colo": "BUD",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 384,
+   "loadavg": [
+    16.71,
+    23.71,
+    20.37
+   ],
+   "probe_port": 32408,
+   "burst_port": 33454,
+   "problems": [],
+   "origin": {
+    "asn": 5483,
+    "prefix": "192.0.0.0/8",
+    "country": "HU",
+    "registry": "ripencc",
+    "name": "MAGYAR-TELEKOM-MAIN-AS - Magyar Telekom Plc., HU"
+   },
+   "ring_port": 33874
+  }
+ ]
+}

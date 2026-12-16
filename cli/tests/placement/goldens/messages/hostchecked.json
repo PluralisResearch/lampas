@@ -1,0 +1,1 @@
+{"proxy_vars": [], "interfaces": ["lo", "eth0"], "trace": {"ip": "192.31.196.1", "loc": "XX", "colo": "YUL", "warp": "off", "error": null}, "nproc": 16, "loadavg": [0.21, 0.3, 0.25], "free_ports": [40000, 40001, 40002]}

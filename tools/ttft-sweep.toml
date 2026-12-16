@@ -1,0 +1,19 @@
+# The terms of a time-to-first-token sweep (tools/ttft-sweep, pluralis.cli.ttft_sweep): the table ANS against the rows
+# uncoded at each width. Name "raw" twice in `arms`, before and after, to bracket the coded part and see a drift.
+
+[link]
+# every ring link at 100 Mbit/s of frames, 7.5 ms each way, so a hop's round trip gains 15 ms
+mbit_s = 100.0
+delay_ms = 7.5
+
+[parts]
+label = "ttft"
+prefill_chunks = [32, 64, 128]
+arms = ["raw", "table_ans"]
+# each part through the endpoint with the stages' decode keep-warm on, one new token a request: its time to first token
+# is the prompt's prefill through the ring, and nothing after it is timed
+max_new_tokens = 1
+decode_keep_warm = true
+# set the ring up first, and take the shape off once the parts end
+setup = true
+unshape = true

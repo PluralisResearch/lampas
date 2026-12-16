@@ -1,0 +1,28 @@
+# The code the nightly's long jobs test, as git pathspecs (`tools/runner/gate.py changed`). A dispatch, the nightly's
+# one trigger, starts the long jobs whatever changed; the list decides only a scheduled run, which no workflow has, and
+# there a change to any of these since the nightly's newest green run on main starts them. Every tests/ folder and
+# every Markdown file are left out, so docs, plans and test-only merges count as no change. A `**/` matches the root
+# too, so the root pyproject.toml counts. The Cargo workspace's gate files (rustfmt's, clippy's, nextest's, cargo
+# deny's and cargo vet's) are left out too: no build or ring reads them.
+:(glob)node/**
+:(glob)contracts/**
+:(glob)cli/**
+tools/ring-run
+tools/ring-sweep
+tools/gpu-setup
+tools/gpu-build-requirements.txt
+:(glob)tools/testing/**
+:(glob)tools/nightly/**
+:(glob)**/Cargo.toml
+:(glob)**/pyproject.toml
+:(glob).cargo/**
+uv.lock
+rust-toolchain.toml
+.github/workflows/nightly.yml
+:(exclude,glob)**/tests/**
+:(exclude,glob)**/*.md
+:(exclude)node/transport/rustfmt.toml
+:(exclude)node/transport/clippy.toml
+:(exclude)node/transport/deny.toml
+:(exclude,glob)node/transport/.config/**
+:(exclude,glob)node/transport/supply-chain/**

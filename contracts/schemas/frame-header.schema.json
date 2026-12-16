@@ -1,0 +1,268 @@
+{
+  "$defs": {
+    "Codec": {
+      "description": "How a tensor's bytes are encoded on the wire: `raw` sends them as they are in memory, and `ans` sends nvCOMP's\n    ANS stream of them, whose length is the stream's and not the shape's.",
+      "enum": [
+        "ans",
+        "raw"
+      ],
+      "title": "Codec"
+    },
+    "Dtype": {
+      "description": "A tensor's element type, named as safetensors names it.",
+      "enum": [
+        "BF16",
+        "F16",
+        "F32",
+        "F8_E4M3",
+        "F8_E5M2",
+        "I32",
+        "I64",
+        "U8"
+      ],
+      "title": "Dtype"
+    },
+    "FrameHeader": {
+      "additionalProperties": false,
+      "description": "The header of frame v1: the round's plan, the payload's tensors and the stamps of the stages passed so far.",
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/Plan"
+        },
+        "stage_stamps": {
+          "items": {
+            "$ref": "#/$defs/StageStamp"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "tensors": {
+          "items": {
+            "$ref": "#/$defs/TensorDescriptor"
+          },
+          "maxItems": 16,
+          "type": "array"
+        }
+      },
+      "required": [
+        "plan",
+        "tensors",
+        "stage_stamps"
+      ],
+      "title": "FrameHeader",
+      "type": "object"
+    },
+    "Operation": {
+      "description": "The stages either prefill a prompt chunk or decode and verify the drafts of a frame's rows.",
+      "enum": [
+        "decode",
+        "prefill"
+      ],
+      "title": "Operation"
+    },
+    "Plan": {
+      "additionalProperties": false,
+      "description": "One round's work, identified by ring epoch, fencing token and plan id; the coordinator ignores a result whose\n    identity is stale.",
+      "properties": {
+        "fencing_token": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "operation": {
+          "$ref": "#/$defs/Operation"
+        },
+        "plan_id": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "released_sessions": {
+          "items": {
+            "$ref": "#/$defs/SessionRef"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "ring_epoch": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/PlanRow"
+          },
+          "maxItems": 64,
+          "type": "array"
+        }
+      },
+      "required": [
+        "ring_epoch",
+        "fencing_token",
+        "plan_id",
+        "operation",
+        "rows",
+        "released_sessions"
+      ],
+      "title": "Plan",
+      "type": "object"
+    },
+    "PlanRow": {
+      "additionalProperties": false,
+      "description": "One session's positions in a round, from `start_position` to `start_position + position_count - 1`; a frame\n    carries drafter taps for the row's last `tap_count` positions alone, the ones a draft reads.",
+      "properties": {
+        "position_count": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "session_epoch": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "session_id": {
+          "description": "an opaque name of 1 to 64 ASCII letters, digits, underscores or hyphens",
+          "pattern": "^[A-Za-z0-9_-]{1,64}(?!\\n)$",
+          "type": "string"
+        },
+        "start_position": {
+          "description": "a token position, counted from 0",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tap_count": {
+          "maximum": 1024,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "token_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1024,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "session_id",
+        "session_epoch",
+        "start_position",
+        "position_count",
+        "tap_count",
+        "token_ids"
+      ],
+      "title": "PlanRow",
+      "type": "object"
+    },
+    "SessionRef": {
+      "additionalProperties": false,
+      "description": "A session at one placement, named by its id and its epoch, as a row names them.",
+      "properties": {
+        "session_epoch": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "session_id": {
+          "description": "an opaque name of 1 to 64 ASCII letters, digits, underscores or hyphens",
+          "pattern": "^[A-Za-z0-9_-]{1,64}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "session_epoch"
+      ],
+      "title": "SessionRef",
+      "type": "object"
+    },
+    "StageStamp": {
+      "additionalProperties": false,
+      "description": "One stage's stamp, in microseconds on its own monotonic clock (low 32 bits): `arrival_us` when the frame reached\n    the stage, `started_us` when the worker began the frame's compute, `departure_us` when the stage sent its\n    output.",
+      "properties": {
+        "arrival_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "departure_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "started_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "arrival_us",
+        "started_us",
+        "departure_us"
+      ],
+      "title": "StageStamp",
+      "type": "object"
+    },
+    "TensorDescriptor": {
+      "additionalProperties": false,
+      "description": "One tensor of the payload: its name, element type, shape, codec and byte range within the payload.",
+      "properties": {
+        "byte_length": {
+          "maximum": 268435456,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "byte_offset": {
+          "maximum": 268435456,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "codec": {
+          "$ref": "#/$defs/Codec"
+        },
+        "dtype": {
+          "$ref": "#/$defs/Dtype"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}(?!\\n)$",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "dtype",
+        "shape",
+        "codec",
+        "byte_offset",
+        "byte_length"
+      ],
+      "title": "TensorDescriptor",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/FrameHeader"
+}

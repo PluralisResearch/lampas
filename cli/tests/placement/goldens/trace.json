@@ -1,0 +1,203 @@
+{
+ "inputs": {
+  "seed.json#terms": "89e70749b68ea3d54dc348e26d3ad005376c13f862ec35b46b83d989f3710f0c",
+  "seed.json#c1": "a132c7edcbd11e8ddac9242e1ee46e218e7f546849fb388db80ec10a1525ec64",
+  "seed.json#c2": "c88d18d9d27d39e60c53fbe5353d63dad5529e0ce94187476651a2d75e0e3a8d",
+  "seed.json#c3": "2f28b81f4073358b07d35c2663ec1954dec1a9c48cc6b838146df15aec9c804e",
+  "check.json#terms": "fa34afb8eff471e2659d9163d33200c447512a400f54af510c88a49432b3c1e1",
+  "check.json#c1": "6902193631fb06a3e12489b54462a4a4dc4529994437be8a96e4769a78587c9d",
+  "check.json#c2": "f27c63592942d0ec3a14d16f300c8515f1907f5dda43f782133b11217e6a0b70",
+  "check.json#c3": "5c5a9eef3f5ebb07537568a20add9c1ffe7ffba48ffd1569c97cc55d75543875",
+  "probe.json#terms": "d38f5fd751145a1806177a97869baf8f2a0c4f6cc3d68cb08643a0aa515c38aa",
+  "probe.json#c1": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "probe.json#c2": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "probe.json#c3": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "probe.json#c1>c2": "2b2889bb7ea379f79938818af890ecb4800cd8e3ba1ac05de00895483be6cb3b",
+  "probe.json#c2>c1": "cced9fc99401a0af7236a81cec4d1ee7f882bf8e59f32f7f51f410c54e0cd4ec",
+  "burst.json#terms": "98fff133c817717d66c1ce792d4fb0927cb416f0abb6d4fd6a3094f3ff223cf2",
+  "burst.json#c1": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+  "burst.json#c2": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+  "burst.json#c3": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+  "burst.json#c1>c2": "322e872fabdd0d2fa96856794a5d46f2c77b4b8b7e28fdd69bdbc451c0e637f0",
+  "burst.json#c2>c3": "aed721ef9ead4935224112441768f8ef0de70c6934fc8e056ded9ac7664be507",
+  "choice.json": "ab606471f4dd696b170f4c2afe462c0bc12f0bc74237b57d142d427c5b913436"
+ },
+ "problems": [],
+ "utc": "2026-11-04T18:00:00.000000+00:00",
+ "hops": [
+  {
+   "src": "c1",
+   "dst": "c2",
+   "target": "192.52.193.1",
+   "source": "10.0.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "10.0.0.1"
+       ],
+       "rtt_ms": [
+        0.412,
+        0.388,
+        0.371
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "198.51.100.1",
+        "198.51.100.2"
+       ],
+       "rtt_ms": [
+        1.204,
+        1.311,
+        1.198
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.52.193.1"
+       ],
+       "rtt_ms": [
+        3.402,
+        3.388,
+        3.391
+       ]
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      64501,
+      64497
+     ]
+    }
+   ],
+   "origins": {
+    "10.0.0.1": null,
+    "198.51.100.1": {
+     "asn": 64501,
+     "prefix": "198.51.100.0/24",
+     "country": "XX",
+     "registry": "other",
+     "name": "EXAMPLE-TRANSIT - Example Transit, XX"
+    },
+    "198.51.100.2": {
+     "asn": 64501,
+     "prefix": "198.51.100.0/24",
+     "country": "XX",
+     "registry": "other",
+     "name": "EXAMPLE-TRANSIT - Example Transit, XX"
+    },
+    "192.52.193.1": {
+     "asn": 64497,
+     "prefix": "192.52.193.0/24",
+     "country": "XX",
+     "registry": "other",
+     "name": "EXAMPLE-C2 - Example Network c2, XX"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  },
+  {
+   "src": "c2",
+   "dst": "c1",
+   "target": "192.31.196.1",
+   "source": "10.0.0.2",
+   "refused": null,
+   "routes": [
+    {
+     "probe": "udp",
+     "route": [
+      {
+       "ttl": 1,
+       "addresses": [
+        "10.0.0.1"
+       ],
+       "rtt_ms": [
+        0.412,
+        0.388,
+        0.371
+       ]
+      },
+      {
+       "ttl": 2,
+       "addresses": [],
+       "rtt_ms": []
+      },
+      {
+       "ttl": 3,
+       "addresses": [
+        "198.51.100.1",
+        "198.51.100.2"
+       ],
+       "rtt_ms": [
+        1.204,
+        1.311,
+        1.198
+       ]
+      },
+      {
+       "ttl": 4,
+       "addresses": [
+        "192.31.196.1"
+       ],
+       "rtt_ms": [
+        3.402,
+        3.388,
+        3.391
+       ]
+      }
+     ],
+     "printed": [],
+     "refused": null,
+     "as_path": [
+      64501,
+      64496
+     ]
+    }
+   ],
+   "origins": {
+    "10.0.0.1": null,
+    "198.51.100.1": {
+     "asn": 64501,
+     "prefix": "198.51.100.0/24",
+     "country": "XX",
+     "registry": "other",
+     "name": "EXAMPLE-TRANSIT - Example Transit, XX"
+    },
+    "198.51.100.2": {
+     "asn": 64501,
+     "prefix": "198.51.100.0/24",
+     "country": "XX",
+     "registry": "other",
+     "name": "EXAMPLE-TRANSIT - Example Transit, XX"
+    },
+    "192.31.196.1": {
+     "asn": 64496,
+     "prefix": "192.31.196.0/24",
+     "country": "XX",
+     "registry": "other",
+     "name": "EXAMPLE-C1 - Example Network c1, XX"
+    }
+   },
+   "shown_by": [
+    "udp"
+   ],
+   "proven": true
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+# The pull-request workflow, for pull requests, merge groups and the push to main. The select job decides which jobs
+# run (tools/runner/gate.py). A merge group runs every job. A pull request runs python and checks, and rust, audit and
+# gpu-setup only when the change touches a path the job reads, or every job when it touches the selection or this file.
+# A push to main runs checks alone, since the landing tested the merged tree and a dispatched nightly.yml runs every
+# job in full but python.yml's and gpu-setup.yml's. Each job runs only when selected. The gate job, created on every
+# run, passes only when every job that ran succeeded and every other job was skipped, and records why each skipped job
+# didn't run. When GitHub is the gate, a ruleset requires this gate and pr-title.yml's title check, both created on
+# every event they run on, so no required check sits "Expected". The title check is its own workflow because it alone
+# also runs when the title is edited: a run of this workflow on an edit would replace the gate's verdict with one that
+# ran nothing else. A draft runs nothing and its gate fails, so a verdict on a draft can't stand for the ready pull
+# request while the ready one's jobs run.
+#
+# Each call of a reusable workflow carries zizmor's self-repository ignore: it asks for the `uses: $/...` form, which
+# the pinned actionlint (1.7.12) refuses in a call, and GitHub resolves a job-level call from the caller's own commit,
+# never from a runner's files, so an earlier step can't change what it runs.
+name: ci
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
+    types: [checks_requested]
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    name: select (the jobs this event runs)
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      selection: ${{ steps.select.outputs.selection }}
+      rust: ${{ steps.select.outputs.rust }}
+      python: ${{ steps.select.outputs.python }}
+      checks: ${{ steps.select.outputs.checks }}
+      audit: ${{ steps.select.outputs.audit }}
+      gpu-setup: ${{ steps.select.outputs.gpu-setup }}
+    steps:
+      # Two commits deep: a pull request's change is its test merge against the merge's first parent.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: select
+        env:
+          EVENT: ${{ github.event_name }}
+        run: python3 tools/runner/gate.py select --event "$EVENT"
+
+  rust:
+    needs: select
+    if: needs.select.outputs.rust == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/rust.yml # zizmor: ignore[self-repository]
+
+  python:
+    needs: select
+    if: needs.select.outputs.python == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/python.yml # zizmor: ignore[self-repository]
+
+  checks:
+    needs: select
+    if: needs.select.outputs.checks == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/checks.yml # zizmor: ignore[self-repository]
+
+  audit:
+    needs: select
+    if: needs.select.outputs.audit == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/audit.yml # zizmor: ignore[self-repository]
+
+  gpu-setup:
+    needs: select
+    if: needs.select.outputs.gpu-setup == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/gpu-setup.yml # zizmor: ignore[self-repository]
+
+  gate:
+    name: gate
+    needs: [select, rust, python, checks, audit, gpu-setup]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: every job that ran succeeded, and every other job was skipped
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+        run: python3 tools/runner/gate.py verify

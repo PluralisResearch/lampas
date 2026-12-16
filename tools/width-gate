@@ -1,0 +1,7 @@
+#!/bin/sh
+# tools/width-gate measure ... | judge DIR...: the kernel width gate, run on the benchmark commit before a benchmark
+# session; measure times, counts and profiles one stage on the box that holds its checkpoint, and judge holds every
+# kernel family to its bar. The logic and its usage are pluralis.testing.profiling.width_gate, run by the workspace's
+# interpreter after `uv sync --frozen` (tools/gpu-setup --profile on a GPU box, which installs Nsight Systems).
+set -eu
+exec uv run --no-sync python -m pluralis.testing.profiling.width_gate "$@"

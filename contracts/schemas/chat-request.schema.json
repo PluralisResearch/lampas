@@ -1,0 +1,390 @@
+{
+  "$defs": {
+    "AssistantMessage": {
+      "additionalProperties": false,
+      "description": "An earlier assistant turn: its text, its reasoning when the client kept it, and its tool calls.",
+      "properties": {
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reasoning_content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "role": {
+          "enum": [
+            "assistant"
+          ]
+        },
+        "tool_calls": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ToolCall"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "AssistantMessage",
+      "type": "object"
+    },
+    "ChatExtension": {
+      "additionalProperties": false,
+      "description": "This endpoint's extension of a request: `return_token_ids`, vLLM's name for the same request, asks the\n    response to carry the prompt's and the completion's token ids.",
+      "properties": {
+        "return_token_ids": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "title": "ChatExtension",
+      "type": "object"
+    },
+    "ChatRequest": {
+      "additionalProperties": false,
+      "description": "A chat completions request, with only the fields the endpoint honours. `max_completion_tokens` and its older\n    name `max_tokens` are the token limit, None when neither is given.",
+      "properties": {
+        "max_completion_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "messages": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SystemMessage"
+              },
+              {
+                "$ref": "#/$defs/UserMessage"
+              },
+              {
+                "$ref": "#/$defs/AssistantMessage"
+              },
+              {
+                "$ref": "#/$defs/ToolMessage"
+              }
+            ],
+            "discriminator": {
+              "mapping": {
+                "assistant": "#/$defs/AssistantMessage",
+                "system": "#/$defs/SystemMessage",
+                "tool": "#/$defs/ToolMessage",
+                "user": "#/$defs/UserMessage"
+              },
+              "propertyName": "role"
+            }
+          },
+          "maxItems": 512,
+          "minItems": 1,
+          "type": "array"
+        },
+        "model": {
+          "type": "string"
+        },
+        "n": {
+          "default": 1,
+          "enum": [
+            1
+          ]
+        },
+        "parallel_tool_calls": {
+          "default": true,
+          "enum": [
+            true
+          ]
+        },
+        "pluralis": {
+          "$ref": "#/$defs/ChatExtension",
+          "default": {
+            "return_token_ids": false
+          }
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stream": {
+          "default": false,
+          "type": "boolean"
+        },
+        "stream_options": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StreamOptions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tool_choice": {
+          "default": "auto",
+          "enum": [
+            "auto"
+          ]
+        },
+        "tools": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Tool"
+          },
+          "type": "array"
+        },
+        "top_p": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "model",
+        "messages"
+      ],
+      "title": "ChatRequest",
+      "type": "object"
+    },
+    "FunctionCall": {
+      "additionalProperties": false,
+      "description": "The function an assistant's earlier tool call named, with its arguments as the JSON text the model wrote.",
+      "properties": {
+        "arguments": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "title": "FunctionCall",
+      "type": "object"
+    },
+    "FunctionSpec": {
+      "additionalProperties": false,
+      "description": "A function a tool offers: its name, its description and its parameters' JSON Schema, as the client wrote them.\n    `strict` is taken only false, since no grammar holds the model to the schema, and a false one is never written.",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "type": "string"
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "strict": {
+          "default": false,
+          "enum": [
+            false
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "FunctionSpec",
+      "type": "object"
+    },
+    "StreamOptions": {
+      "additionalProperties": false,
+      "description": "What a stream adds before its end: the usage chunk, when asked.",
+      "properties": {
+        "include_usage": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "title": "StreamOptions",
+      "type": "object"
+    },
+    "SystemMessage": {
+      "additionalProperties": false,
+      "description": "The system prompt, which comes first when there is one.",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "system"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "SystemMessage",
+      "type": "object"
+    },
+    "Tool": {
+      "additionalProperties": false,
+      "description": "A tool the model may call.",
+      "properties": {
+        "function": {
+          "$ref": "#/$defs/FunctionSpec"
+        },
+        "type": {
+          "enum": [
+            "function"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "function"
+      ],
+      "title": "Tool",
+      "type": "object"
+    },
+    "ToolCall": {
+      "additionalProperties": false,
+      "description": "One tool call of an assistant's earlier turn.",
+      "properties": {
+        "function": {
+          "$ref": "#/$defs/FunctionCall"
+        },
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "function"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "function"
+      ],
+      "title": "ToolCall",
+      "type": "object"
+    },
+    "ToolMessage": {
+      "additionalProperties": false,
+      "description": "A tool's result, for the call `tool_call_id` names.",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "tool"
+          ]
+        },
+        "tool_call_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "content",
+        "tool_call_id"
+      ],
+      "title": "ToolMessage",
+      "type": "object"
+    },
+    "UserMessage": {
+      "additionalProperties": false,
+      "description": "A user's turn.",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "user"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "UserMessage",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ChatRequest"
+}

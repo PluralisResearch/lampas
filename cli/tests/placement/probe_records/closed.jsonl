@@ -1,0 +1,14 @@
+{"at_ms":0,"line":"closed","direction":"outbound","reason":"local","cause":"none","orderly":true}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"peer","cause":"none","orderly":true}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"protocol","cause":"none","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"timed_out","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"reset","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"closed_by_peer","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"bad_record","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"key_refused","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"truncated","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"transport_error","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"locally_closed","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"path_refused","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"path_left","orderly":false}
+{"at_ms":0,"line":"closed","direction":"inbound","reason":"io","cause":"other","orderly":false}

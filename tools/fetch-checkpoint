@@ -1,0 +1,9 @@
+#!/bin/sh
+# tools/fetch-checkpoint MODEL_ID FOLDER [--workers N] [--deadline-s S]: download exactly the files the engine pins for
+# a model's checkpoint into FOLDER, each kept only with its pinned size and SHA-256. HF_HUB_DISABLE_XET=1 keeps
+# huggingface_hub on plain HTTPS downloads, since the xet protocol stalled for tens of minutes on rented boxes, and
+# HF_HUB_DISABLE_TELEMETRY=1 keeps it from sending telemetry or asking the Hub for its list of agent harnesses. The
+# logic and its usage are pluralis.testing.fetch, run by the workspace's interpreter after `uv sync --frozen`.
+set -eu
+export HF_HUB_DISABLE_XET=1 HF_HUB_DISABLE_TELEMETRY=1
+exec uv run --no-sync python -m pluralis.testing.fetch "$@"

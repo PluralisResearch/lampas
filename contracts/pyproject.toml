@@ -1,0 +1,19 @@
+[project]
+name = "pluralis-contracts"
+version = "0.1.0"
+description = "The message formats that cross a process or a language: frame v1, the epoch manifest and execution profile, the round record."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+    "msgspec>=0.22",
+]
+
+[build-system]
+requires = ["uv_build==0.12.3"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pluralis.contracts"
+
+[tool.deptry]
+known_first_party = ["pluralis"]

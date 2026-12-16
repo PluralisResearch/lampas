@@ -1,0 +1,7 @@
+#!/bin/sh
+# tools/hook-lanes commit|push LANE... : the commit and pre-push hooks' lanes, on the hook box when git's lanes.box
+# names one and here otherwise. The logic is tools/runner/hook_lanes.py, run by the workspace's interpreter; its
+# docstring has the usage.
+set -eu
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+exec uv run --no-sync python "$here/runner/hook_lanes.py" "$@"

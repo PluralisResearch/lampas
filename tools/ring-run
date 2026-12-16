@@ -1,0 +1,11 @@
+#!/bin/sh
+# tools/ring-run run|teardown|setup|part|shape|unshape|links ...: the cross-box ring's operator command, run from the
+# repository root under `op run` so the vast key reaches it only at run time. `run` and `teardown` are
+# pluralis.cli.ring_run, a session's `setup`, `part` and link commands pluralis.cli.ring_session, each run by the
+# workspace's interpreter after `uv sync --frozen`.
+set -eu
+case "${1-}" in
+setup | part | shape | unshape | links) module=ring_session ;;
+*) module=ring_run ;;
+esac
+exec uv run --no-sync python -m "pluralis.cli.$module" "$@"

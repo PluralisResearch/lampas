@@ -1,0 +1,39 @@
+[project]
+name = "pluralis-cli"
+version = "0.1.0"
+description = "The command line that places a ring's stages on rented boxes, then sets the ring up, serves and measures a workload on it and tears it down: ring placement and the ring run's orchestration."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+# The command imports no engine code: each model's facts come from its generated table (`models.json`), and `box` runs
+# the test kit only where the kit is installed. `up` draws its ring table and serving footer with rich, its chat's input
+# line and toolbar with prompt_toolkit, imported only once the chat opens, and placement's alternation solves with
+# scipy's HiGHS. The vast CLI isn't a dependency: the vast calls run the one on PATH, else the release they're written
+# against through uvx, in an environment of its own whose exact pins stay out of this lock.
+dependencies = [
+    "msgspec>=0.22",
+    "numpy>=2.5",
+    "pluralis-contracts",
+    "pluralis-telemetry",
+    "prompt-toolkit>=3.0.53",
+    "rich>=15.0",
+    "scipy>=1.18",
+]
+
+# The one line that names the command; every module keeps a plain name.
+[project.scripts]
+lampas = "pluralis.cli.dispatch:main"
+
+[build-system]
+requires = ["uv_build==0.12.3"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pluralis.cli"
+
+[tool.deptry]
+known_first_party = ["pluralis"]
+
+# Our packages share the top-level name `pluralis`, so deptry cannot see an import of one of them;
+# tools/lint/package_deps.py checks the declarations between our own packages instead.
+[tool.deptry.per_rule_ignores]
+DEP002 = ["pluralis-contracts", "pluralis-telemetry"]

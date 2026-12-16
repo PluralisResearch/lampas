@@ -1,0 +1,119 @@
+# Raised ceilings for named files (tools/lint/file_size.py). The default limits are 600 physical lines for a Python or
+# Rust source module and 1,000 for a test file. An entry names the file, its new ceiling and why the file must stay
+# whole; a long kernel that must stay in one reading frame is the expected kind. An entry whose file is gone or back
+# under the default limit fails as stale.
+#
+# [[exempt]]
+# path = "node/engine/src/pluralis/engine/kernels/<name>.py"
+# max_lines = 900
+# reason = "<why the kernel stays in one file>"
+
+[[exempt]]
+path = "cli/tests/placement/test_launcher.py"
+max_lines = 1001
+reason = "the launcher's tests share this file's stand-in boxes and mailbox helpers; moving the test ring's cut to the CLI split one import into two, which took it 1 line past 1,000, and splitting its tests by concept is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/placement/probe.py"
+max_lines = 628
+reason = "the box gets this one file and runs it on its own python3, so its commands cannot move to modules of their own; both ends of a burst printing their frames so far when its connection closes, fails or stalls, with the sender's write bound and the keep-warm thread's kept error, took it 24 lines past 600, and each relay timing the frames it forwards, so a lap names its slow hops, 4 more"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/down.py"
+max_lines = 638
+reason = "the teardown's passes and the windows they give a lost box and a box whose own call got no answer are one mechanism; that second window and the line that says it took the file 19 lines past 600, holding stdout for the whole command, so a provider call's line never joins `--json`'s steps, 9 more, noting every stop and dropping each line a closed terminal refuses, 8 more, saying when a given-up box's records never came home and finding `reproduce`'s pulls, 2 more, and splitting the passes from the run's record is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/vast.py"
+max_lines = 658
+reason = "the client's calls, the waits out of vast's rate limit around them and a release's destroy, one listing a look for every box, are one mechanism over the same calls; keeping each box a failed listing reaches to the next look took the file 8 lines past 600, reading each call's output from files within its bound and the one listing a step's boxes share 50 more, and moving the destroy to a module of its own is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/tests/placement/test_down.py"
+max_lines = 1078
+reason = "the teardown's cases share this file's served ring, fake clocks and fault helpers; the table of one unanswered call took it 47 lines past 1,000, the crash script's note on reading the ring by its served boxes one more, the `--json` row of a `down` under vast's rate limit 11 more, the line of a given-up box whose records never came home one more, and the rows of a lost tail whose newest pull came home into a `reproduce` part's folder 18 more, and splitting its tests by concept is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/tests/placement/test_network.py"
+max_lines = 1036
+reason = "the network steps' tests share this file's stand-in boxes and its routes recorded on vast; the check's dark-box scenario and the host check's other tests, met in one merge, took it 22 lines past 1,000, the scenario's box whose own network's router answers 9 more, the check's line naming why the direct boxes' sites seat no ring 2 more and the rerun's box released beside a held one 3 more, and splitting its tests by concept is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/tests/placement/test_cloud.py"
+max_lines = 1038
+reason = "the seed tests share the stand-in AWS account and vast boxes; checking a seed stopped after the security group opens and before the AWS launch takes the file 16 lines past 1,000, and the stopped seed's AWS place checked as recorded at its estimate's price, 8 more, and, met in a merge of main, the dry run's check of a capped seed's words and a GCP seed with no cap deleted at the guards' instant 14 more"
+
+[[exempt]]
+path = "cli/tests/placement/test_reproduce.py"
+max_lines = 1423
+reason = "reproduce's tests share this file's stand-in ring, preregistration and published-record helpers; the commit rule's rows, HEAD's parent let through and a child of HEAD and a parentless commit refused, took it 7 lines past 1,000, the workload's lines given their recorded prompt lengths and token limits, which a part's records are bounded by, 5 more, a long part's records brought home and read within the bounds its workload sets, through the stand-in tail's frame digests, 43 more, a short part's box samples read through the run to its line, record and log, 46 more, a SIGTERM as a short part's records are read, held until its entry is written, 30 more, a long part that ends short read for its stall within its own bound, 13 more, a head lost mid-part with its stage records home in its minute pulls, the run's pace each test may set and the head's pulls priced, 56 more, the published record a validation's and one that is a working check judged no rate, 19 more, and splitting its tests by concept is a structure pull request of its own, and the judge table's rate change for each class, a working check's none, 6 more, and the dataset table's expected column, blank on a working check and on a resume after one, 35 more, and the final report's expected rates read apart from the live table, the stand-in tail's held part and its classes from the workload, and the rows a short part keeps over a resume of three datasets, 63 more, and the command rows for a dataset split across attempts, a bench signal after its requests reach disk, and a request archive over the old bounds add 47 lines, and the resumed benchmark replaying a held request and reporting the large request file from inside the session add 32 lines, and the stand-in tail recording one request twice, with the resumed rerun whose views count it once, 13 more, and, met in a merge of main, the cap test's trace made again over each seed it gives 2 more, the held-box test's dry run refused as its run is 3 more, and a preregistration of one stage refused at its command line 3 more"
+
+[[exempt]]
+path = "cli/tests/placement/test_up.py"
+max_lines = 1213
+reason = "up's tests share this file's scripted run, stand-in placement and waiting-view helpers; the end-of-search table's rows for a trace's refused routes, a burst's stalled and unmeasured connections, too few checked machines and a refusal record no unlink removes, met in one merge with the placement history's test, took it 90 lines past 1,000, its rows for a pair no connect reached either way 37 more, a fill round's short add followed by the add it names, with the step table's rows and the end of a search each bound stops, 86 more, and splitting its tests by concept is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/box.py"
+max_lines = 626
+reason = "every ssh and scp call to a box runs through one pump, and a call that gets no answer is asked again beside it (`Box.tried`); asking a copy home again, a step that returns its reason and the line a failed copy home says took it 26 lines past 600, and moving the copies out of the calls is a structure pull request of its own"
+
+[[exempt]]
+path = "node/transport/crates/transport/src/tcp.rs"
+max_lines = 604
+reason = "the acceptor's loop owns the listener and the connections still waiting, which it drops before it queues the last expected link so that `accept` waits on its queue alone; that drop took the file 4 lines past 600, and moving the pairing out of the TCP adapter is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/placement/records.py"
+max_lines = 611
+reason = "every placement step's record shares this file's digests and reader, which each step's staleness check reads; the lap record holding each wide hop as its relay timed it, which choose prices a hop by, took it 4 lines past 600, the delivery the choice modelled for each such hop, which finds the box at fault, 2 more, a host check's word that its problems only suspect its box 3 more, its word that the check refused the box for a fault of its own 2 more, and splitting the records by step is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/placement/fleet.py"
+max_lines = 848
+reason = "the seed's offers, its creates, its waits and the release share this file's holdings and candidate states; creating a machine's boxes one at a time, in waves that each wait for the boxes before them to run, took it 33 lines past 600, every search's rule passing over the machines a ring's measurement refused 3 more, each box carrying the instant of the wait that took it 2 more, a create vast refuses as gone remembered, its pick moved from vast's offers read again and the rental stopped once its set no longer seats the ring 64 more, each set judged in the cluster map of the step that judges it 4 more, the picks still to be created taken at vast's listing read again and given no create where it joins one to a box the run holds or made 46 more, a pick that read no longer passes, places or keeps apart moved as a refused one is and a set it prices past the ceiling stopped 15 more, and splitting the creates from the release is a structure pull request of its own, and judging all outstanding places at a refreshed listing, while keeping the terms of each create and returning the stop to seed before any queued cloud rental, adds 29 lines, and the named machine's offer taken at the row the seed's own search lists, newer than the hunt's look, with the reason a stopped rental gives each place it never reached, 20 more, and one judgement of a named machine's listed row, which the hunt's looks share, 20 more, and, met in a merge of main, the shared reader for the seed's listing and origins files and their one-line refusals 11 more and its refusal of a nesting past the decoder's depth 2 more"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/placement/command.py"
+max_lines = 696
+reason = "the steps' parser, their entry points and the module text that names what each step writes and destroys share this file; check, probe and survey releasing each box they pin a fault on took it to 600, the seed's bound on the stages behind one public address 3 more, the search's refusals from the check's shortfall and a provider's failure 23 more, the check's record marking each box it refused for a fault of its own 7 more, the seed's price with the boxes outside the ring to their release and its record of the plan's release saving 7 more, and the seed handing its rental vast's offers read again 1 more, met in merges of main; moving the steps' entry points to modules of their own is a structure pull request of its own, and recording each revised seed estimate before a create and skipping queued cloud boxes after a stop add 3 lines, and the seed recording its cloud places after a vast stop instead of skipping them 2 more, and the seed handing the named offer only a read after its hunt and keeping every read's rows for a site's lowest uplink 5 more, and each pick's own row, the named machine's among them, joining what a site's record reads 1 more, and, met in a merge of main, checking the dry run's saved listing and origins with the seed's own offer selection 27 more and running the seed's own choice there, its cloud boxes priced against its cap and a hunt's machine taken at its best, 16 more"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/placement/network.py"
+max_lines = 611
+reason = "the network steps share this file's calls to a box and their bounds; a host check marking when its problems only suspect its box, its card's failure read by ssh's own words, and the burst copying each receiver's logs again within its caller's bound, took it 10 lines past 600, its pools and sleeps taking the operator's stop from `stops` 1 more, and splitting the steps' calls by step is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/placement/walk.py"
+max_lines = 620
+reason = "the exact choose's program, its rows and its refusals read one pool in one reading frame; the fills' free cards and each cluster's one place, with the cluster's rows and the refusal that names the rule, took it 20 lines past 600, and moving the trails' timing or the refusals to a module of their own is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/placement/grow.py"
+max_lines = 667
+reason = "add and add --fill share this file's admission, rental and settle helpers; add reading vast's offers again for a pick vast refuses as gone, with the set's own picks among that read's offers, and the shortfall read from the run's records, which `up` and `reproduce` rent once an add falls short, took it 22 lines past 600 in one merge of main, its picks and their replacement kept apart from the run's clusters in a read again's map 5 more, and moving the fill round to a module of its own is a structure pull request of its own, and the refreshed listing includes the offer and machine ids before refusals while the add still judges its answering boxes, adding 3 lines, and judging held and newly created boxes on the same cluster map for ordinary adds and saved fills takes 34 more lines"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/rental.py"
+max_lines = 618
+reason = "the offer rule, its refusals in the order it checks them and the label rules every provider shares sit in this one file, which each search and the gpu lane read; passing over a machine a ring's measurement refused took it 4 lines past 600, passing over an offer vast refused as gone while vast lists it from the same start 8 more, a cap the rule checks only when a run gives one 1 more, the one reading of a record's geolocation that the offer and a refused seed's shortfall share 5 more, and splitting the labels from the offer rule is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/reproduce.py"
+max_lines = 649
+reason = "reproduce's one pass over a part, from its words to its record, reads in one file; passing the part its own copy bound, which its workload and ring size, took the ring's call one argument a line and the file 7 lines past 600, a part that ended short naming the site its hops lost packets into, and a stop at a part's end held until its entry is written, 11 more, that stop said on screen as it lands, 1 more, no box samples read for a part that never ran to its end, 9 more, each box before the tail pulled home every minute as `up` pulls it, 7 more, the expected rates projected from the rerun's own label as a part opens and as it ends, as the judge projects them, 14 more, and moving the part's run out of Measure is a structure pull request of its own"
+
+[[exempt]]
+path = "cli/src/pluralis/cli/placement/cloud.py"
+max_lines = 614
+reason = "the seed's cloud boxes share this file's plan, prices, rents, guards and admission over AWS and GCP; recording each cloud place a vast stop never reached as not created at the price the seed's estimate holds, so a later add credits it, took it 12 lines past 600, and splitting each cloud's rents from the seed's plan is a structure pull request of its own, and, met in a merge of main, the seed's deletion instant under an optional cap 2 more"
+
+[[exempt]]
+path = "cli/tests/placement/test_fleet_seed_offers.py"
+max_lines = 1130
+reason = "the seed's offer tests share this file's stand-in listings, the PLACE-42 seed table and the named machine's fixtures; the seed's own search pricing the named machine's offer anew and a card only an earlier read listed kept out of the free cards took it 40 lines past 1,000, and the named offer kept at the hunt's live row over a plan's saved listing, a row of another machine refused and a site's lowest uplink kept past the read that listed it 57 more, and splitting the refusal table from the offer tests is a structure pull request of its own, and the named table's terms for the newer read 1 more, and a card a read lists under another offer kept rented and the named machine's site given its own uplink 32 more"
+
+[[exempt]]
+path = "cli/tests/placement/test_ring_session.py"
+max_lines = 1010
+reason = "the session's tests share this file's fake boxes, setup and resume fixtures; a resume whose held request its earlier attempt recorded twice more, refused in the SESSION-11 table, took it 10 lines past 1,000, and splitting the resume tests from the session's is a structure pull request of its own"

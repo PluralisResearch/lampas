@@ -1,0 +1,157 @@
+# The knob registry: every value of the execution profile, and every knob whose home is the engine's code, with its
+# unit, its range, where its default comes from, when a change takes effect and the decision that sets it. The
+# contracts lane checks that the profile's entries are exactly the profile's fields (KNOBS-1), that each range and
+# value set equals the type's, that the manifest decoder accepts each knob at its bounds and refuses it one step past
+# them, naming the field (KNOBS-2), and that each code knob's setting holds the value entered here (KNOBS-3). A new
+# profile knob lands as one change: its decision, its entry here, its field in `pluralis.contracts.profile`, and its
+# regenerated goldens; a new code knob as its decision, its entry here and its sourced setting in the engine.
+#
+# default_source: plugin (the model plugin's profile or the model card; a code knob of this source lists in `default`
+# the ids of the models its setting is on for), fleet (one value for every ring, given in `default`), operator
+# (whoever writes the manifest chooses; no fleet value is decided), launcher (the program that writes the manifest
+# fills in what it runs). A string knob states its type's `pattern`, and a flag its fleet `default`, false or true.
+# lands: epoch for a profile knob, since the profile travels in the epoch manifest and a change is a new epoch; code
+# for a knob whose `path` names a setting in the engine's, the transport's or the test kit's code, where a change is
+# reviewed with its new source, and in the engine's or the transport's makes a new build, which every stage of a ring
+# must run.
+
+[[knob]]
+path = "profile.sampling.temperature_milli"
+unit = "thousandths"
+minimum = 0
+maximum = 2000
+default_source = "plugin"
+lands = "epoch"
+decision = "A ring's default is the model card's temperature (1.0 for DeepSeek V4), where its rates are claimed. Temperature 0 is greedy decoding, which a request may ask for on any ring, but as a ring's default it is a test setting, so the profile holds 0 only with profile.test_ring_greedy, a greedy test ring's, and refuses it without the flag."
+
+[[knob]]
+path = "profile.sampling.top_p_milli"
+unit = "thousandths"
+minimum = 1
+maximum = 1000
+default_source = "plugin"
+lands = "epoch"
+decision = "The model card's top-p, never lowered to raise acceptance (1.0 for DeepSeek V4)."
+
+[[knob]]
+path = "profile.sampling.agentic_top_p_milli"
+unit = "thousandths"
+minimum = 1
+maximum = 1000
+default_source = "plugin"
+lands = "epoch"
+decision = "The model card's top-p for agentic turns (0.95 on the DeepSeek V4 Flash card)."
+
+[[knob]]
+path = "profile.drafting_rule"
+values = ["sampled", "point_mass"]
+default = "sampled"
+default_source = "fleet"
+lands = "epoch"
+decision = "Each draft is sampled from the drafter's distribution and kept with probability min(1, p/q), the rule DSpark was trained for; point-mass drafts stay as the comparison arm."
+
+[[knob]]
+path = "profile.draft_length"
+unit = "drafts"
+minimum = 0
+maximum = 32
+default_source = "plugin"
+lands = "epoch"
+decision = "K, the drafts a decode round verifies: the drafter's block size (5 for DSpark on DeepSeek V4); 0 is plain decoding, the identity check's reference."
+
+[[knob]]
+path = "profile.prefill_chunk_positions"
+unit = "positions"
+minimum = 1
+maximum = 1024
+default_source = "plugin"
+lands = "epoch"
+decision = "Prompt positions per prefill chunk, sent on the low-priority stream so prefill never stalls decode (32 on DeepSeek V4). A V4 plugin refuses a width past the 128 positions measured, and one that neither divides nor is a multiple of every compress ratio, since chunks at its multiples would then meet more graph keys than the slot's enumeration counts at the measured widths. On Qwen3.5 a chunk runs through the Gated DeltaNet's chunk form in tiles of 64 positions, so the plugin takes 64 and refuses a chunk that is not a multiple of 64, which would put a chunk boundary inside a tile."
+
+[[knob]]
+path = "profile.engine_build"
+pattern = '^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}(?!\n)$'
+default_source = "launcher"
+lands = "epoch"
+decision = "Each epoch's manifest pins the engine build: a stage of another build computes other hidden rows, so every stage of the ring runs the build the manifest names, which the launcher reads from the running build. The build names the checkpoint files its plugins pin by size and SHA-256, and a stage refuses a file whose bytes differ, so the engine build fixes every stage's weights digest too."
+
+[[knob]]
+path = "profile.test_ring_greedy"
+default = false
+default_source = "fleet"
+lands = "epoch"
+decision = "A greedy default is a test setting only, the identity check of speculative against plain decoding, since top-p 0.001 isn't greedy on a flat row of V4 Flash's 129,280 tokens. The flag marks a greedy test ring, whose temperature_milli is 0 (the profile refuses the flag at a temperature above 0 and a temperature of 0 without it), and a stage accepts a manifest that sets it only when started with --test-ring, which the daemon never passes. Every other ring is false. A request may still ask for temperature 0 on any ring, which the endpoint serves as greedy decoding."
+
+[[knob]]
+path = "profile.code_prefill_frames"
+default = false
+default_source = "fleet"
+lands = "epoch"
+decision = "When true, a prefill frame's hidden rows travel coded by the activation codec: each row less an anchor from its token's embedding row, over its gain, projected on its cut's fitted basis and rounded to integer symbols in units of its step, the symbols sent as nvCOMP's ANS stream (codec ans). Coded rows are lossy, an exception to no precision below DeepSeek V4's own that Erfan made for the compression arm alone (1 Dec), so the flag is false on every other ring, and the arms run as consecutive epochs on one ring. Prompt rows take step 1.0 at every cut, which solved 39.3 of HARD-51's 51 tasks against 39.0 raw. Only V4 Pro 0813 has the codec's fitted state, so a stage of any other model refuses the flag."
+
+[[knob]]
+path = "profile.code_decode_frames"
+default = false
+default_source = "fleet"
+lands = "epoch"
+decision = "When true, a decode frame's hidden rows travel coded as profile.code_prefill_frames codes a prefill frame's, at the generated rows' steps, 0.3 at cut 4 down to 0.1 at cut 58, and a prefill frame's rows then take the prompt steps chosen beside them, 0.5 at cuts 10 to 46 and 2.0 at cut 58 (the codec team's l10_alloc_c arm). Decode coding costs accuracy (HARD-51: 34.3 of 51 tasks against 39.0 raw), so whether the compression arm codes decode too is Erfan's call (1 Dec), and the flag is false on every other ring."
+
+[[knob]]
+path = "pluralis.engine.config.GPU_INTRA_OP_THREADS"
+unit = "threads"
+default = 1
+default_source = "fleet"
+lands = "code"
+decision = "A GPU stage's process runs torch with one intra-op thread. Torch's default counts the host's CPUs, not the container's quota: on a rented EPYC 9554 under a 15.36-CPU quota it took 128 threads and one sampler round took 7.09 s, while one thread ran a round at most 8.4% slower than 16 threads (K = 5, top-p 1.0) and faster at top-p 0.95. One count on every box keeps the float64 sums from depending on the box, so any other count is a new decision, never the host's CPUs or the container's quota."
+
+[[knob]]
+path = "pluralis.engine.config.API_KEEPALIVE_S"
+unit = "seconds"
+default = 10
+default_source = "fleet"
+lands = "code"
+decision = "Response headers are flushed before any model work and an SSE comment is sent every 10 s so client timeouts do not trigger while a request waits; the coordinator's endpoint sends one whenever 10 s pass with nothing else sent."
+
+[[knob]]
+path = "pluralis.engine.plugins.deepseek_v4.config.FP8_WO_A"
+default = []
+default_source = "plugin"
+lands = "code"
+decision = "A CUDA stage of a V4 model listed here keeps wo_a, which the checkpoint stores in fp8, in fp8 with its block scales in DeepGEMM's layout, and runs the output latent as SGLang 0.5.23's wo_a quantiser (o rounded to fp8 e4m3, one power-of-two scale per 128 values) and DeepGEMM's fp8_einsum, as vLLM 0.33.0 does on every CUDA card and SGLang 0.5.23 by default on B200 and B300, instead of convert.py's bf16 weight and a bf16 einsum, as DeepSeek's V4 reference runs it; every other model's stages keep the bf16 weight. The list is empty. Rounding o to fp8 computes in a narrower format than DeepSeek's reference, which keeps o in bf16, and no served V4 kernel computes in a narrower format than the reference, so a model joins only by an exception to that rule, backed by a paired ring comparison of its E[C], the expected committed tokens per round, with the switch on and off. V4 Flash 0731's comparison gave E[C] -0.18% over 838 units of prose, reasoning and novel code, inside the 1.62% of a round the switch saves at a verify frame of 6 positions, and -2.47% on 25 agentic turns, and it stays unlisted, giving up about 1.5% of its modelled rate per sequence on the gate classes. Unlisted, Flash's stages hold 33,290,240 bytes (31.75 MiB) more a layer and DSpark block than listed, the bf16 weight against the fp8 values, their stored scales and the scales' copy in DeepGEMM's layout. The CPU loads bf16 either way."
+
+[[knob]]
+path = "pluralis.engine.plugins.deepseek_v4.config.DEEP_GEMM_FP8_GEMM"
+default = ["deepseek-ai/DeepSeek-V4-Flash-0731"]
+default_source = "plugin"
+lands = "code"
+decision = "A CUDA stage of a V4 model listed here runs its layers' dense fp8 projections through DeepGEMM's fp8_gemm_nt (vLLM 0.33.0's fork 0820030, programmatic dependent launch off), with each weight's block scales put into DeepGEMM's layout once at load as vLLM's DeepGemmFp8BlockScaledMMKernel does, at each projection shape and row count where it timed faster than DeepSeek's tilelang GEMM with every check passing, and DeepSeek's GEMM at every other cell; every other model's stages, DSpark's blocks and main_proj in every model, and the CPU run DeepSeek's GEMM. It was adopted on its summed bound clearing 1% of the round at V4 Flash widths 1, 4 and 512 and V4 Pro widths 128 and 512, and serves V4 Flash's width 6 too, where its saving's lower confidence bound is above 0 and under the model's 1% bar, since an adopted kernel serves such a cell where it is faster and passes KERNEL-1 and MARGIN-1, once the model's real-weights stage run has passed. It landed off, and a model is listed once a soak of its stages with it on fires no assert and its stages run faster with it on. V4 Flash 0731 is listed: its three stages ran 60,000 soak frames at widths 6 and 1 with graphs on, about 4.3 million launches of DeepGEMM's kernels, with no assert and every binding at pdl=off; and in two ABAB pairs of 200 frames a cell at width 6 the stages' summed median frame fell from 29.831 to 29.310 ms and from 29.829 to 29.313 ms, 0.521 and 0.517 ms a round, each stage's saving 0.14 to 0.19 ms against a p10 to p90 spread of 0.02 to 0.04 ms. The kernels save 0.605 ms a round and the step keeps 86% of it, since the indexer's side-stream chain runs longer beside DeepGEMM's GEMMs and its join waits 0.107 ms a round more. DSpark's projections stay on DeepSeek's GEMM, since the soak timed the layers alone; about 12 calls a Flash round would move, each commit's main_proj and each block's latents and wo_b in the draft. V4 Pro 0813 stays off until its own real-weights stage run with the switch on. The scales' copy adds one int32 word for every four of a weight row's scales, 11,173,888, 11,239,424 and 12,075,008 bytes on V4 Flash's three stages, which MEM-1 counts and the soak's paired loads bear out on the head and the body to the byte."
+
+[[knob]]
+path = "pluralis.engine.plugins.deepseek_v4.config.FP8_ATTENTION_STATE"
+default = ["deepseek-ai/DeepSeek-V4-Flash-0731", "deepseek-ai/DeepSeek-V4-Pro-0813"]
+default_source = "plugin"
+lands = "code"
+decision = "A CUDA stage of a V4 model listed here holds each layer's attention state, the window ring and the compressed entries, and its drafter's windows, in FlashInfer's 584-byte fp8_ds_mla rows in pages of 64 (448 e4m3 codes with one power-of-two scale for each 64, the 64 rotary values in bf16) in place of 1,024-byte bf16 rows, 43% less a row; every other model's stages keep the bf16 state. A listed model's stages serve on sm_120 cards only, the RTX PRO 6000's architecture, the one the comparison measured: a stage on another CUDA architecture refuses at load, when it binds the state's kernels (fp8_ds_mla.UnmeasuredArchitectureError), as V4 Flash 0731's fp8 wo_a does, since nothing else there reads the paged state. vLLM 0.33.0's quantising insert writes the ring and a Triton row writer the compressor's entries, both by act_quant's rule, so the state holds the bf16 state's values exactly, and the bf16-math variant of FlashInfer 0.7.3's DSV4 sparse decode kernel reads it, with q and the probabilities in bf16 and fp32 sums. A measured comparison of attention kernels adopted it at V4 Flash width 6 (bound 0.969 ms a round against the 0.568 bar) and V4 Pro width 4 (2.459 against 1.886), every cell of seeded operands passing KERNEL-1, MARGIN-1, REPEAT and DRAFTS-1. Its writes take less time than the bf16 state's (0.474 ms less a round at V4 Flash width 6, 0.617 at V4 Pro width 4), so nothing comes off those bounds. A model is listed once its own real operands pass the same gates over the fp8 state, since the comparison's operands were seeded. V4 Flash 0731 passed with no miss: the attention, the quantising insert and the row writer at ddcaed55 in each of its 41 compressing layers, over the fp8 state its own frames wrote, on the 100 calibration prompts. The attention held KERNEL-1, MARGIN-1 and REPEAT on 3,281,271 checked calls and DRAFTS-1 on 1,257,839 cases: its call error against fp64 at most 0.0084 where KERNEL-1 allows 0.02, and its row error at most 0.0091 of the row's largest value (DeepSeek's sparse_attn over the same rows: 0.0058) and at most 1.17 bf16 ulps of it, under MARGIN-1's 4-ulp floor, so every ratio is 1. The quantising insert held on the same 3,281,271 calls, its query against fp64 and its stored bytes equal to act_quant's rule, bit for bit, on all 468,753 real calls and each of their 2,812,518 replays; the row writer's stored bytes did on 1,321,152 calls. At 95%, that bounds the miss rate a call at 9.1e-7 for the attention and the insert and 2.3e-6 for the row writer. Timed with nsys on stage 1's 14 layers near position 4,000, the median of 20 rounds of 6 rows with graphs off, the attention's kernels took 280.3 microseconds a round against 571.7 with the bf16 state, the ring write 50.3 against 165.5, the entries' write 8.1 against 58.2 and all the round's kernels 11,797.7 against 12,337.5. Each stage, run to position 4,000 in 32-row frames and then 20 rounds of 6 on a K = 31 slot, peaked 4.5, 5.6 and 8.2 MB lower in allocated memory with the fp8 state (stages 0, 1 and 2), its slot 6.2, 7.2 and 8.2 MB smaller, equal to the byte to stage_memory's declared difference while V4 Flash's window-only layers 0 and 1 kept bf16 rings; with them in fp8 pages, stage 0's declared difference is 6,299,648 bytes at 32 rows. attend's split scratch, 8.4 MB at 32 rows and ratio 4 and 2.1 MB at ratio 128, raised the peak at most 1.7 MB above the bf16 path's own temporaries, and the peak reserved memory was the same with either state. V4 Pro 0813 passed the same rules on its own real operands at cc96f506: the attention, the quantising insert and the row writer in all 61 of its layers over its 11 stages, on the 100 calibration prompts a stage, with no miss in 2,092,239 checked calls of the attention and of the insert (697,413 in situ, the rest replays on row subsets), 697,413 of the insert's bytes and 882,405 of the row writer, and DRAFTS-1 on 1,871,419 cases; the attention's call error against fp64 at most 0.0085, its row error at most 0.0086 of the row's largest value (DeepSeek's sparse_attn: 0.0061) and 1.10 bf16 ulps of it, so every MARGIN-1 ratio is 1. At 95%, that bounds the miss rate a call at 1.4e-6 for the attention and the insert. Its 11 stages at W 4 and a 4,096-position context, graphs on, one process an arm, 20 frames a cell, ran a summed median frame of 66.743 ms with the fp8 state against 69.034 with the bf16 state, 2.291 ms a round faster against Pro's 1% bar of 1.336 ms (its measured 133.6 ms round at W 4), every stage faster by 0.044 to 0.302 ms. At ratio 128 and a 4,096-position context the kernel is slower than ours at the widths measured past 6 rows, 32, 128 and 512 (30.00 against 21.78 microseconds a call at V4 Flash width 32), and a paged state has no other reader. A V4 stage runs a prompt chunk of its profile's width as one piece (model.prompt_pieces, 32 positions on the test rings), and with no bf16 kernel left on sm_120 every layer runs this kernel at those widths; at V4 Pro's prompt widths and a 4,096-position context the net is 1.25 ms faster a 32-row chunk, 2.25 ms faster at 128 rows and 1.12 ms slower at 512, which it serves since no other kernel runs these heads on sm_120 once the head-blocked one is gone. Since the head-blocked sparse attention left the engine, the window-only layers and the drafter's windows hold fp8 rows too, since no CUDA kernel on sm_120 reads bf16 rows at V4's 64 or 128 heads of 512 (KERNEL-2), and KERNEL-1 holds FlashInfer's kernel over them at ratio 0 and over a DSpark block's lanes at 1, 4, 6 and 32 rows; the CPU keeps the bf16 state either way, and MEM-1 counts the smaller rows."
+
+[[knob]]
+path = "pluralis.transport.DECODE_KEEP_WARM"
+default = false
+default_source = "fleet"
+lands = "code"
+decision = "A TLS link pads its decode connection while it idles only when its decode keep-warm is on, so TCP's restart after an idle doesn't shrink the window the first decode frame after a prefill needs. Production keeps it off until a ring's numbers set it (Erfan, 21 Nov, option (b) for #535): the Flash check runs one part with it off and one with it on, the parts otherwise alike, on the same boxes in one rental, and compares each request's time to first token and its first decode round. The setting lives in the transport crate (KEEP_WARM_PRODUCTION), which the bridge reads out here; a preregistration's part sets it with keep_warm, which reaches each stage's start as --decode-keep-warm on or off, and a part that leaves it out runs this value. Memory, TCP and QUIC links never pad, so only a TLS ring takes it on."
+
+[[knob]]
+path = "pluralis.testing.teacher_rule.FLOOR_MULTIPLE"
+unit = "times the noise floor's statistic"
+default = 3
+default_source = "fleet"
+lands = "code"
+decision = "The model check (a teacher-forced cell against the reference) passes with no decisive disagreement and the KL median, KL p99 and mean |dNLL| each at most three times the noise floor's, the floor and this multiple frozen before the run; top-1 agreement is reported with no bar. The floor is two valid runs of the reference, so the multiple is the room a comparison with our own ring gets above it."
+
+[[knob]]
+path = "pluralis.testing.teacher.DELTA_QUANTILE"
+unit = "quantile"
+default = 0.9999
+default_source = "fleet"
+lands = "code"
+decision = "The identity check's both-rows near-tie rule takes δ at this quantile of the top-two gap's change between two valid runs at the same positions. The rule needs δ above the larger top-two gap at a flip, which reaches 5.54 logits on V4 Flash's floor (51,200 positions, 1,424 flips): the 99.9th percentile (4.83) is below it, the 99.99th (6.96) clears it and is the 6th largest change, so no single row sets it. The model check's δ is not this: its margin is frozen in its own calibration record."

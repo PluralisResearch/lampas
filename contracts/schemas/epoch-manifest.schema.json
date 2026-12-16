@@ -1,0 +1,293 @@
+{
+  "$defs": {
+    "DraftingRule": {
+      "description": "The drafter proposes each draft by sampling it from its own distribution (the default), or by taking its\n    argmax.\n\n    The verifier keeps a draft with probability min(1, p/q) under either rule, with q the law the draft was drawn from;\n    an argmax draft is a point mass, so its acceptance probability is p(x). Point mass stays as a comparison arm.",
+      "enum": [
+        "point_mass",
+        "sampled"
+      ],
+      "title": "DraftingRule"
+    },
+    "EpochManifest": {
+      "additionalProperties": false,
+      "description": "The ring's membership and execution identity for one epoch.",
+      "properties": {
+        "coordinator_stage": {
+          "maximum": 63,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}(?!\\n)$",
+          "type": "string"
+        },
+        "model_layer_count": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "profile": {
+          "$ref": "#/$defs/ExecutionProfile"
+        },
+        "ring_epoch": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ring_id": {
+          "description": "an opaque name of 1 to 64 ASCII letters, digits, underscores or hyphens",
+          "pattern": "^[A-Za-z0-9_-]{1,64}(?!\\n)$",
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/Stage"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "version": {
+          "description": "the contract's version; 1 today",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "ring_id",
+        "ring_epoch",
+        "model_id",
+        "model_layer_count",
+        "stages",
+        "coordinator_stage",
+        "profile"
+      ],
+      "title": "EpochManifest",
+      "type": "object"
+    },
+    "ExecutionProfile": {
+      "additionalProperties": false,
+      "description": "The ring-wide execution values: sampling defaults, the drafting rule, the draft length K, the prefill chunk,\n    the engine build every stage runs, whether the ring is a greedy test ring, and whether prefill and decode frames\n    carry hidden rows coded by the activation codec. A change takes effect with the next epoch.",
+      "properties": {
+        "code_decode_frames": {
+          "description": "whether a decode frame's hidden rows travel coded by the activation codec, false by default",
+          "type": "boolean"
+        },
+        "code_prefill_frames": {
+          "description": "whether a prefill frame's hidden rows travel coded by the activation codec, false by default",
+          "type": "boolean"
+        },
+        "draft_length": {
+          "maximum": 32,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "drafting_rule": {
+          "$ref": "#/$defs/DraftingRule"
+        },
+        "engine_build": {
+          "description": "the engine build every stage of the ring runs, such as a version and a commit, which names the engine's code, torch's build and the checkpoint files its plugins pin: 1 to 128 ASCII letters, digits, dots, underscores, plus signs or hyphens, a letter or a digit first",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}(?!\\n)$",
+          "type": "string"
+        },
+        "prefill_chunk_positions": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sampling": {
+          "$ref": "#/$defs/SamplingDefaults"
+        },
+        "test_ring_greedy": {
+          "description": "true only in a greedy test ring's manifest, whose temperature_milli is then 0, so a request that names no temperature decodes greedily; false on every other ring, whose temperature_milli is above 0",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sampling",
+        "drafting_rule",
+        "draft_length",
+        "prefill_chunk_positions",
+        "engine_build",
+        "test_ring_greedy",
+        "code_prefill_frames",
+        "code_decode_frames"
+      ],
+      "title": "ExecutionProfile",
+      "type": "object"
+    },
+    "IrohAddress": {
+      "additionalProperties": false,
+      "description": "A stage reached over Iroh QUIC, addressed by its endpoint id (the 32-byte public key, lowercase hex) and its\n    direct addresses.",
+      "properties": {
+        "direct_addresses": {
+          "items": {
+            "description": "an IPv4 address and a port, or a bracketed IPv6 address and a port, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+            "pattern": "^[0-9A-Fa-f.:\\[\\]]{1,64}(?!\\n)$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "endpoint_id": {
+          "pattern": "^[0-9a-f]{64}(?!\\n)$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "iroh"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "endpoint_id",
+        "direct_addresses"
+      ],
+      "title": "IrohAddress",
+      "type": "object"
+    },
+    "SamplingDefaults": {
+      "additionalProperties": false,
+      "description": "The model card's sampling recommendation, applied when a request sets none, in thousandths; on a greedy test\n    ring, temperature 0.",
+      "properties": {
+        "agentic_top_p_milli": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "temperature_milli": {
+          "maximum": 2000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "top_p_milli": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "temperature_milli",
+        "top_p_milli",
+        "agentic_top_p_milli"
+      ],
+      "title": "SamplingDefaults",
+      "type": "object"
+    },
+    "Stage": {
+      "additionalProperties": false,
+      "description": "One position of the ring. It names the node that holds it, the layers it runs (`layer_start` to\n    `layer_end - 1`) and its address.",
+      "properties": {
+        "address": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TcpAddress"
+            },
+            {
+              "$ref": "#/$defs/TlsAddress"
+            },
+            {
+              "$ref": "#/$defs/IrohAddress"
+            }
+          ],
+          "discriminator": {
+            "mapping": {
+              "iroh": "#/$defs/IrohAddress",
+              "tcp": "#/$defs/TcpAddress",
+              "tls": "#/$defs/TlsAddress"
+            },
+            "propertyName": "kind"
+          }
+        },
+        "layer_end": {
+          "maximum": 1024,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "layer_start": {
+          "maximum": 1024,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "node_id": {
+          "description": "an opaque name of 1 to 64 ASCII letters, digits, underscores or hyphens",
+          "pattern": "^[A-Za-z0-9_-]{1,64}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "layer_start",
+        "layer_end",
+        "address"
+      ],
+      "title": "Stage",
+      "type": "object"
+    },
+    "TcpAddress": {
+      "additionalProperties": false,
+      "description": "A stage reached over TCP, addressed by a host name or IP literal and a port.",
+      "properties": {
+        "host": {
+          "pattern": "^[A-Za-z0-9.:-]{1,253}(?!\\n)$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "tcp"
+          ]
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "host",
+        "port"
+      ],
+      "title": "TcpAddress",
+      "type": "object"
+    },
+    "TlsAddress": {
+      "additionalProperties": false,
+      "description": "A stage reached over TCP inside mutual TLS 1.3, addressed by the raw Ed25519 public key it presents in its\n    handshake (RFC 7250; 32 bytes, lowercase hex), the IP literal it listens on and its port.",
+      "properties": {
+        "host": {
+          "description": "an IPv4 address or an IPv6 address without brackets; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9A-Fa-f.:]{1,45}(?!\\n)$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "tls"
+          ]
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "public_key": {
+          "pattern": "^[0-9a-f]{64}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "public_key",
+        "host",
+        "port"
+      ],
+      "title": "TlsAddress",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/EpochManifest"
+}

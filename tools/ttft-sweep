@@ -1,0 +1,7 @@
+#!/bin/sh
+# tools/ttft-sweep --place-dir PLACE --run-dir RUN --workload FILE [--config FILE] [--dry-run]: a time-to-first-token
+# sweep on a kept ring, its links shaped and a part a prefill chunk width and arm, run from the repository root under
+# `op run` as tools/ring-run is. The logic and its terms are pluralis.cli.ttft_sweep and tools/ttft-sweep.toml, run by
+# the workspace's interpreter after `uv sync --frozen`.
+set -eu
+exec uv run --no-sync python -m pluralis.cli.ttft_sweep "$@"

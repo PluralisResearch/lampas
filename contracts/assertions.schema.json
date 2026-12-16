@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The assertion registry",
+  "description": "contracts/assertions.toml: every clause a test may claim to be the oracle for. The collection hook refuses a test whose id is missing here or not registered for the test's lane; the lane runner fails a lane in which a registered id has no passing test.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assertion"],
+  "properties": {
+    "assertion": {"type": "array", "items": {"$ref": "#/$defs/assertion"}}
+  },
+  "$defs": {
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "clause", "source", "tier", "lanes", "platforms", "faults", "evidence", "owner"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*-[0-9]+$", "description": "a stable name; a Rust test carries it lowercased as its name's prefix, codec_1__..."},
+        "clause": {"type": "string", "minLength": 12, "description": "what must hold, stated so a test can fail it"},
+        "source": {"type": "string", "minLength": 1, "description": "the public document or file that states the rule, or the rule's reason in its own terms where no public document states it"},
+        "tier": {"type": "integer", "minimum": 0, "maximum": 2, "description": "0: a wrong or withdrawn token, an over-committed stage or stale authority; 1: a wrong result a user would notice; 2: a gate or tool that would let a defect through"},
+        "lanes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9]*$"}, "description": "the lanes where a test must be this clause's oracle; each is a lane of tools/lanes.toml"},
+        "platforms": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["any", "linux", "macos", "windows", "cuda"]}, "not": {"allOf": [{"contains": {"const": "any"}}, {"contains": {"enum": ["linux", "macos", "windows"]}}]}, "description": "where a test must be this clause's oracle: an entry that names operating systems (linux, macos, windows) is expected only on those, and any, which names none of them, or cuda limits no operating system; CI runs on Linux, so an entry limited to macos or windows is checked only on a machine of that system"},
+        "faults": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}, "description": "the fault actions the oracle must survive"},
+        "evidence": {"type": "string", "minLength": 1, "description": "what a pass requires: the comparison, the tolerance, the domain"},
+        "owner": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "the package or area that answers for the clause"}
+      }
+    }
+  }
+}

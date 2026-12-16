@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A lane selection",
+  "description": "out/selection.json, written by tools/check select: the change from the merge base of the base ref to the files on disk, each CI lane with whether the change chooses it and why, the chosen lanes, and the lanes to run, which in shadow mode are every lane.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "base_ref", "base", "head", "dirty", "paths", "lanes", "selected", "run", "would_skip"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "mode": {"const": "shadow"},
+    "base_ref": {"type": "string", "description": "the ref --base named"},
+    "base": {"type": "string", "pattern": "^[0-9a-f]{40,64}$", "description": "the merge base of the base ref and HEAD"},
+    "head": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+    "dirty": {"type": "boolean", "description": "whether the files on disk differ from HEAD, untracked files included"},
+    "paths": {"type": "array", "items": {"type": "string"}, "description": "every changed path, sorted, a rename under both its names"},
+    "lanes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["selected", "reason"],
+        "properties": {"selected": {"type": "boolean"}, "reason": {"type": "string", "minLength": 1}}
+      }
+    },
+    "selected": {"type": "array", "items": {"type": "string"}, "description": "the lanes the change chooses"},
+    "run": {"type": "array", "items": {"type": "string"}, "description": "the lanes to run, which in shadow mode are every CI lane"},
+    "would_skip": {"type": "array", "items": {"type": "string"}, "description": "the lanes the change doesn't choose"}
+  }
+}

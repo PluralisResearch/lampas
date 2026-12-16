@@ -1,0 +1,2321 @@
+{
+  "cases": [
+    {
+      "id": "frame-decode",
+      "contract": "frame",
+      "file": "frame/frame-decode.bin",
+      "expect": "valid",
+      "clause": "a decode round's frame: one row, one bf16 tensor, two stamps"
+    },
+    {
+      "id": "frame-plan-prefill",
+      "contract": "frame",
+      "file": "frame/frame-plan-prefill.bin",
+      "expect": "valid",
+      "clause": "the plan sent to the head: two prefill rows, no tensors"
+    },
+    {
+      "id": "frame-fp8",
+      "contract": "frame",
+      "file": "frame/frame-fp8.bin",
+      "expect": "valid",
+      "clause": "two tensors packed in order: fp8 values, f32 scales"
+    },
+    {
+      "id": "frame-empty-tensors",
+      "contract": "frame",
+      "file": "frame/frame-empty-tensors.bin",
+      "expect": "valid",
+      "clause": "two empty tensors whose other dimensions overflow 64 bits, the zero last and first"
+    },
+    {
+      "id": "frame-every-dtype",
+      "contract": "frame",
+      "file": "frame/frame-every-dtype.bin",
+      "expect": "valid",
+      "clause": "one tensor of each dtype, every byte length written from the dtype's width"
+    },
+    {
+      "id": "frame-plan-release",
+      "contract": "frame",
+      "file": "frame/frame-plan-release.bin",
+      "expect": "valid",
+      "clause": "a decode round that runs one session and releases another"
+    },
+    {
+      "id": "frame-plan-release-only",
+      "contract": "frame",
+      "file": "frame/frame-plan-release-only.bin",
+      "expect": "valid",
+      "clause": "a plan that releases two sessions and runs no row, at decode priority"
+    },
+    {
+      "id": "frame-truncated-prefix",
+      "contract": "frame",
+      "file": "frame/frame-truncated-prefix.bin",
+      "expect": "truncated",
+      "clause": "10 bytes hold no prefix"
+    },
+    {
+      "id": "frame-bad-magic",
+      "contract": "frame",
+      "file": "frame/frame-bad-magic.bin",
+      "expect": "bad_magic",
+      "clause": "a foreign magic"
+    },
+    {
+      "id": "frame-version-2",
+      "contract": "frame",
+      "file": "frame/frame-version-2.bin",
+      "expect": "unsupported_version",
+      "clause": "a frame version not read"
+    },
+    {
+      "id": "frame-header-too-large",
+      "contract": "frame",
+      "file": "frame/frame-header-too-large.bin",
+      "expect": "header_too_large",
+      "clause": "a header length over its bound"
+    },
+    {
+      "id": "frame-payload-too-large",
+      "contract": "frame",
+      "file": "frame/frame-payload-too-large.bin",
+      "expect": "payload_too_large",
+      "clause": "a payload length over its bound"
+    },
+    {
+      "id": "frame-truncated-body",
+      "contract": "frame",
+      "file": "frame/frame-truncated-body.bin",
+      "expect": "truncated",
+      "clause": "one byte short of the lengths"
+    },
+    {
+      "id": "frame-trailing-bytes",
+      "contract": "frame",
+      "file": "frame/frame-trailing-bytes.bin",
+      "expect": "trailing_bytes",
+      "clause": "one byte past the lengths"
+    },
+    {
+      "id": "frame-header-not-json",
+      "contract": "frame",
+      "file": "frame/frame-header-not-json.bin",
+      "expect": "header_invalid",
+      "clause": "a header that is not JSON"
+    },
+    {
+      "id": "frame-header-unknown-field",
+      "contract": "frame",
+      "file": "frame/frame-header-unknown-field.bin",
+      "expect": "header_invalid",
+      "clause": "a field the header does not define"
+    },
+    {
+      "id": "frame-header-whitespace",
+      "contract": "frame",
+      "file": "frame/frame-header-whitespace.bin",
+      "expect": "header_invalid",
+      "clause": "the header's value, not in canonical form"
+    },
+    {
+      "id": "frame-header-duplicate-key",
+      "contract": "frame",
+      "file": "frame/frame-header-duplicate-key.bin",
+      "expect": "header_invalid",
+      "clause": "a key given twice"
+    },
+    {
+      "id": "frame-header-float",
+      "contract": "frame",
+      "file": "frame/frame-header-float.bin",
+      "expect": "header_invalid",
+      "clause": "a float for an integer"
+    },
+    {
+      "id": "frame-header-unknown-dtype",
+      "contract": "frame",
+      "file": "frame/frame-header-unknown-dtype.bin",
+      "expect": "header_invalid",
+      "clause": "a dtype safetensors does not name"
+    },
+    {
+      "id": "frame-header-escaped-letter",
+      "contract": "frame",
+      "file": "frame/frame-header-escaped-letter.bin",
+      "expect": "header_invalid",
+      "clause": "an escaped letter"
+    },
+    {
+      "id": "frame-duplicate-session",
+      "contract": "frame",
+      "file": "frame/frame-duplicate-session.bin",
+      "expect": "duplicate_session",
+      "clause": "one session in two rows"
+    },
+    {
+      "id": "frame-token-count",
+      "contract": "frame",
+      "file": "frame/frame-token-count.bin",
+      "expect": "row_token_count_mismatch",
+      "clause": "5 token ids, 6 positions"
+    },
+    {
+      "id": "frame-tap-count",
+      "contract": "frame",
+      "file": "frame/frame-tap-count.bin",
+      "expect": "row_tap_count_too_large",
+      "clause": "taps for 7 of 6 positions"
+    },
+    {
+      "id": "frame-tensor-gap",
+      "contract": "frame",
+      "file": "frame/frame-tensor-gap.bin",
+      "expect": "tensor_layout_invalid",
+      "clause": "a gap before a tensor"
+    },
+    {
+      "id": "frame-tensor-misaligned",
+      "contract": "frame",
+      "file": "frame/frame-tensor-misaligned.bin",
+      "expect": "tensor_layout_invalid",
+      "clause": "a bf16 at byte 3"
+    },
+    {
+      "id": "frame-tensor-short",
+      "contract": "frame",
+      "file": "frame/frame-tensor-short.bin",
+      "expect": "tensor_layout_invalid",
+      "clause": "an unclaimed byte"
+    },
+    {
+      "id": "frame-tensor-name-twice",
+      "contract": "frame",
+      "file": "frame/frame-tensor-name-twice.bin",
+      "expect": "tensor_layout_invalid",
+      "clause": "two tensors, one name"
+    },
+    {
+      "id": "frame-tensor-lying-shape",
+      "contract": "frame",
+      "file": "frame/frame-tensor-lying-shape.bin",
+      "expect": "tensor_size_mismatch",
+      "clause": "a shape the bytes contradict"
+    },
+    {
+      "id": "frame-plan-empty",
+      "contract": "frame",
+      "file": "frame/frame-plan-empty.bin",
+      "expect": "plan_empty",
+      "clause": "no row and no release"
+    },
+    {
+      "id": "frame-release-only-prefill",
+      "contract": "frame",
+      "file": "frame/frame-release-only-prefill.bin",
+      "expect": "release_operation_invalid",
+      "clause": "a plan that only releases, under the prefill operation"
+    },
+    {
+      "id": "frame-release-running-session",
+      "contract": "frame",
+      "file": "frame/frame-release-running-session.bin",
+      "expect": "duplicate_session",
+      "clause": "a session both run and released"
+    },
+    {
+      "id": "frame-release-twice",
+      "contract": "frame",
+      "file": "frame/frame-release-twice.bin",
+      "expect": "duplicate_session",
+      "clause": "one session released twice, at two epochs"
+    },
+    {
+      "id": "frame-coded",
+      "contract": "frame",
+      "file": "frame/frame-coded.bin",
+      "expect": "valid",
+      "clause": "a prompt's frame coded by the activation codec: two raw tensors, then an ans stream shorter than its shape"
+    },
+    {
+      "id": "manifest-coded-prefill",
+      "contract": "manifest",
+      "file": "manifest/manifest-coded-prefill.bin",
+      "expect": "valid",
+      "clause": "the compression arm's epoch: prefill frames coded, decode raw"
+    },
+    {
+      "id": "frame-hostile-empty-header",
+      "contract": "frame",
+      "file": "frame/frame-hostile-empty-header.bin",
+      "expect": "header_invalid",
+      "clause": "a zero-length header"
+    },
+    {
+      "id": "frame-hostile-deep-nesting",
+      "contract": "frame",
+      "file": "frame/frame-hostile-deep-nesting.bin",
+      "expect": "header_invalid",
+      "clause": "5,000 nested arrays"
+    },
+    {
+      "id": "frame-hostile-deep-unknown-key",
+      "contract": "frame",
+      "file": "frame/frame-hostile-deep-unknown-key.bin",
+      "expect": "header_invalid",
+      "clause": "5,000 nested arrays inside an unknown key"
+    },
+    {
+      "id": "frame-hostile-huge-integer",
+      "contract": "frame",
+      "file": "frame/frame-hostile-huge-integer.bin",
+      "expect": "header_invalid",
+      "clause": "a 401-digit integer"
+    },
+    {
+      "id": "frame-hostile-long-session-id",
+      "contract": "frame",
+      "file": "frame/frame-hostile-long-session-id.bin",
+      "expect": "header_invalid",
+      "clause": "a 10,000-character session id"
+    },
+    {
+      "id": "frame-hostile-byte-order-mark",
+      "contract": "frame",
+      "file": "frame/frame-hostile-byte-order-mark.bin",
+      "expect": "header_invalid",
+      "clause": "a byte-order mark before the header"
+    },
+    {
+      "id": "frame-hostile-invalid-utf8",
+      "contract": "frame",
+      "file": "frame/frame-hostile-invalid-utf8.bin",
+      "expect": "header_invalid",
+      "clause": "a byte that is not UTF-8"
+    },
+    {
+      "id": "frame-hostile-raw-control",
+      "contract": "frame",
+      "file": "frame/frame-hostile-raw-control.bin",
+      "expect": "header_invalid",
+      "clause": "a raw NUL inside a string"
+    },
+    {
+      "id": "frame-hostile-nan",
+      "contract": "frame",
+      "file": "frame/frame-hostile-nan.bin",
+      "expect": "header_invalid",
+      "clause": "NaN for an integer"
+    },
+    {
+      "id": "frame-hostile-lone-surrogate",
+      "contract": "frame",
+      "file": "frame/frame-hostile-lone-surrogate.bin",
+      "expect": "header_invalid",
+      "clause": "an escaped lone surrogate"
+    },
+    {
+      "id": "frame-hostile-many-rows",
+      "contract": "frame",
+      "file": "frame/frame-hostile-many-rows.bin",
+      "expect": "header_invalid",
+      "clause": "200 rows against a bound of 64"
+    },
+    {
+      "id": "frame-hostile-shape-overflow",
+      "contract": "frame",
+      "file": "frame/frame-hostile-shape-overflow.bin",
+      "expect": "tensor_size_mismatch",
+      "clause": "a shape whose element count overflows 64 bits"
+    },
+    {
+      "id": "frame-hostile-empty-input",
+      "contract": "frame",
+      "file": "frame/frame-hostile-empty-input.bin",
+      "expect": "truncated",
+      "clause": "no bytes at all"
+    },
+    {
+      "id": "frame-hostile-two-frames",
+      "contract": "frame",
+      "file": "frame/frame-hostile-two-frames.bin",
+      "expect": "trailing_bytes",
+      "clause": "a second frame after the first"
+    },
+    {
+      "id": "frame-hostile-largest-lengths",
+      "contract": "frame",
+      "file": "frame/frame-hostile-largest-lengths.bin",
+      "expect": "truncated",
+      "clause": "the largest lengths the bounds admit, no body"
+    },
+    {
+      "id": "manifest-hostile-deep-nesting",
+      "contract": "manifest",
+      "file": "manifest/manifest-hostile-deep-nesting.bin",
+      "expect": "manifest_invalid",
+      "clause": "5,000 nested arrays before an address's kind tag"
+    },
+    {
+      "id": "probe-report-hostile-deep-nesting",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-hostile-deep-nesting.bin",
+      "expect": "probe_report_invalid",
+      "clause": "1,700 nested arrays before a class's kind tag, under the size bound"
+    },
+    {
+      "id": "manifest-flash-tcp",
+      "contract": "manifest",
+      "file": "manifest/manifest-flash-tcp.bin",
+      "expect": "valid",
+      "clause": "V4 Flash on three TCP stages, the profile's defaults"
+    },
+    {
+      "id": "manifest-pro-iroh",
+      "contract": "manifest",
+      "file": "manifest/manifest-pro-iroh.bin",
+      "expect": "valid",
+      "clause": "two Iroh stages; point-mass drafts, the comparison arm"
+    },
+    {
+      "id": "manifest-flash-tls",
+      "contract": "manifest",
+      "file": "manifest/manifest-flash-tls.bin",
+      "expect": "valid",
+      "clause": "V4 Flash on three TLS stages, the body at an IPv6 host"
+    },
+    {
+      "id": "manifest-test-ring-greedy",
+      "contract": "manifest",
+      "file": "manifest/manifest-test-ring-greedy.bin",
+      "expect": "valid",
+      "clause": "a greedy test ring's: its flag with temperature 0"
+    },
+    {
+      "id": "manifest-whitespace",
+      "contract": "manifest",
+      "file": "manifest/manifest-whitespace.bin",
+      "expect": "manifest_invalid",
+      "clause": "the manifest's value, not in canonical form"
+    },
+    {
+      "id": "manifest-unknown-field",
+      "contract": "manifest",
+      "file": "manifest/manifest-unknown-field.bin",
+      "expect": "manifest_invalid",
+      "clause": "a field the manifest does not define"
+    },
+    {
+      "id": "manifest-float-temperature",
+      "contract": "manifest",
+      "file": "manifest/manifest-float-temperature.bin",
+      "expect": "manifest_invalid",
+      "clause": "a float in a signed document"
+    },
+    {
+      "id": "manifest-greedy-drafting",
+      "contract": "manifest",
+      "file": "manifest/manifest-greedy-drafting.bin",
+      "expect": "manifest_invalid",
+      "clause": "a drafting rule that does not exist"
+    },
+    {
+      "id": "manifest-udp-address",
+      "contract": "manifest",
+      "file": "manifest/manifest-udp-address.bin",
+      "expect": "manifest_invalid",
+      "clause": "an address kind with no adapter"
+    },
+    {
+      "id": "manifest-prefill-share-cap",
+      "contract": "manifest",
+      "file": "manifest/manifest-prefill-share-cap.bin",
+      "expect": "manifest_invalid",
+      "clause": "the removed prefill share cap, refused as an unknown field"
+    },
+    {
+      "id": "manifest-test-ring-greedy-integer",
+      "contract": "manifest",
+      "file": "manifest/manifest-test-ring-greedy-integer.bin",
+      "expect": "manifest_invalid",
+      "clause": "the test ring's flag written as the integer 1, not a boolean"
+    },
+    {
+      "id": "manifest-test-ring-greedy-missing",
+      "contract": "manifest",
+      "file": "manifest/manifest-test-ring-greedy-missing.bin",
+      "expect": "manifest_invalid",
+      "clause": "a profile without the test ring's flag, as a manifest from before it, refused rather than read as false"
+    },
+    {
+      "id": "manifest-batch-variant-kernels",
+      "contract": "manifest",
+      "file": "manifest/manifest-batch-variant-kernels.bin",
+      "expect": "manifest_invalid",
+      "clause": "the removed batch-variant kernels flag, refused as an unknown field"
+    },
+    {
+      "id": "manifest-version-2",
+      "contract": "manifest",
+      "file": "manifest/manifest-version-2.bin",
+      "expect": "unsupported_version",
+      "clause": "a manifest version not read"
+    },
+    {
+      "id": "manifest-layer-gap",
+      "contract": "manifest",
+      "file": "manifest/manifest-layer-gap.bin",
+      "expect": "layer_ranges_invalid",
+      "clause": "layer 15 unserved"
+    },
+    {
+      "id": "manifest-layer-overlap",
+      "contract": "manifest",
+      "file": "manifest/manifest-layer-overlap.bin",
+      "expect": "layer_ranges_invalid",
+      "clause": "layer 14 twice"
+    },
+    {
+      "id": "manifest-empty-range",
+      "contract": "manifest",
+      "file": "manifest/manifest-empty-range.bin",
+      "expect": "layer_ranges_invalid",
+      "clause": "a stage with none"
+    },
+    {
+      "id": "manifest-not-from-zero",
+      "contract": "manifest",
+      "file": "manifest/manifest-not-from-zero.bin",
+      "expect": "layer_ranges_invalid",
+      "clause": "layer 0 unserved"
+    },
+    {
+      "id": "manifest-short-of-model",
+      "contract": "manifest",
+      "file": "manifest/manifest-short-of-model.bin",
+      "expect": "layer_ranges_invalid",
+      "clause": "layer 43 unserved"
+    },
+    {
+      "id": "manifest-duplicate-node",
+      "contract": "manifest",
+      "file": "manifest/manifest-duplicate-node.bin",
+      "expect": "duplicate_node",
+      "clause": "one node holding two stages"
+    },
+    {
+      "id": "manifest-coordinator-past-end",
+      "contract": "manifest",
+      "file": "manifest/manifest-coordinator-past-end.bin",
+      "expect": "coordinator_stage_invalid",
+      "clause": "no stage 3"
+    },
+    {
+      "id": "manifest-direct-address-not-an-address",
+      "contract": "manifest",
+      "file": "manifest/manifest-direct-address-not-an-address.bin",
+      "expect": "manifest_invalid",
+      "clause": "hex digits, neither an IP address nor a port"
+    },
+    {
+      "id": "manifest-direct-address-no-port",
+      "contract": "manifest",
+      "file": "manifest/manifest-direct-address-no-port.bin",
+      "expect": "manifest_invalid",
+      "clause": "an IPv4 address with no port"
+    },
+    {
+      "id": "manifest-direct-address-port-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-direct-address-port-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "port 70000, above 65535"
+    },
+    {
+      "id": "manifest-direct-address-port-zero",
+      "contract": "manifest",
+      "file": "manifest/manifest-direct-address-port-zero.bin",
+      "expect": "manifest_invalid",
+      "clause": "port 0 on a bracketed IPv6 address"
+    },
+    {
+      "id": "manifest-direct-address-unbracketed-ipv6",
+      "contract": "manifest",
+      "file": "manifest/manifest-direct-address-unbracketed-ipv6.bin",
+      "expect": "manifest_invalid",
+      "clause": "an IPv6 address and a port with no brackets"
+    },
+    {
+      "id": "manifest-direct-address-zone-index",
+      "contract": "manifest",
+      "file": "manifest/manifest-direct-address-zone-index.bin",
+      "expect": "manifest_invalid",
+      "clause": "a zone index, which the characters refuse and the parsers would take"
+    },
+    {
+      "id": "manifest-direct-address-second-not-an-address",
+      "contract": "manifest",
+      "file": "manifest/manifest-direct-address-second-not-an-address.bin",
+      "expect": "manifest_invalid",
+      "clause": "a valid first address, then hex digits that are not one"
+    },
+    {
+      "id": "manifest-tls-host-longest",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-longest.bin",
+      "expect": "valid",
+      "clause": "a TLS host of 45 characters, the longest IPv6 text"
+    },
+    {
+      "id": "manifest-tls-host-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "an empty TLS host"
+    },
+    {
+      "id": "manifest-tls-host-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "a TLS host with a trailing newline, which a `$` would take"
+    },
+    {
+      "id": "manifest-tls-host-above-longest",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-above-longest.bin",
+      "expect": "manifest_invalid",
+      "clause": "a TLS host of 46 characters"
+    },
+    {
+      "id": "manifest-tls-host-name",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-name.bin",
+      "expect": "manifest_invalid",
+      "clause": "a host name, which a TCP address takes"
+    },
+    {
+      "id": "manifest-tls-host-leading-zero",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-leading-zero.bin",
+      "expect": "manifest_invalid",
+      "clause": "an octet with a leading zero, which an octal parser reads"
+    },
+    {
+      "id": "manifest-tls-host-with-port",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-with-port.bin",
+      "expect": "manifest_invalid",
+      "clause": "an IPv4 address and a port in the host"
+    },
+    {
+      "id": "manifest-tls-host-bracketed",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-bracketed.bin",
+      "expect": "manifest_invalid",
+      "clause": "a bracketed IPv6 address, which a socket address holds"
+    },
+    {
+      "id": "manifest-tls-host-zone-index",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-zone-index.bin",
+      "expect": "manifest_invalid",
+      "clause": "a zone index, which Python's parser takes"
+    },
+    {
+      "id": "manifest-tls-public-key-short",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-public-key-short.bin",
+      "expect": "manifest_invalid",
+      "clause": "a public key of 63 hex digits"
+    },
+    {
+      "id": "manifest-tls-public-key-long",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-public-key-long.bin",
+      "expect": "manifest_invalid",
+      "clause": "a public key of 65 hex digits"
+    },
+    {
+      "id": "manifest-tls-public-key-uppercase",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-public-key-uppercase.bin",
+      "expect": "manifest_invalid",
+      "clause": "a public key in uppercase hex"
+    },
+    {
+      "id": "manifest-tls-port-zero",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-port-zero.bin",
+      "expect": "manifest_invalid",
+      "clause": "port 0 on a TLS address"
+    },
+    {
+      "id": "manifest-tls-port-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-port-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "port 65536 on a TLS address"
+    },
+    {
+      "id": "manifest-tls-host-with-port-version-2",
+      "contract": "manifest",
+      "file": "manifest/manifest-tls-host-with-port-version-2.bin",
+      "expect": "manifest_invalid",
+      "clause": "a socket address in a TLS host of a version-2 manifest, refused before the version is read"
+    },
+    {
+      "id": "manifest-engine-build-longest",
+      "contract": "manifest",
+      "file": "manifest/manifest-engine-build-longest.bin",
+      "expect": "valid",
+      "clause": "the longest engine build, 128 characters"
+    },
+    {
+      "id": "manifest-engine-build-too-long",
+      "contract": "manifest",
+      "file": "manifest/manifest-engine-build-too-long.bin",
+      "expect": "manifest_invalid",
+      "clause": "129 characters, one past the pattern"
+    },
+    {
+      "id": "manifest-engine-build-sign-first",
+      "contract": "manifest",
+      "file": "manifest/manifest-engine-build-sign-first.bin",
+      "expect": "manifest_invalid",
+      "clause": "a plus sign before any letter or digit"
+    },
+    {
+      "id": "manifest-engine-build-slash",
+      "contract": "manifest",
+      "file": "manifest/manifest-engine-build-slash.bin",
+      "expect": "manifest_invalid",
+      "clause": "a slash, outside the pattern's characters"
+    },
+    {
+      "id": "manifest-temperature-zero-unflagged",
+      "contract": "manifest",
+      "file": "manifest/manifest-temperature-zero-unflagged.bin",
+      "expect": "manifest_invalid",
+      "clause": "temperature 0, greedy decoding, without the flag"
+    },
+    {
+      "id": "manifest-test-ring-greedy-sampled",
+      "contract": "manifest",
+      "file": "manifest/manifest-test-ring-greedy-sampled.bin",
+      "expect": "manifest_invalid",
+      "clause": "the greedy test ring's flag at temperature 0.001, the least above 0"
+    },
+    {
+      "id": "manifest-temperature-zero-unflagged-version-2",
+      "contract": "manifest",
+      "file": "manifest/manifest-temperature-zero-unflagged-version-2.bin",
+      "expect": "manifest_invalid",
+      "clause": "temperature 0 without the flag in a version-2 manifest, refused before the version is read"
+    },
+    {
+      "id": "round-record-decode",
+      "contract": "round-record",
+      "file": "round-record/round-record-decode.bin",
+      "expect": "valid",
+      "clause": "a decode round: 5 drafts, 3 accepted, 4 committed"
+    },
+    {
+      "id": "round-record-whitespace",
+      "contract": "round-record",
+      "file": "round-record/round-record-whitespace.bin",
+      "expect": "round_record_invalid",
+      "clause": "not canonical"
+    },
+    {
+      "id": "round-record-version-2",
+      "contract": "round-record",
+      "file": "round-record/round-record-version-2.bin",
+      "expect": "unsupported_version",
+      "clause": "a record version not read"
+    },
+    {
+      "id": "round-record-duplicate-session",
+      "contract": "round-record",
+      "file": "round-record/round-record-duplicate-session.bin",
+      "expect": "duplicate_session",
+      "clause": "one session twice"
+    },
+    {
+      "id": "round-record-drafts-fill-row",
+      "contract": "round-record",
+      "file": "round-record/round-record-drafts-fill-row.bin",
+      "expect": "round_counts_invalid",
+      "clause": "6 drafts in 6 positions leave no anchor"
+    },
+    {
+      "id": "round-record-accepted-past-drafts",
+      "contract": "round-record",
+      "file": "round-record/round-record-accepted-past-drafts.bin",
+      "expect": "round_counts_invalid",
+      "clause": "6 accepted of 5 drafts"
+    },
+    {
+      "id": "round-record-committed-past-accepted",
+      "contract": "round-record",
+      "file": "round-record/round-record-committed-past-accepted.bin",
+      "expect": "round_counts_invalid",
+      "clause": "5 committed from 3 accepted plus one"
+    },
+    {
+      "id": "probe-report-reachable",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-reachable.bin",
+      "expect": "valid",
+      "clause": "a rented box whose listed mapping a stranger's dial-back reached, in IPv4"
+    },
+    {
+      "id": "probe-report-endpoint-independent-nat",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-endpoint-independent-nat.bin",
+      "expect": "valid",
+      "clause": "a firewalled IPv6 box on Wi-Fi, an address with two zero runs and an IPv4-mapped hop"
+    },
+    {
+      "id": "probe-report-symmetric-nat",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-symmetric-nat.bin",
+      "expect": "valid",
+      "clause": "two ports at two responders, no dial-back"
+    },
+    {
+      "id": "probe-report-vpn",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-vpn.bin",
+      "expect": "valid",
+      "clause": "a WireGuard egress interface"
+    },
+    {
+      "id": "probe-report-udp-blocked",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-udp-blocked.bin",
+      "expect": "valid",
+      "clause": "neither responder answered"
+    },
+    {
+      "id": "probe-report-only-responder-silent",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-only-responder-silent.bin",
+      "expect": "valid",
+      "clause": "a listed box's one responder silent"
+    },
+    {
+      "id": "probe-report-silent-responder",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-silent-responder.bin",
+      "expect": "valid",
+      "clause": "the second of two responders silent"
+    },
+    {
+      "id": "probe-report-advertised-unreachable",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-advertised-unreachable.bin",
+      "expect": "valid",
+      "clause": "the dial-back to the listed address unanswered"
+    },
+    {
+      "id": "probe-report-carrier-nat",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-carrier-nat.bin",
+      "expect": "valid",
+      "clause": "100.64.0.1 at the second traced hop"
+    },
+    {
+      "id": "probe-report-spare-answered",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-spare-answered.bin",
+      "expect": "valid",
+      "clause": "a rented box whose responder B was silent and whose spare in B's place saw the listed address"
+    },
+    {
+      "id": "probe-report-whitespace",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-whitespace.bin",
+      "expect": "probe_report_invalid",
+      "clause": "the report's value, not in canonical form"
+    },
+    {
+      "id": "probe-report-unknown-field",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-unknown-field.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a field the report does not define"
+    },
+    {
+      "id": "probe-report-listed-missing",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-listed-missing.bin",
+      "expect": "probe_report_invalid",
+      "clause": "the null listed address left out"
+    },
+    {
+      "id": "probe-report-unknown-family",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-unknown-family.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a family that does not exist"
+    },
+    {
+      "id": "probe-report-unknown-class",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-unknown-class.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a class kind not defined"
+    },
+    {
+      "id": "probe-report-unknown-refusal",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-unknown-refusal.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a refusal reason not defined"
+    },
+    {
+      "id": "probe-report-version-2",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-version-2.bin",
+      "expect": "unsupported_version",
+      "clause": "a report version not read"
+    },
+    {
+      "id": "probe-report-version-2-address-form",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-version-2-address-form.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an octet with a leading zero in a version-2 report, refused before the version is read"
+    },
+    {
+      "id": "probe-report-version-2-spare",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-version-2-spare.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a spare for the responder that answered in a version-2 report, refused before the version is read"
+    },
+    {
+      "id": "probe-report-version-2-family",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-version-2-family.bin",
+      "expect": "unsupported_version",
+      "clause": "an IPv6 address in a version-2 IPv4 report, refused for the version first"
+    },
+    {
+      "id": "probe-report-form-uppercase",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-uppercase.bin",
+      "expect": "probe_report_invalid",
+      "clause": "uppercase hex"
+    },
+    {
+      "id": "probe-report-form-uncompressed",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-uncompressed.bin",
+      "expect": "probe_report_invalid",
+      "clause": "two zero runs, neither written as ::"
+    },
+    {
+      "id": "probe-report-form-second-zero-run",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-second-zero-run.bin",
+      "expect": "probe_report_invalid",
+      "clause": "the second of two equal zero runs as ::"
+    },
+    {
+      "id": "probe-report-form-leading-zero-group",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-leading-zero-group.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a group with a leading zero"
+    },
+    {
+      "id": "probe-report-form-zone-index",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-zone-index.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a zone index, which Rust's parser takes"
+    },
+    {
+      "id": "probe-report-form-unbracketed-ipv6",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-unbracketed-ipv6.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an IPv6 address and a port, no brackets"
+    },
+    {
+      "id": "probe-report-form-mapped-hex",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-mapped-hex.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an IPv4-mapped address in hex groups"
+    },
+    {
+      "id": "probe-report-form-ipv4-compatible",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-ipv4-compatible.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a dotted tail that is not IPv4-mapped"
+    },
+    {
+      "id": "probe-report-form-port-zero",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-port-zero.bin",
+      "expect": "probe_report_invalid",
+      "clause": "port 0, which Rust's parser takes"
+    },
+    {
+      "id": "probe-report-form-port-above",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-port-above.bin",
+      "expect": "probe_report_invalid",
+      "clause": "port 65536"
+    },
+    {
+      "id": "probe-report-form-port-leading-zero",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-port-leading-zero.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a port with a leading zero"
+    },
+    {
+      "id": "probe-report-form-no-port",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-no-port.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an IPv4 address with no port"
+    },
+    {
+      "id": "probe-report-form-octet-leading-zero",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-octet-leading-zero.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an octet with a leading zero"
+    },
+    {
+      "id": "probe-report-form-octet-above",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-octet-above.bin",
+      "expect": "probe_report_invalid",
+      "clause": "octet 256"
+    },
+    {
+      "id": "probe-report-form-bracketed-ipv4",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-bracketed-ipv4.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an IPv4 address in brackets"
+    },
+    {
+      "id": "probe-report-form-hop-with-port",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-hop-with-port.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a traced hop with a port"
+    },
+    {
+      "id": "probe-report-form-hop-bracketed",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-hop-bracketed.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a traced hop in brackets"
+    },
+    {
+      "id": "probe-report-form-hop-uncompressed",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-hop-uncompressed.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a hop's zeros written"
+    },
+    {
+      "id": "probe-report-form-second-hop-mapped-hex",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-second-hop-mapped-hex.bin",
+      "expect": "probe_report_invalid",
+      "clause": "the second hop in hex"
+    },
+    {
+      "id": "probe-report-form-spare-for-port-leading-zero",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-form-spare-for-port-leading-zero.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a spare for its silent responder, the port written with a leading zero"
+    },
+    {
+      "id": "probe-report-family-family",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-family.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: family"
+    },
+    {
+      "id": "probe-report-family-bound",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-bound.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: bound"
+    },
+    {
+      "id": "probe-report-family-listed",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-listed.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: listed"
+    },
+    {
+      "id": "probe-report-family-third-hop",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-third-hop.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: third hop"
+    },
+    {
+      "id": "probe-report-family-second-responder",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-second-responder.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: second responder"
+    },
+    {
+      "id": "probe-report-family-second-observed",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-second-observed.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: second observed"
+    },
+    {
+      "id": "probe-report-family-spare-for",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-spare-for.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: spare for"
+    },
+    {
+      "id": "probe-report-family-dial-back-target",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-dial-back-target.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: dial back target"
+    },
+    {
+      "id": "probe-report-family-dial-back-source",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-dial-back-source.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: dial back source"
+    },
+    {
+      "id": "probe-report-family-advertised",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-advertised.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: advertised"
+    },
+    {
+      "id": "probe-report-family-endpoint-independent-observed",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-endpoint-independent-observed.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: endpoint independent observed"
+    },
+    {
+      "id": "probe-report-family-symmetric-observed",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-symmetric-observed.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: symmetric observed"
+    },
+    {
+      "id": "probe-report-family-only-responder",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-only-responder.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: only responder"
+    },
+    {
+      "id": "probe-report-family-silent-responder",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-silent-responder.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: silent responder"
+    },
+    {
+      "id": "probe-report-family-unreachable",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-unreachable.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: unreachable"
+    },
+    {
+      "id": "probe-report-family-carrier-nat-at",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-family-carrier-nat-at.bin",
+      "expect": "address_family_mismatch",
+      "clause": "an address of the other family: carrier nat at"
+    },
+    {
+      "id": "probe-report-spare-before-its-responder",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-spare-before-its-responder.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a spare listed before the silent responder it names"
+    },
+    {
+      "id": "probe-report-spare-for-an-answer",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-spare-for-an-answer.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a spare for A, which answered"
+    },
+    {
+      "id": "probe-report-spare-for-a-spare",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-spare-for-a-spare.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a second spare that names the first, silent spare, not the responder both stand in for"
+    },
+    {
+      "id": "frame-bound-plan-ring-epoch-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-ring-epoch-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "frame-bound-plan-ring-epoch-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-ring-epoch-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "frame-bound-plan-fencing-token-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-fencing-token-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "frame-bound-plan-fencing-token-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-fencing-token-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "frame-bound-plan-plan-id-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-plan-id-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "frame-bound-plan-plan-id-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-plan-id-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "frame-bound-plan-rows-overfull",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-overfull.bin",
+      "expect": "header_invalid",
+      "clause": "more than 64 items"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-session-id-empty",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-session-id-empty.bin",
+      "expect": "header_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-session-id-newline",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-session-id-newline.bin",
+      "expect": "header_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-session-epoch-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-session-epoch-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-session-epoch-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-session-epoch-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-start-position-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-start-position-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-start-position-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-start-position-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-position-count-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-position-count-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-position-count-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-position-count-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 1024"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-tap-count-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-tap-count-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-tap-count-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-tap-count-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 1024"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-token-ids-empty",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-token-ids-empty.bin",
+      "expect": "header_invalid",
+      "clause": "fewer than 1 items"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-token-ids-overfull",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-token-ids-overfull.bin",
+      "expect": "header_invalid",
+      "clause": "more than 1024 items"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-token-ids-item-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-token-ids-item-below.bin",
+      "expect": "header_invalid",
+      "clause": "the first item one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-plan-rows-0-token-ids-item-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-rows-0-token-ids-item-above.bin",
+      "expect": "header_invalid",
+      "clause": "the first item one above the maximum 2147483647"
+    },
+    {
+      "id": "frame-bound-tensors-overfull",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-overfull.bin",
+      "expect": "header_invalid",
+      "clause": "more than 16 items"
+    },
+    {
+      "id": "frame-bound-tensors-0-name-empty",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-name-empty.bin",
+      "expect": "header_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "frame-bound-tensors-0-name-newline",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-name-newline.bin",
+      "expect": "header_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "frame-bound-tensors-0-shape-overfull",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-shape-overfull.bin",
+      "expect": "header_invalid",
+      "clause": "more than 8 items"
+    },
+    {
+      "id": "frame-bound-tensors-0-shape-item-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-shape-item-below.bin",
+      "expect": "header_invalid",
+      "clause": "the first item one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-tensors-0-shape-item-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-shape-item-above.bin",
+      "expect": "header_invalid",
+      "clause": "the first item one above the maximum 2147483647"
+    },
+    {
+      "id": "frame-bound-tensors-0-byte-offset-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-byte-offset-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-tensors-0-byte-offset-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-byte-offset-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 268435456"
+    },
+    {
+      "id": "frame-bound-tensors-0-byte-length-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-byte-length-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-tensors-0-byte-length-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-tensors-0-byte-length-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 268435456"
+    },
+    {
+      "id": "frame-bound-stage-stamps-overfull",
+      "contract": "frame",
+      "file": "frame/frame-bound-stage-stamps-overfull.bin",
+      "expect": "header_invalid",
+      "clause": "more than 64 items"
+    },
+    {
+      "id": "frame-bound-stage-stamps-0-arrival-us-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-stage-stamps-0-arrival-us-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-stage-stamps-0-arrival-us-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-stage-stamps-0-arrival-us-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "frame-bound-stage-stamps-0-started-us-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-stage-stamps-0-started-us-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-stage-stamps-0-started-us-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-stage-stamps-0-started-us-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "frame-bound-stage-stamps-0-departure-us-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-stage-stamps-0-departure-us-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "frame-bound-stage-stamps-0-departure-us-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-stage-stamps-0-departure-us-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "frame-bound-plan-released-sessions-overfull",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-released-sessions-overfull.bin",
+      "expect": "header_invalid",
+      "clause": "more than 64 items"
+    },
+    {
+      "id": "frame-bound-plan-released-sessions-0-session-id-empty",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-released-sessions-0-session-id-empty.bin",
+      "expect": "header_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "frame-bound-plan-released-sessions-0-session-id-newline",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-released-sessions-0-session-id-newline.bin",
+      "expect": "header_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "frame-bound-plan-released-sessions-0-session-epoch-below",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-released-sessions-0-session-epoch-below.bin",
+      "expect": "header_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "frame-bound-plan-released-sessions-0-session-epoch-above",
+      "contract": "frame",
+      "file": "frame/frame-bound-plan-released-sessions-0-session-epoch-above.bin",
+      "expect": "header_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "manifest-bound-version-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-version-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "manifest-bound-version-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-version-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "manifest-bound-ring-id-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-ring-id-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "manifest-bound-ring-id-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-ring-id-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "manifest-bound-ring-epoch-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-ring-epoch-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "manifest-bound-ring-epoch-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-ring-epoch-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "manifest-bound-model-id-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-model-id-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "manifest-bound-model-id-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-model-id-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "manifest-bound-model-layer-count-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-model-layer-count-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "manifest-bound-model-layer-count-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-model-layer-count-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 1024"
+    },
+    {
+      "id": "manifest-bound-stages-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "fewer than 1 items"
+    },
+    {
+      "id": "manifest-bound-stages-overfull",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-overfull.bin",
+      "expect": "manifest_invalid",
+      "clause": "more than 64 items"
+    },
+    {
+      "id": "manifest-bound-stages-0-node-id-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-node-id-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "manifest-bound-stages-0-node-id-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-node-id-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "manifest-bound-stages-0-layer-start-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-layer-start-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "manifest-bound-stages-0-layer-start-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-layer-start-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 1024"
+    },
+    {
+      "id": "manifest-bound-stages-0-layer-end-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-layer-end-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "manifest-bound-stages-0-layer-end-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-layer-end-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 1024"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-host-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-host-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-host-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-host-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-port-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-port-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-port-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-port-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 65535"
+    },
+    {
+      "id": "manifest-bound-coordinator-stage-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-coordinator-stage-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "manifest-bound-coordinator-stage-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-coordinator-stage-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 63"
+    },
+    {
+      "id": "manifest-bound-profile-sampling-temperature-milli-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-sampling-temperature-milli-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "manifest-bound-profile-sampling-temperature-milli-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-sampling-temperature-milli-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 2000"
+    },
+    {
+      "id": "manifest-bound-profile-sampling-top-p-milli-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-sampling-top-p-milli-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "manifest-bound-profile-sampling-top-p-milli-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-sampling-top-p-milli-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 1000"
+    },
+    {
+      "id": "manifest-bound-profile-sampling-agentic-top-p-milli-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-sampling-agentic-top-p-milli-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "manifest-bound-profile-sampling-agentic-top-p-milli-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-sampling-agentic-top-p-milli-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 1000"
+    },
+    {
+      "id": "manifest-bound-profile-draft-length-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-draft-length-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "manifest-bound-profile-draft-length-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-draft-length-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 32"
+    },
+    {
+      "id": "manifest-bound-profile-prefill-chunk-positions-below",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-prefill-chunk-positions-below.bin",
+      "expect": "manifest_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "manifest-bound-profile-prefill-chunk-positions-above",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-prefill-chunk-positions-above.bin",
+      "expect": "manifest_invalid",
+      "clause": "one above the maximum 1024"
+    },
+    {
+      "id": "manifest-bound-profile-engine-build-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-engine-build-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "manifest-bound-profile-engine-build-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-profile-engine-build-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-public-key-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-public-key-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-public-key-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-public-key-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-endpoint-id-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-endpoint-id-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-endpoint-id-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-endpoint-id-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-direct-addresses-overfull",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-direct-addresses-overfull.bin",
+      "expect": "manifest_invalid",
+      "clause": "more than 8 items"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-direct-addresses-item-empty",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-direct-addresses-item-empty.bin",
+      "expect": "manifest_invalid",
+      "clause": "the first item an empty string against the field's pattern"
+    },
+    {
+      "id": "manifest-bound-stages-0-address-direct-addresses-item-newline",
+      "contract": "manifest",
+      "file": "manifest/manifest-bound-stages-0-address-direct-addresses-item-newline.bin",
+      "expect": "manifest_invalid",
+      "clause": "the first item a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "round-record-bound-version-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-version-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "round-record-bound-version-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-version-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "round-record-bound-ring-epoch-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-ring-epoch-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "round-record-bound-ring-epoch-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-ring-epoch-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "round-record-bound-fencing-token-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-fencing-token-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "round-record-bound-fencing-token-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-fencing-token-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "round-record-bound-plan-id-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-plan-id-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "round-record-bound-plan-id-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-plan-id-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "round-record-bound-rows-empty",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-empty.bin",
+      "expect": "round_record_invalid",
+      "clause": "fewer than 1 items"
+    },
+    {
+      "id": "round-record-bound-rows-overfull",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-overfull.bin",
+      "expect": "round_record_invalid",
+      "clause": "more than 64 items"
+    },
+    {
+      "id": "round-record-bound-rows-0-session-id-empty",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-session-id-empty.bin",
+      "expect": "round_record_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "round-record-bound-rows-0-session-id-newline",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-session-id-newline.bin",
+      "expect": "round_record_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "round-record-bound-rows-0-session-epoch-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-session-epoch-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "round-record-bound-rows-0-session-epoch-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-session-epoch-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "round-record-bound-rows-0-start-position-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-start-position-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-rows-0-start-position-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-start-position-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "round-record-bound-rows-0-position-count-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-position-count-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "round-record-bound-rows-0-position-count-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-position-count-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 1024"
+    },
+    {
+      "id": "round-record-bound-rows-0-draft-count-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-draft-count-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-rows-0-draft-count-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-draft-count-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 32"
+    },
+    {
+      "id": "round-record-bound-rows-0-accepted-count-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-accepted-count-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-rows-0-accepted-count-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-accepted-count-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 32"
+    },
+    {
+      "id": "round-record-bound-rows-0-committed-count-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-committed-count-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-rows-0-committed-count-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-rows-0-committed-count-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 33"
+    },
+    {
+      "id": "round-record-bound-stage-stamps-empty",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-stage-stamps-empty.bin",
+      "expect": "round_record_invalid",
+      "clause": "fewer than 1 items"
+    },
+    {
+      "id": "round-record-bound-stage-stamps-overfull",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-stage-stamps-overfull.bin",
+      "expect": "round_record_invalid",
+      "clause": "more than 64 items"
+    },
+    {
+      "id": "round-record-bound-stage-stamps-0-arrival-us-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-stage-stamps-0-arrival-us-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-stage-stamps-0-arrival-us-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-stage-stamps-0-arrival-us-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "round-record-bound-stage-stamps-0-started-us-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-stage-stamps-0-started-us-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-stage-stamps-0-started-us-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-stage-stamps-0-started-us-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "round-record-bound-stage-stamps-0-departure-us-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-stage-stamps-0-departure-us-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-stage-stamps-0-departure-us-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-stage-stamps-0-departure-us-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "round-record-bound-issued-us-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-issued-us-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-issued-us-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-issued-us-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "round-record-bound-completed-us-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-completed-us-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-completed-us-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-completed-us-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "round-record-bound-verify-us-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-verify-us-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-verify-us-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-verify-us-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "round-record-bound-draft-us-below",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-draft-us-below.bin",
+      "expect": "round_record_invalid",
+      "clause": "one below the minimum 0"
+    },
+    {
+      "id": "round-record-bound-draft-us-above",
+      "contract": "round-record",
+      "file": "round-record/round-record-bound-draft-us-above.bin",
+      "expect": "round_record_invalid",
+      "clause": "one above the maximum 4294967295"
+    },
+    {
+      "id": "probe-report-bound-version-below",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-version-below.bin",
+      "expect": "probe_report_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "probe-report-bound-version-above",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-version-above.bin",
+      "expect": "probe_report_invalid",
+      "clause": "one above the maximum 9007199254740991"
+    },
+    {
+      "id": "probe-report-bound-endpoint-id-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-endpoint-id-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-endpoint-id-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-endpoint-id-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-bound-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-bound-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-bound-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-bound-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-listed-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-listed-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-listed-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-listed-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-egress-interface-name-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-egress-interface-name-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-egress-interface-name-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-egress-interface-name-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-first-hops-overfull",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-first-hops-overfull.bin",
+      "expect": "probe_report_invalid",
+      "clause": "more than 30 items"
+    },
+    {
+      "id": "probe-report-bound-first-hops-item-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-first-hops-item-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "the first item an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-first-hops-item-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-first-hops-item-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "the first item a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-observations-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-observations-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "fewer than 1 items"
+    },
+    {
+      "id": "probe-report-bound-observations-overfull",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-observations-overfull.bin",
+      "expect": "probe_report_invalid",
+      "clause": "more than 4 items"
+    },
+    {
+      "id": "probe-report-bound-observations-0-responder-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-observations-0-responder-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-observations-0-responder-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-observations-0-responder-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-observations-0-observed-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-observations-0-observed-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-observations-0-observed-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-observations-0-observed-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-dial-back-target-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-dial-back-target-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-dial-back-target-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-dial-back-target-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-dial-back-source-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-dial-back-source-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-dial-back-source-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-dial-back-source-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-class-advertised-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-advertised-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-class-advertised-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-advertised-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-class-observed-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-observed-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-class-observed-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-observed-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-interface-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-interface-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-interface-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-interface-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-responder-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-responder-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-responder-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-responder-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-advertised-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-advertised-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-advertised-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-advertised-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-at-empty",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-at-empty.bin",
+      "expect": "probe_report_invalid",
+      "clause": "an empty string against the field's pattern"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-at-newline",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-at-newline.bin",
+      "expect": "probe_report_invalid",
+      "clause": "a trailing newline, which a pattern ending in $ lets through in Python"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-hop-below",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-hop-below.bin",
+      "expect": "probe_report_invalid",
+      "clause": "one below the minimum 1"
+    },
+    {
+      "id": "probe-report-bound-class-refusal-hop-above",
+      "contract": "probe-report",
+      "file": "probe-report/probe-report-bound-class-refusal-hop-above.bin",
+      "expect": "probe_report_invalid",
+      "clause": "one above the maximum 30"
+    }
+  ]
+}

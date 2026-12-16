@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Second investigation report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["symptom_restated", "hypotheses", "checks_run", "evidence_gaps", "recommended_next_probe"],
+  "properties": {
+    "symptom_restated": {"type": "string"},
+    "hypotheses": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["rank", "statement", "prediction", "failure_class", "status", "confidence", "evidence"],
+        "properties": {
+          "rank": {"type": "integer", "minimum": 1},
+          "statement": {"type": "string"},
+          "prediction": {"type": "string"},
+          "failure_class": {"type": "string", "enum": ["logic", "data", "state", "integration", "resource", "environment"]},
+          "status": {"type": "string", "enum": ["confirmed", "plausible", "falsified", "inconclusive"]},
+          "confidence": {"type": "integer", "minimum": 0, "maximum": 100},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["strength", "citation", "note"],
+              "properties": {
+                "strength": {"type": "string", "enum": ["direct", "correlational", "testimonial", "absence"]},
+                "citation": {"type": "string"},
+                "note": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "checks_run": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["command", "result"], "properties": {"command": {"type": "string"}, "result": {"type": "string"}}}},
+    "evidence_gaps": {"type": "array", "items": {"type": "string"}},
+    "recommended_next_probe": {"type": "string"}
+  }
+}

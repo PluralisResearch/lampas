@@ -1,0 +1,30 @@
+{
+  "run_id": "main-3d38fa02",
+  "label": "working check",
+  "label_reasons": [
+    "no gate record"
+  ],
+  "settings": {
+    "draft_length": 3,
+    "temperature": null,
+    "top_p": null,
+    "max_new_tokens": 512,
+    "greedy": false,
+    "workload": "/root/ring/workload.jsonl",
+    "plan": "/root/ring/plan.json",
+    "frame_digests": false,
+    "stop_token_ids": [
+      248044
+    ]
+  },
+  "manifest": {
+    "ring_id": "ring-1",
+    "model_id": "qwen3.8-27b",
+    "stages": [
+      "head",
+      "body",
+      "tail"
+    ]
+  },
+  "requests": 5
+}

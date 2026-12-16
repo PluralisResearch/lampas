@@ -1,0 +1,7 @@
+#!/bin/sh
+# tools/warm-kernels MODEL_ID FOLDER --record-dir DIR --stage-count N --stage INDEX...: start each stage of an
+# N-stage ring a GPU box will serve once, after its checkpoint files are on the box and before a ring starts it, so
+# every kernel its start compiles is in the box's kernel cache. The logic and its usage are pluralis.testing.warm_up, run by the workspace's interpreter after
+# `uv sync --frozen` (tools/gpu-setup on a GPU box).
+set -eu
+exec uv run --no-sync python -m pluralis.testing.warm_up "$@"

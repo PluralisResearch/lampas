@@ -1,0 +1,142 @@
+{
+ "run": "316a7a3e",
+ "owner": "alice",
+ "model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+ "drafts": 5,
+ "stages": 3,
+ "verify_bytes": 197225,
+ "plan_bytes": 364,
+ "gpu_names": [
+  "RTX PRO 6000 S",
+  "RTX PRO 6000 WS"
+ ],
+ "location": "Norway, NO + Sweden, SE",
+ "max_usd": 25.0,
+ "hours": 3.0,
+ "estimate_usd": 23.020076486134258,
+ "created_utc": "2026-11-26T23:32:40.585590+00:00",
+ "deadline_utc": "2026-11-27T02:32:40+00:00",
+ "vastai": "vastai==1.5.1",
+ "refused": {
+  "download_too_dear": 18,
+  "download_too_slow": 2
+ },
+ "candidates": [
+  {
+   "name": "c1",
+   "label": "alice-ring-316a7a3e-1",
+   "offer_id": 59258804,
+   "instance_id": 7001,
+   "host_id": 394614,
+   "machine_id": 67107,
+   "location": "Sweden, SE",
+   "listed_ip": "192.0.2.1",
+   "usd_per_hour": 1.438888888888889,
+   "usd_per_download_gb": 0.0026041666666666665,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.1",
+   "ssh_port": 16654,
+   "tcp_ports": {
+    "16055": 16055,
+    "16110": 16110,
+    "16657": 16657,
+    "16832": 16832
+   },
+   "udp_ports": {
+    "16735": 16735
+   },
+   "note": ""
+  },
+  {
+   "name": "c2",
+   "label": "alice-ring-316a7a3e-2",
+   "offer_id": 62581571,
+   "instance_id": 7002,
+   "host_id": 181901,
+   "machine_id": 41278,
+   "location": "Sweden, SE",
+   "listed_ip": "192.0.2.2",
+   "usd_per_hour": 1.585185185185185,
+   "usd_per_download_gb": 0.00390625,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.2",
+   "ssh_port": 50180,
+   "tcp_ports": {
+    "50036": 50036,
+    "50045": 50045,
+    "50154": 50154,
+    "50187": 50187
+   },
+   "udp_ports": {
+    "50105": 50105
+   },
+   "note": ""
+  },
+  {
+   "name": "c3",
+   "label": "alice-ring-316a7a3e-3",
+   "offer_id": 62763787,
+   "instance_id": 7003,
+   "host_id": 618916,
+   "machine_id": 151020,
+   "location": "Sweden, SE",
+   "listed_ip": "192.0.2.3",
+   "usd_per_hour": 1.5185185185185186,
+   "usd_per_download_gb": 0.006510416666666667,
+   "usd_per_upload_gb": 0.006510416666666667,
+   "state": "answering",
+   "public_ip": "192.0.2.3",
+   "ssh_port": 50442,
+   "tcp_ports": {
+    "50051": 50051,
+    "50344": 50344,
+    "50649": 50649,
+    "50818": 50818
+   },
+   "udp_ports": {
+    "50724": 50724
+   },
+   "note": ""
+  },
+  {
+   "name": "c4",
+   "label": "alice-ring-316a7a3e-4",
+   "offer_id": 62653056,
+   "instance_id": 7004,
+   "host_id": 1276,
+   "machine_id": 20096,
+   "location": "Norway, NO",
+   "listed_ip": "192.0.2.4",
+   "usd_per_hour": 1.6371851851851853,
+   "usd_per_download_gb": 0.013333333333333334,
+   "usd_per_upload_gb": 0.013333333333333334,
+   "state": "answering",
+   "public_ip": "192.0.2.4",
+   "ssh_port": 14736,
+   "tcp_ports": {
+    "14702": 14702,
+    "14712": 14712,
+    "14719": 14719,
+    "14753": 14753
+   },
+   "udp_ports": {
+    "14765": 14765
+   },
+   "note": ""
+  }
+ ],
+ "spare": false,
+ "bar": {
+  "mean_ms": 15.0,
+  "ceiling_ms": 25.0
+ },
+ "purpose": "ring",
+ "max_usd_per_download_gb": 0.02,
+ "min_reliability": 0.9,
+ "stage_gb": 76,
+ "rounds_per_s": 8.0,
+ "transport": "tls",
+ "keys_dir": "keys"
+}

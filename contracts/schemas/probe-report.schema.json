@@ -1,0 +1,500 @@
+{
+  "$defs": {
+    "AdvertisedUnreachable": {
+      "additionalProperties": false,
+      "description": "The dial-back didn't reach the box's listed address.",
+      "properties": {
+        "advertised": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "advertised_unreachable"
+          ]
+        }
+      },
+      "required": [
+        "reason",
+        "advertised"
+      ],
+      "title": "AdvertisedUnreachable",
+      "type": "object"
+    },
+    "CarrierNat": {
+      "additionalProperties": false,
+      "description": "An address in 100.64.0.0/10 at traced hop `hop`, or the box's own address when `hop` is None.",
+      "properties": {
+        "at": {
+          "description": "an IPv4 or IPv6 address as Rust's IpAddr displays it; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:]{2,39}(?!\\n)$",
+          "type": "string"
+        },
+        "hop": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "enum": [
+            "carrier_nat"
+          ]
+        }
+      },
+      "required": [
+        "reason",
+        "at",
+        "hop"
+      ],
+      "title": "CarrierNat",
+      "type": "object"
+    },
+    "DialBack": {
+      "additionalProperties": false,
+      "description": "The dial-back to an address the box would advertise: its target, which address that is, and the source the\n    dial-back arrived from at the box, None when none arrived within the step.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/DialBackKind"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+              "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "kind",
+        "source"
+      ],
+      "title": "DialBack",
+      "type": "object"
+    },
+    "DialBackKind": {
+      "description": "Which address the dial-back aimed at: the provider's listed address, or a global address on the box's own\n    interface that responder A saw.",
+      "enum": [
+        "interface",
+        "listed"
+      ],
+      "title": "DialBackKind"
+    },
+    "EgressInterface": {
+      "additionalProperties": false,
+      "description": "The interface that holds the address a UDP socket connected toward responder A gets, and its kind.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/InterfaceKind"
+        },
+        "name": {
+          "description": "a network interface's name, 1 to 15 printable ASCII characters without a slash or a space",
+          "pattern": "^[!-.0-~]{1,15}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "kind"
+      ],
+      "title": "EgressInterface",
+      "type": "object"
+    },
+    "EndpointIndependentNat": {
+      "additionalProperties": false,
+      "description": "Both responders saw one public address and port.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "endpoint_independent_nat"
+          ]
+        },
+        "observed": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "observed"
+      ],
+      "title": "EndpointIndependentNat",
+      "type": "object"
+    },
+    "Family": {
+      "description": "The address family a report measured; every address in it is of this family.",
+      "enum": [
+        "ipv4",
+        "ipv6"
+      ],
+      "title": "Family"
+    },
+    "InterfaceKind": {
+      "description": "What the egress interface is, as `/sys/class/net/<interface>/` names it: a WireGuard, `tun` or `tap` device\n    (a tunnel), a `ppp` device (a PPPoE line), a Wi-Fi device, or any other.",
+      "enum": [
+        "other",
+        "ppp",
+        "tap",
+        "tun",
+        "wireguard",
+        "wlan"
+      ],
+      "title": "InterfaceKind"
+    },
+    "NoQualifyingPath": {
+      "additionalProperties": false,
+      "description": "The box has no path a ring can use in this family, for the reason given.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "no_qualifying_path"
+          ]
+        },
+        "refusal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vpn"
+            },
+            {
+              "$ref": "#/$defs/UdpBlocked"
+            },
+            {
+              "$ref": "#/$defs/OnlyResponderSilent"
+            },
+            {
+              "$ref": "#/$defs/SilentResponder"
+            },
+            {
+              "$ref": "#/$defs/AdvertisedUnreachable"
+            },
+            {
+              "$ref": "#/$defs/CarrierNat"
+            }
+          ],
+          "discriminator": {
+            "mapping": {
+              "advertised_unreachable": "#/$defs/AdvertisedUnreachable",
+              "carrier_nat": "#/$defs/CarrierNat",
+              "only_responder_silent": "#/$defs/OnlyResponderSilent",
+              "silent_responder": "#/$defs/SilentResponder",
+              "udp_blocked": "#/$defs/UdpBlocked",
+              "vpn": "#/$defs/Vpn"
+            },
+            "propertyName": "reason"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "refusal"
+      ],
+      "title": "NoQualifyingPath",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "description": "One responder the probe asked, and the source address it saw the probe's socket at, None when it didn't answer\n    within the step. `spare_for` is the responder this one was asked in place of, an earlier responder asked at once\n    that didn't answer, and None for a responder asked at once.",
+      "properties": {
+        "observed": {
+          "anyOf": [
+            {
+              "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+              "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "responder": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        },
+        "spare_for": {
+          "anyOf": [
+            {
+              "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+              "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "responder",
+        "observed",
+        "spare_for"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "OnlyResponderSilent": {
+      "additionalProperties": false,
+      "description": "The box's only responder didn't answer, which either end can cause.",
+      "properties": {
+        "reason": {
+          "enum": [
+            "only_responder_silent"
+          ]
+        },
+        "responder": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "responder"
+      ],
+      "title": "OnlyResponderSilent",
+      "type": "object"
+    },
+    "ProbeReport": {
+      "additionalProperties": false,
+      "description": "One box's probe in one address family: what it measured and the class it drew.",
+      "properties": {
+        "bound": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        },
+        "class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reachable"
+            },
+            {
+              "$ref": "#/$defs/EndpointIndependentNat"
+            },
+            {
+              "$ref": "#/$defs/SymmetricNat"
+            },
+            {
+              "$ref": "#/$defs/NoQualifyingPath"
+            }
+          ],
+          "discriminator": {
+            "mapping": {
+              "endpoint_independent_nat": "#/$defs/EndpointIndependentNat",
+              "no_qualifying_path": "#/$defs/NoQualifyingPath",
+              "reachable": "#/$defs/Reachable",
+              "symmetric_nat": "#/$defs/SymmetricNat"
+            },
+            "propertyName": "kind"
+          }
+        },
+        "dial_back": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DialBack"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "egress_interface": {
+          "$ref": "#/$defs/EgressInterface"
+        },
+        "endpoint_id": {
+          "description": "an Iroh endpoint's public key, 64 lowercase hex",
+          "pattern": "^[0-9a-f]{64}(?!\\n)$",
+          "type": "string"
+        },
+        "family": {
+          "$ref": "#/$defs/Family"
+        },
+        "first_hops": {
+          "items": {
+            "anyOf": [
+              {
+                "description": "an IPv4 or IPv6 address as Rust's IpAddr displays it; the pattern checks the characters and the decoders parse the address",
+                "pattern": "^[0-9a-f.:]{2,39}(?!\\n)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 30,
+          "type": "array"
+        },
+        "listed": {
+          "anyOf": [
+            {
+              "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+              "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array"
+        },
+        "version": {
+          "description": "the contract's version; 1 today",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "family",
+        "endpoint_id",
+        "bound",
+        "listed",
+        "egress_interface",
+        "first_hops",
+        "observations",
+        "dial_back",
+        "class"
+      ],
+      "title": "ProbeReport",
+      "type": "object"
+    },
+    "Reachable": {
+      "additionalProperties": false,
+      "description": "A stranger's dial-back reached the address the box advertises.",
+      "properties": {
+        "advertised": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "reachable"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "advertised"
+      ],
+      "title": "Reachable",
+      "type": "object"
+    },
+    "SilentResponder": {
+      "additionalProperties": false,
+      "description": "One of two responders didn't answer, placement's fault or the responder's.",
+      "properties": {
+        "reason": {
+          "enum": [
+            "silent_responder"
+          ]
+        },
+        "responder": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "responder"
+      ],
+      "title": "SilentResponder",
+      "type": "object"
+    },
+    "SymmetricNat": {
+      "additionalProperties": false,
+      "description": "The responders saw two ports or two IPs; `observed` is the first.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "symmetric_nat"
+          ]
+        },
+        "observed": {
+          "description": "ip:port for IPv4 or [ip]:port for IPv6, as Rust's SocketAddr displays it, the port from 1 to 65535; the pattern checks the characters and the decoders parse the address",
+          "pattern": "^[0-9a-f.:\\[\\]]{1,47}(?!\\n)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "observed"
+      ],
+      "title": "SymmetricNat",
+      "type": "object"
+    },
+    "UdpBlocked": {
+      "additionalProperties": false,
+      "description": "No responder answered, two or more tried.",
+      "properties": {
+        "reason": {
+          "enum": [
+            "udp_blocked"
+          ]
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "UdpBlocked",
+      "type": "object"
+    },
+    "Vpn": {
+      "additionalProperties": false,
+      "description": "The egress interface is a tunnel.",
+      "properties": {
+        "interface": {
+          "description": "a network interface's name, 1 to 15 printable ASCII characters without a slash or a space",
+          "pattern": "^[!-.0-~]{1,15}(?!\\n)$",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/InterfaceKind"
+        },
+        "reason": {
+          "enum": [
+            "vpn"
+          ]
+        }
+      },
+      "required": [
+        "reason",
+        "interface",
+        "kind"
+      ],
+      "title": "Vpn",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ProbeReport"
+}

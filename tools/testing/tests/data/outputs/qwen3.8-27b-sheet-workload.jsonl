@@ -1,0 +1,8 @@
+{"id": "gsm8k-04", "occurrence": 0, "gates_label": "math", "prompt_text": "A box holds 24 pens and costs $9.00. With $1.80 off the box, how many cents does each pen cost?\nPlease reason step by step, and put your final answer within \\boxed{}."}
+{"id": "gsm8k-07", "occurrence": 0, "gates_label": "math", "prompt_text": "Noor starts a race in 2nd place, drops 4 places, gains 3 and drops 1. What place does Noor finish in?\nPlease reason step by step, and put your final answer within \\boxed{}."}
+{"id": "math500-01", "occurrence": 0, "gates_label": "math", "prompt_text": "What is the 1,200th even number in the sequence 2, 4, 6, 8, $\\dots$?\nPlease reason step by step, and put your final answer within \\boxed{}."}
+{"id": "math500-03", "occurrence": 0, "gates_label": "math", "prompt_text": "Solve for $x$: \\[\\frac{3}{5} = \\frac{9}{x + 2}.\\]\nPlease reason step by step, and put your final answer within \\boxed{}."}
+{"id": "aime25-01", "occurrence": 0, "gates_label": "math", "prompt_text": "How many positive integers less than 500 are divisible by 6 or by 10?\nPlease reason step by step, and put your final answer within \\boxed{}."}
+{"id": "aime25-02", "occurrence": 0, "gates_label": "math", "prompt_text": "A rectangle has a diagonal of $25$ and one side of $7$. What is its area?\nPlease reason step by step, and put your final answer within \\boxed{}."}
+{"id": "alpaca-02", "occurrence": 0, "gates_label": "open-ended", "prompt_text": "Give me one word that means the same as \"quiet\"."}
+{"id": "alpaca-05", "occurrence": 0, "gates_label": "open-ended", "prompt_text": "Correct the grammar in this sentence.\n\nInput:\nShe don't likes the rain."}

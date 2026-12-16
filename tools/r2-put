@@ -1,0 +1,8 @@
+#!/bin/sh
+# tools/r2-put FOLDER PREFIX --records DIR [--match PATTERN]... [--min-bytes N] [--workers N]: put a run's large
+# records into the records store, each with its SHA-256, and list each by key in the run's records folder (R2.txt and
+# SHA256SUMS). It runs on the operator's machine, from the repository root, with the store's place and its write key in
+# the environment, the key from a 1Password reference under op run, never on the command line. The logic and its usage
+# are pluralis.testing.r2_put, run by the workspace's interpreter after `uv sync --frozen`.
+set -eu
+exec uv run --no-sync python -m pluralis.testing.r2_put "$@"

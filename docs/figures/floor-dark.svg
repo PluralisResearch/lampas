@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 144" width="832" height="144" role="img" aria-label="Where the next round may start at K = 5 after a round wrote positions n to n + 5. The floor sits K + 1 positions before the end, and a round may start anywhere from the floor to the end. A start before the floor is refused as rewind_too_deep and one past the end as position_gap.">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14px; fill: #B4BDC8 }
+.k { font-size: 11.5px; font-weight: 600; letter-spacing: .07em; fill: #95A1AE }
+.i { fill: #E7EAF0 }
+.b { font-weight: 600; fill: #E7EAF0 }
+.n { font-size: 13px; fill: #95A1AE }
+.m { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; fill: #95A1AE }
+.c { text-anchor: middle }
+.e { text-anchor: end }
+.kb { fill: #9CC1E6 }
+.kg { fill: #E6C567 }
+.card { fill: #151B24; stroke: #3D4858 }
+.halo { fill: none; stroke: #1F3D5C; stroke-width: 8; stroke-linecap: round }
+.hop { fill: none; stroke: #9CC1E6; stroke-width: 1.8 }
+.back { fill: none; stroke: #9CC1E6; stroke-width: 1.5; stroke-dasharray: 3 3.5 }
+.lead { fill: none; stroke: #566274 }
+.on { fill: #2B2513; stroke: #D4AF37; stroke-width: 1.2 }
+.new { fill: #14212F; stroke: #7FA6CC; stroke-width: 1.2 }
+.gone { fill: none; stroke: #7A8794; stroke-width: 1.2; stroke-dasharray: 4 3 }
+.drop { fill: none; stroke: #7A8794; stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round }
+.halfrtt { fill: #7FA6CC }
+.comp { fill: #6CA8E8 }
+.oncomp { fill: #0D1117 }
+.span { fill: #1F3D5C }
+.tick { fill: #2C3D50 }
+.paper { fill: #0D1117 }
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8L10 5L0 9.2L2.4 5z" fill="#9CC1E6"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8L10 5L0 9.2L2.4 5z" fill="#95A1AE"/></marker>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#14212F"/><path d="M1 0V4" stroke="#7FA6CC" stroke-width="1.4"/></pattern>
+</defs>
+<rect width="832" height="144" class="paper"/>
+<rect x="5" y="48" width="70" height="36" rx="5" class="card"/>
+<text x="40" y="71" class="c">n − 2</text>
+<rect x="80" y="48" width="70" height="36" rx="5" class="card"/>
+<text x="115" y="71" class="c">n − 1</text>
+<rect x="155" y="48" width="70" height="36" rx="5" class="new"/>
+<text x="190" y="71" class="i c">n</text>
+<rect x="230" y="48" width="70" height="36" rx="5" class="new"/>
+<text x="265" y="71" class="i c">n + 1</text>
+<rect x="305" y="48" width="70" height="36" rx="5" class="new"/>
+<text x="340" y="71" class="i c">n + 2</text>
+<rect x="380" y="48" width="70" height="36" rx="5" class="new"/>
+<text x="415" y="71" class="i c">n + 3</text>
+<rect x="455" y="48" width="70" height="36" rx="5" class="new"/>
+<text x="490" y="71" class="i c">n + 4</text>
+<rect x="530" y="48" width="70" height="36" rx="5" class="new"/>
+<text x="565" y="71" class="i c">n + 5</text>
+<rect x="605" y="48" width="70" height="36" rx="5" class="gone"/>
+<text x="640" y="71" class="c">n + 6</text>
+<rect x="680" y="48" width="70" height="36" rx="5" class="gone"/>
+<text x="715" y="71" class="c">n + 7</text>
+<rect x="755" y="48" width="70" height="36" rx="5" class="gone"/>
+<text x="790" y="71" class="c">n + 8</text>
+<path d="M152.5 26V90" class="lead"/>
+<text x="152.5" y="18" class="b c">floor</text>
+<path d="M602.5 26V90" class="lead"/>
+<text x="602.5" y="18" class="b c">end</text>
+<path d="M157 40V34H598V40" class="lead"/>
+<text x="377.5" y="26" class="n c">K + 1 positions</text>
+<path d="M190.0 106H640.0" stroke="#6CA8E8" stroke-width="3"/>
+<circle cx="190.0" cy="106" r="5" fill="#6CA8E8"/>
+<circle cx="265.0" cy="106" r="5" fill="#6CA8E8"/>
+<circle cx="340.0" cy="106" r="5" fill="#6CA8E8"/>
+<circle cx="415.0" cy="106" r="5" fill="#6CA8E8"/>
+<circle cx="490.0" cy="106" r="5" fill="#6CA8E8"/>
+<circle cx="565.0" cy="106" r="5" fill="#6CA8E8"/>
+<circle cx="640.0" cy="106" r="5" fill="#6CA8E8"/>
+<text x="415" y="132" class="i c">the next round may start at any of these</text>
+<text x="77.5" y="110" class="m c">rewind_too_deep</text>
+<text x="752.5" y="110" class="m c">position_gap</text>
+</svg>

@@ -1,0 +1,416 @@
+{
+ "run": "c31d4245",
+ "owner": "erfan",
+ "model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+ "drafts": 5,
+ "stages": 11,
+ "verify_bytes": 345289,
+ "plan_bytes": 364,
+ "gpu_names": [
+  "RTX PRO 6000 Max-Q",
+  "RTX PRO 6000 S",
+  "RTX PRO 6000 WS"
+ ],
+ "location": "Czechia, CZ + Germany, DE + Switzerland, CH + Poland, PL + Denmark, DK",
+ "max_usd": 360.0,
+ "hours": 10.0,
+ "estimate_usd": 290.20761982589437,
+ "created_utc": "2026-11-25T04:30:54.215893+00:00",
+ "deadline_utc": "2099-01-01T00:00:00+00:00",
+ "vastai": "vastai",
+ "refused": {
+  "skipped_host": 10,
+  "unreliable_host": 1
+ },
+ "candidates": [
+  {
+   "name": "c1",
+   "label": "erfan-pro-bench-c31d4245-1",
+   "offer_id": 46440269,
+   "instance_id": 62462519,
+   "host_id": 535785,
+   "machine_id": 141685,
+   "location": "Switzerland, CH",
+   "listed_ip": "192.0.2.1",
+   "usd_per_hour": 1.4584444444444444,
+   "usd_per_download_gb": 0.0011458333333333333,
+   "usd_per_upload_gb": 0.0011458333333333333,
+   "state": "answering",
+   "public_ip": "192.0.2.1",
+   "ssh_port": 6212,
+   "tcp_ports": {
+    "6103": 6103,
+    "6109": 6109,
+    "6208": 6208,
+    "6274": 6274
+   },
+   "udp_ports": {
+    "6065": 6065
+   },
+   "note": ""
+  },
+  {
+   "name": "c2",
+   "label": "erfan-pro-bench-c31d4245-2",
+   "offer_id": 59474386,
+   "instance_id": 62462524,
+   "host_id": 406593,
+   "machine_id": 156709,
+   "location": "Czechia, CZ",
+   "listed_ip": "192.0.2.2",
+   "usd_per_hour": 1.4822222222222223,
+   "usd_per_download_gb": 0.0026041666666666665,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.2",
+   "ssh_port": 12647,
+   "tcp_ports": {
+    "11139": 11139,
+    "12070": 12070,
+    "12417": 12417,
+    "14431": 14431
+   },
+   "udp_ports": {
+    "12032": 12032
+   },
+   "note": ""
+  },
+  {
+   "name": "c3",
+   "label": "erfan-pro-bench-c31d4245-3",
+   "offer_id": 55452101,
+   "instance_id": 62462528,
+   "host_id": 649982,
+   "machine_id": 153870,
+   "location": "Czechia, CZ",
+   "listed_ip": "192.0.2.3",
+   "usd_per_hour": 1.5155555555555558,
+   "usd_per_download_gb": 0.0026041666666666665,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.3",
+   "ssh_port": 12458,
+   "tcp_ports": {
+    "12620": 12620,
+    "18045": 18045,
+    "19248": 19248,
+    "19305": 19305
+   },
+   "udp_ports": {
+    "14694": 14694
+   },
+   "note": ""
+  },
+  {
+   "name": "c4",
+   "label": "erfan-pro-bench-c31d4245-4",
+   "offer_id": 60337015,
+   "instance_id": 62462530,
+   "host_id": 687675,
+   "machine_id": 154407,
+   "location": "Poland, PL",
+   "listed_ip": "192.0.2.4",
+   "usd_per_hour": 1.5211851851851854,
+   "usd_per_download_gb": 0.0026041666666666665,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.4",
+   "ssh_port": 40711,
+   "tcp_ports": {
+    "40589": 40589,
+    "40595": 40595,
+    "40626": 40626,
+    "40670": 40670
+   },
+   "udp_ports": {
+    "40710": 40710
+   },
+   "note": ""
+  },
+  {
+   "name": "c5",
+   "label": "erfan-pro-bench-c31d4245-5",
+   "offer_id": 61204523,
+   "instance_id": 62462532,
+   "host_id": 562438,
+   "machine_id": 136868,
+   "location": "Denmark, DK",
+   "listed_ip": "192.0.2.5",
+   "usd_per_hour": 1.5481481481481483,
+   "usd_per_download_gb": 0.00390625,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.5",
+   "ssh_port": 17042,
+   "tcp_ports": {
+    "17005": 17005,
+    "17045": 17045,
+    "17086": 17086,
+    "17089": 17089
+   },
+   "udp_ports": {
+    "17087": 17087
+   },
+   "note": ""
+  },
+  {
+   "name": "c6",
+   "label": "erfan-pro-bench-c31d4245-6",
+   "offer_id": 62238841,
+   "instance_id": 62462535,
+   "host_id": 233636,
+   "machine_id": 151325,
+   "location": "Switzerland, CH",
+   "listed_ip": "192.0.2.6",
+   "usd_per_hour": 1.577777777777778,
+   "usd_per_download_gb": 0.01171875,
+   "usd_per_upload_gb": 0.013020833333333334,
+   "state": "answering",
+   "public_ip": "192.0.2.6",
+   "ssh_port": 41083,
+   "tcp_ports": {
+    "41004": 41004,
+    "41021": 41021,
+    "41082": 41082,
+    "41182": 41182
+   },
+   "udp_ports": {
+    "41163": 41163
+   },
+   "note": ""
+  },
+  {
+   "name": "c7",
+   "label": "erfan-pro-bench-c31d4245-7",
+   "offer_id": 59167738,
+   "instance_id": 62462536,
+   "host_id": 214845,
+   "machine_id": 156466,
+   "location": "Czechia, CZ",
+   "listed_ip": "192.0.2.7",
+   "usd_per_hour": 1.9597037037037037,
+   "usd_per_download_gb": 0.037760416666666664,
+   "usd_per_upload_gb": 0.037760416666666664,
+   "state": "answering",
+   "public_ip": "192.0.2.7",
+   "ssh_port": 43822,
+   "tcp_ports": {
+    "47517": 47517,
+    "53158": 53158,
+    "53188": 53188,
+    "54717": 54717
+   },
+   "udp_ports": {
+    "52327": 52327
+   },
+   "note": ""
+  },
+  {
+   "name": "c8",
+   "label": "erfan-pro-bench-c31d4245-8",
+   "offer_id": 62059917,
+   "instance_id": 62462540,
+   "host_id": 720157,
+   "machine_id": 158062,
+   "location": "Czechia, CZ",
+   "listed_ip": "192.0.2.8",
+   "usd_per_hour": 1.5481481481481483,
+   "usd_per_download_gb": 0.03906266666666667,
+   "usd_per_upload_gb": 0.07812533333333334,
+   "state": "answering",
+   "public_ip": "192.0.2.8",
+   "ssh_port": 45979,
+   "tcp_ports": {
+    "45059": 45059,
+    "45201": 45201,
+    "45391": 45391,
+    "45703": 45703
+   },
+   "udp_ports": {
+    "45997": 45997
+   },
+   "note": ""
+  },
+  {
+   "name": "c9",
+   "label": "erfan-pro-bench-c31d4245-9",
+   "offer_id": null,
+   "instance_id": "gcp:europe-west10-b:60762893954308735",
+   "host_id": null,
+   "machine_id": null,
+   "location": "europe-west10-b, DE",
+   "listed_ip": null,
+   "usd_per_hour": 2.2663430136986302,
+   "usd_per_download_gb": 0.0,
+   "usd_per_upload_gb": 0.07916241884231567,
+   "state": "answering",
+   "public_ip": "192.0.2.9",
+   "ssh_port": 22,
+   "tcp_ports": {
+    "40000": 40000,
+    "40001": 40001,
+    "40002": 40002,
+    "40003": 40003
+   },
+   "udp_ports": {
+    "40003": 40003
+   },
+   "note": ""
+  },
+  {
+   "name": "c10",
+   "label": "erfan-pro-bench-c31d4245-10",
+   "offer_id": null,
+   "instance_id": "gcp:europe-west10-b:5905072490172635764",
+   "host_id": null,
+   "machine_id": null,
+   "location": "europe-west10-b, DE",
+   "listed_ip": null,
+   "usd_per_hour": 2.2663430136986302,
+   "usd_per_download_gb": 0.0,
+   "usd_per_upload_gb": 0.07916241884231567,
+   "state": "answering",
+   "public_ip": "192.0.2.10",
+   "ssh_port": 22,
+   "tcp_ports": {
+    "40000": 40000,
+    "40001": 40001,
+    "40002": 40002,
+    "40003": 40003
+   },
+   "udp_ports": {
+    "40003": 40003
+   },
+   "note": ""
+  },
+  {
+   "name": "c11",
+   "label": "erfan-pro-bench-c31d4245-11",
+   "offer_id": null,
+   "instance_id": null,
+   "host_id": null,
+   "machine_id": null,
+   "location": "europe-west10-b, DE",
+   "listed_ip": null,
+   "usd_per_hour": 2.2663430136986302,
+   "usd_per_download_gb": 0.0,
+   "usd_per_upload_gb": 0.07916241884231567,
+   "state": "not_created",
+   "public_ip": null,
+   "ssh_port": null,
+   "tcp_ports": {},
+   "udp_ports": {},
+   "note": "gcloud compute instances create: exit 1: ERROR: (gcloud.compute.instances.create) Could not fetch resource: - Quota 'HDB_TOTAL_GB' exceeded. Limit: 500.0 in region europe-west10. metric name = compute.googleapis.com/hyperdisk_balanced_total_storage limit name = HDB-TOTAL-GB-per-project-region limit = 500.0 dimensions = region: europe-west1"
+  },
+  {
+   "name": "c12",
+   "label": "erfan-pro-bench-c31d4245-12",
+   "offer_id": null,
+   "instance_id": null,
+   "host_id": null,
+   "machine_id": null,
+   "location": "europe-west4-c, NL",
+   "listed_ip": null,
+   "usd_per_hour": 2.2276720547945206,
+   "usd_per_download_gb": 0.0,
+   "usd_per_upload_gb": 0.07916241884231567,
+   "state": "not_created",
+   "public_ip": null,
+   "ssh_port": null,
+   "tcp_ports": {},
+   "udp_ports": {},
+   "note": "gcloud compute instances create: exit 1: ERROR: (gcloud.compute.instances.create) Could not fetch resource: --- code: ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS errorDetails: - help: links: - description: Troubleshooting documentation url: https://cloud.google.com/compute/docs/resource-error - localizedMessage: locale: en-US message: A g4-s"
+  },
+  {
+   "name": "c13",
+   "label": "erfan-pro-bench-c31d4245-13",
+   "offer_id": 62298522,
+   "instance_id": 62464013,
+   "host_id": 712760,
+   "machine_id": 153663,
+   "location": "The Netherlands, NL",
+   "listed_ip": "192.0.2.11",
+   "usd_per_hour": 1.5882962962962963,
+   "usd_per_download_gb": 1.3020833333333333e-6,
+   "usd_per_upload_gb": 1.3020833333333333e-6,
+   "state": "answering",
+   "public_ip": "192.0.2.11",
+   "ssh_port": 40200,
+   "tcp_ports": {
+    "40001": 40001,
+    "40067": 40067,
+    "40190": 40190,
+    "40306": 40306
+   },
+   "udp_ports": {
+    "40329": 40329
+   },
+   "note": ""
+  },
+  {
+   "name": "c14",
+   "label": "erfan-pro-bench-c31d4245-14",
+   "offer_id": 59967375,
+   "instance_id": 62464016,
+   "host_id": 694802,
+   "machine_id": 152501,
+   "location": "Croatia, HR",
+   "listed_ip": "192.0.2.12",
+   "usd_per_hour": 1.4962962962962962,
+   "usd_per_download_gb": 0.006510416666666667,
+   "usd_per_upload_gb": 0.006510416666666667,
+   "state": "answering",
+   "public_ip": "192.0.2.12",
+   "ssh_port": 40160,
+   "tcp_ports": {
+    "40041": 40041,
+    "40154": 40154,
+    "40204": 40204,
+    "40222": 40222
+   },
+   "udp_ports": {
+    "40092": 40092
+   },
+   "note": ""
+  }
+ ],
+ "spare": false,
+ "bar": {
+  "mean_ms": 15.0,
+  "ceiling_ms": 25.0
+ },
+ "purpose": "pro-bench",
+ "clouds": {
+  "gcp:europe-west10-b": 3,
+  "gcp:europe-west4-c": 1
+ },
+ "gcloud": "/opt/homebrew/bin/gcloud",
+ "accounts": {
+  "GCP_PROJECT": "0427872bb7b4",
+  "GCP_NETWORK": "bcd0d3734e73"
+ },
+ "max_usd_per_download_gb": 0.06,
+ "min_reliability": 0.95,
+ "stage_gb": 112.0,
+ "rounds_per_s": 8.0,
+ "skip_hosts": [
+  3497,
+  3497,
+  151822,
+  151822,
+  258806,
+  459384,
+  459384,
+  464552,
+  520617,
+  600924,
+  603398,
+  604253,
+  604253,
+  604535,
+  611819,
+  616962,
+  858700
+ ],
+ "transport": "tls"
+}

@@ -1,0 +1,181 @@
+# The Rust gates in five jobs, each gate through the lane runner but the msrv job's cargo check and the netns job's
+# check that the probe is static, grouped by what they build so the jobs that share a build share its setup. CI denies
+# warnings; locally they stay warnings.
+# A reusable workflow, run by ci.yml when a change selects it (tools/runner/gate.py) and by nightly.yml in full. Its
+# callers hold the concurrency group: a called workflow's github.workflow is its caller's, so a group here would be the
+# caller's own and deadlock it.
+name: rust
+
+on:
+  workflow_call:
+
+permissions: {}
+
+env:
+  CARGO_BUILD_WARNINGS: deny
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # The gates that build nothing, each reading the sources, the manifests or the lock. The lane runner needs the
+  # workspace's environment and none of them imports the transport bridge, so the sync leaves the bridge out and builds
+  # no Rust.
+  source:
+    name: rust fmt, deny, machete and vet
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+        with:
+          tool: cargo-deny@0.20.2,cargo-machete@0.9.2,cargo-vet@0.10.2
+      - run: uv sync --frozen --no-install-package pluralis-transport
+      - run: tools/check rust --only fmt --only deny --only machete --only vet
+
+  # The gates that build the workspace, under one cache of its build.
+  build:
+    name: rust clippy, nextest and doc
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: node/transport
+          cache-workspace-crates: true
+      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+        with:
+          tool: cargo-nextest@0.9.148
+      - run: uv sync --frozen --no-install-package pluralis-transport
+      - run: tools/check rust --only clippy --only nextest --only doc
+
+  # loom builds the transport under its own cfg in its own target folder, so it shares no build with the job above.
+  loom:
+    name: rust loom
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: node/transport
+          cache-workspace-crates: true
+      - run: uv sync --frozen --no-install-package pluralis-transport
+      - run: tools/check rust --only loom
+
+  msrv:
+    name: msrv (cargo check on the oldest supported Rust, 1.98.0)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the MSRV toolchain, rust-version in Cargo.toml
+        run: rustup toolchain install 1.98.0 --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: node/transport
+          cache-workspace-crates: true
+      - run: cargo +1.98.0 check --manifest-path node/transport/Cargo.toml --workspace --locked
+
+  # The netns lane: the probe behind emulated NATs in Linux network namespaces (tools/testing/tests/netns). Root builds
+  # the namespaces and the nftables rules through the runner's passwordless sudo, and every probe runs in its namespace
+  # as the runner's user through setpriv. The suite runs the static probe, built for musl, which placement copies to a
+  # fresh box as it is. The pull request's code runs here, so the job's controls are its read-only token, no secrets,
+  # no checkout credentials and a fresh runner; the sudo split is hygiene. Every run checks the binary is static; only
+  # nightly.yml's runs on main keep it, with its SHA-256 and its toolchain, as the artifact named by its build key
+  # (tools/runner/probe_build.py), since a pull request's code ran as root before the upload and placement runs the
+  # artifact on rented boxes, fetching it from a run that GitHub's API shows is main's nightly.
+  netns:
+    name: netns (the probe behind emulated NATs, in network namespaces)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      CARGO_BUILD_TARGET: x86_64-unknown-linux-musl
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml, with the musl target
+        run: rustup toolchain install && rustup target add "$CARGO_BUILD_TARGET"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: node/transport
+      - name: ip, sysctl, setpriv, nft, conntrack, traceroute and wg for the namespaces, and musl's C compiler for ring's C sources
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends iproute2 procps util-linux nftables conntrack traceroute wireguard-tools musl-tools > /dev/null
+      - run: uv sync --frozen --no-install-package pluralis-transport
+      - run: tools/check netns
+      - name: the static probe, checked static, with its SHA-256, its toolchain and its build key
+        id: probe
+        run: |
+          set -o pipefail
+          binary="node/transport/target/$CARGO_BUILD_TARGET/release/probe"
+          described="$(file -b "$binary")"
+          echo "$described"
+          case "$described" in
+            *"static-pie linked"* | *"statically linked"*) ;;
+            *) echo "failed: the probe isn't statically linked, so a fresh box can't run it" >&2; exit 1 ;;
+          esac
+          sha256sum "$binary" | tee "$binary.sha256"
+          { rustc -Vv; dpkg-query -W musl musl-dev musl-tools; } | tee "$binary.toolchain"
+          key="$(python3 tools/runner/probe_build.py key)"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        # A called workflow sees its caller's event and ref: a dispatch on main is nightly.yml's run
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        with:
+          name: probe-${{ steps.probe.outputs.key }}
+          path: |
+            node/transport/target/${{ env.CARGO_BUILD_TARGET }}/release/probe
+            node/transport/target/${{ env.CARGO_BUILD_TARGET }}/release/probe.sha256
+            node/transport/target/${{ env.CARGO_BUILD_TARGET }}/release/probe.toolchain
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lane-results-netns
+          path: |
+            out/*.json
+            out/*.xml
+            out/netns/
+          if-no-files-found: warn

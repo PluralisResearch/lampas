@@ -1,0 +1,8 @@
+{"utc": "2026-11-26T23:32:41.262592+00:00", "instance": 7001, "label": "alice-ring-316a7a3e-1", "event": "created"}
+{"utc": "2026-11-26T23:32:42.324501+00:00", "instance": 7002, "label": "alice-ring-316a7a3e-2", "event": "created"}
+{"utc": "2026-11-26T23:32:43.327134+00:00", "instance": 7003, "label": "alice-ring-316a7a3e-3", "event": "created"}
+{"utc": "2026-11-26T23:32:44.326627+00:00", "instance": 7004, "label": "alice-ring-316a7a3e-4", "event": "created"}
+{"utc": "2026-11-26T23:35:31.202876+00:00", "instance": 7003, "label": "alice-ring-316a7a3e-3", "event": "gone"}
+{"utc": "2026-11-26T23:45:52.127898+00:00", "instance": 7001, "label": "alice-ring-316a7a3e-1", "event": "gone"}
+{"utc": "2026-11-26T23:45:52.127898+00:00", "instance": 7002, "label": "alice-ring-316a7a3e-2", "event": "gone"}
+{"utc": "2026-11-26T23:45:52.127898+00:00", "instance": 7004, "label": "alice-ring-316a7a3e-4", "event": "gone"}

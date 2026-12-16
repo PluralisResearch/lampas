@@ -1,0 +1,66 @@
+{
+ "head": {
+  "name": "c9",
+  "instance_id": "gcp:europe-west10-b:1124359189157145233",
+  "host_id": null,
+  "machine_id": null,
+  "public_ip": "11.100.6.44",
+  "location": "europe-west10-b, DE"
+ },
+ "body-1": {
+  "name": "c16",
+  "instance_id": 62407907,
+  "host_id": 604535,
+  "machine_id": 143631,
+  "public_ip": "11.100.7.228",
+  "location": "Germany, DE"
+ },
+ "body-2": {
+  "name": "c1",
+  "instance_id": 62391307,
+  "host_id": 535785,
+  "machine_id": 141685,
+  "public_ip": "11.100.4.96",
+  "location": "Switzerland, CH"
+ },
+ "body-3": {
+  "name": "c3",
+  "instance_id": 62391318,
+  "host_id": 649982,
+  "machine_id": 153870,
+  "public_ip": "11.100.2.215",
+  "location": "Czechia, CZ"
+ },
+ "body-4": {
+  "name": "c6",
+  "instance_id": 62391340,
+  "host_id": 214845,
+  "machine_id": 43934,
+  "public_ip": "11.100.12.88",
+  "location": "Czechia, CZ"
+ },
+ "body-5": {
+  "name": "c13",
+  "instance_id": 62397570,
+  "host_id": 720157,
+  "machine_id": 158062,
+  "public_ip": "11.100.8.19",
+  "location": "Czechia, CZ"
+ },
+ "body-6": {
+  "name": "c14",
+  "instance_id": 62398792,
+  "host_id": 406593,
+  "machine_id": 156709,
+  "public_ip": "11.100.1.55",
+  "location": "Czechia, CZ"
+ },
+ "tail": {
+  "name": "c11",
+  "instance_id": 62397556,
+  "host_id": 687675,
+  "machine_id": 154407,
+  "public_ip": "11.100.5.210",
+  "location": "Poland, PL"
+ }
+}

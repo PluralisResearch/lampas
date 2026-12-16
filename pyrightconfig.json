@@ -1,0 +1,41 @@
+{
+  "include": ["cli", "contracts", "node", "tools", "tests", ".claude/hooks", ".claude/skills"],
+  "exclude": [
+    "**/.venv",
+    "**/__pycache__",
+    "**/node_modules",
+    "out",
+    "node/transport/target",
+    "tools/testing/vendor",
+    "node/engine/src/pluralis/engine/kernels/vendor",
+    "node/engine/src/pluralis/engine/plugins/vendor"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "standard",
+  "strict": [
+    "cli/src",
+    "contracts/src",
+    "tools/testing/src",
+    "node/engine/src/pluralis/engine/coordinator/chat_api.py",
+    "node/engine/src/pluralis/engine/coordinator/delivery.py",
+    "node/engine/src/pluralis/engine/coordinator/endpoint.py",
+    "node/engine/src/pluralis/engine/coordinator/http.py",
+    "node/engine/src/pluralis/engine/coordinator/records.py",
+    "node/engine/src/pluralis/engine/coordinator/role.py",
+    "node/engine/src/pluralis/engine/coordinator/scheduler.py",
+    "node/engine/src/pluralis/engine/coordinator/session.py",
+    "node/engine/src/pluralis/engine/coordinator/text_stream.py",
+    "node/engine/src/pluralis/engine/sampling"
+  ],
+  "reportUnusedCoroutine": "error",
+  "reportUnnecessaryTypeIgnoreComment": "error",
+  "reportImplicitOverride": "error",
+  "executionEnvironments": [
+    {"root": "tools/lint", "extraPaths": ["tools/lint"]},
+    {"root": "tools/runner", "extraPaths": ["tools/runner"]},
+    {"root": "tools/scaffold", "extraPaths": ["tools/scaffold"]},
+    {"root": "."}
+  ]
+}

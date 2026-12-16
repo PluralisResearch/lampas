@@ -1,0 +1,35 @@
+# tools/gpu-setup without a GPU, on Linux x86_64 as a rented box runs it: the lock's CUDA build synced on uv's managed
+# Python, the build tools installed by hash, and a torch C++ extension built against the environment's headers. Two
+# rentals stopped on faults this job catches. ci.yml runs it as a reusable workflow when a change selects it
+# (tools/runner/gate.py), as a change to the script or its inputs (INPUTS there) does, and it also runs on a dispatch.
+# ci.yml holds the concurrency group: a called workflow's github.workflow is its caller's, so a group here would be the
+# caller's own and deadlock it.
+name: gpu-setup
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  gpu-setup:
+    name: gpu-setup (tools/gpu-setup --no-gpu on Linux x86_64)
+    runs-on: ubuntu-24.04
+    # why: 20 minutes holds the job's longest run on the slowest host (WORKFLOWS-8 checks it), and a hung step, such
+    # as rustup's toolchain install, stops here instead of at GitHub's default of 360
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The CUDA build's wheels are about 3.5 GB, so they are not kept in the Actions cache, which other jobs share.
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: false
+      - name: the Rust toolchain from rust-toolchain.toml, since uv sync builds the transport bridge
+        run: rustup toolchain install
+      - run: tools/gpu-setup --no-gpu

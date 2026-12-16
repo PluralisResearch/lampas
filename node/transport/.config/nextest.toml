@@ -1,0 +1,38 @@
+# cargo-nextest. No retries, ever: a flaky test is a bug in the test or the code. The ci profile writes JUnit, which
+# the lane runner joins against the registry. Three binaries belong to other lanes: the transport's network suite and
+# the probe ring's processes open sockets (the network lane, `network` profile) and the frame decoder's corpus replay
+# is the fuzz lane's (`fuzz` profile); every other profile leaves them out.
+
+[profile.default]
+retries = 0
+slow-timeout = { period = "30s", terminate-after = 2 }
+leak-timeout = "100ms"
+default-filter = "not (binary_id(pluralis-transport::network) | binary_id(pluralis-ring-probe::probe) | binary_id(pluralis-frame::corpus))"
+
+[test-groups]
+serial = { max-threads = 1 }
+
+[[profile.default.overrides]]
+filter = "test(/_serial$/)"
+test-group = "serial"
+
+[profile.ci]
+fail-fast = false
+default-filter = "not (binary_id(pluralis-transport::network) | binary_id(pluralis-ring-probe::probe) | binary_id(pluralis-frame::corpus))"
+
+[profile.ci.junit]
+path = "junit.xml"
+
+[profile.network]
+fail-fast = false
+default-filter = "binary_id(pluralis-transport::network) | binary_id(pluralis-ring-probe::probe)"
+
+[profile.network.junit]
+path = "junit.xml"
+
+[profile.fuzz]
+fail-fast = false
+default-filter = "binary_id(pluralis-frame::corpus)"
+
+[profile.fuzz.junit]
+path = "junit.xml"

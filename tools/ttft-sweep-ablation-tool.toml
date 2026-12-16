@@ -1,0 +1,19 @@
+# The coder ablation's second phase (tools/ttft-sweep --config tools/ttft-sweep-ablation-tool.toml --workload
+# ttft.jsonl), on the ring and shape the first phase left: the tool-output set at the measured 32-position chunk, the
+# rows uncoded, the table ANS and nvCOMP's ANS. It takes the shape off at its end.
+
+[link]
+# every ring link at 100 Mbit/s of frames, 7.5 ms each way, so a hop's round trip gains 15 ms
+mbit_s = 100.0
+delay_ms = 7.5
+
+[parts]
+label = "tool"
+prefill_chunks = [32]
+arms = ["raw", "table_ans", "nvcomp"]
+# each part through the endpoint with the stages' decode keep-warm on, one new token a request: its time to first token
+# is the prompt's prefill through the ring, and nothing after it is timed
+max_new_tokens = 1
+decode_keep_warm = true
+setup = false
+unshape = true

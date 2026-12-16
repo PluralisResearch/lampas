@@ -1,0 +1,6 @@
+# One pinned stable; a bump is its own pull request citing the release post. Nightly runs only in the nightly
+# workflow's miri job and its fuzz job under AddressSanitizer.
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

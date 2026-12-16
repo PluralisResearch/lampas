@@ -1,0 +1,57 @@
+# cargo-deny: licences, advisories, bans and sources. A new crate passes this and cargo vet before it enters the lock.
+
+[graph]
+all-features = true
+# Only the platforms a node runs on, so crates that build only for WebAssembly never enter the checks.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+]
+
+[advisories]
+yanked = "deny"
+# An unmaintained crate is a finding when we depend on it directly; transitive ones are reviewed at each upgrade.
+unmaintained = "workspace"
+ignore = []
+
+[licenses]
+allow = ["Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib"]
+confidence-threshold = 0.93
+unused-allowed-license = "allow"
+
+[licenses.private]
+ignore = true
+
+# Crate-scoped, so a licence enters only with the crate that needs it (both arrive with Iroh 1.4.0).
+[[licenses.exceptions]]
+crate = "webpki-roots"
+allow = ["CDLA-Permissive-2.0"]  # Mozilla's root certificates
+
+[[licenses.exceptions]]
+crate = "target-lexicon"
+allow = ["Apache-2.0 WITH LLVM-exception"]  # pyo3-build-config's target-triple parser, at build time only
+
+[[licenses.exceptions]]
+crate = "attohttpc"
+allow = ["MPL-2.0"]  # through igd-next, Iroh's UPnP port mapping; used unmodified
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+deny = [
+    { crate = "openssl", reason = "rustls only; no system TLS library" },
+    { crate = "openssl-sys", reason = "rustls only; no system TLS library" },
+    { crate = "aws-lc-rs", reason = "ring is rustls's one provider; a second makes rustls's default provider ambiguous" },
+    { crate = "aws-lc-sys", reason = "ring is rustls's one provider; a second makes rustls's default provider ambiguous" },
+    { crate = "async-std", reason = "tokio is the one runtime" },
+    { crate = "env_logger", reason = "Rust calls no logger, and no RUST_LOG" },
+    { crate = "anyhow", wrappers = [], reason = "anyhow only at a binary's edge; a binary crate joins wrappers when it exists" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

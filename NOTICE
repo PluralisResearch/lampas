@@ -1,0 +1,128 @@
+Lampas
+Copyright 2026 Pluralis Research
+
+Lampas is licensed under the Apache License, Version 2.0. LICENSE has the full text.
+
+We built Lampas with code from the open-source projects below. Each entry gives the project's licence and copyright
+line, and says what we use and where it is. The files we include from a project are in a folder under vendor/, whose
+PROVENANCE.md records each file's source and what we changed. The folder's LICENSE gives the project's licence, and a
+folder without one contains Apache-2.0 files covered by the LICENSE at the root. When we port code into one of our
+files, its docstring says what we ported.
+
+
+DeepSeek V4
+MIT License, Copyright (c) 2023 DeepSeek
+
+We run some of DeepSeek's GPU kernels, use its chat encoding and configuration files, and test our code against its
+reference model. We ported our V4 layer code from that model.
+
+  Included in  node/engine/src/pluralis/engine/kernels/vendor/deepseek_v4/
+               node/engine/src/pluralis/engine/plugins/vendor/deepseek_v4/
+               tools/testing/vendor/deepseek_v4/
+  Ported to    node/engine/src/pluralis/engine/plugins/deepseek_v4/
+               node/engine/src/pluralis/engine/kernels/reference.py
+               node/engine/src/pluralis/engine/kernels/compressor_kernel.py
+               tools/testing/src/pluralis/testing/reference/deepseek_v4*.py
+
+
+vLLM
+Apache License 2.0, Copyright contributors to the vLLM project
+
+We use vLLM's kernels for V4's query norm, rotary embedding and cache insert, and some of its kernels for V4's
+hyper-connections.
+
+  Included in  node/engine/src/pluralis/engine/kernels/vendor/vllm/
+               node/engine/src/pluralis/engine/kernels/vendor/hyper_connections/
+               node/engine/src/pluralis/engine/kernels/vendor/flash_linear_attention/
+
+
+SGLang
+Apache License 2.0, Copyright 2023-2024 SGLang Team
+
+We use SGLang's kernels to quantize activations to fp8 and choose each token's experts, and one of its kernels for V4's
+hyper-connections.
+
+  Included in  node/engine/src/pluralis/engine/kernels/vendor/sglang/
+               node/engine/src/pluralis/engine/kernels/vendor/hyper_connections/
+
+
+FlashInfer
+Apache License 2.0, Copyright 2025-2026 NVIDIA
+                    Copyright 2023-2026 FlashInfer community (https://flashinfer.ai/)
+                    Copyright (c) 2025 by SageAttention team
+BSD-3-Clause License, Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES
+                      Copyright (c) 2026 by FlashInfer team
+
+We modified FlashInfer's sparse attention and MegaMoE kernels to keep DeepSeek's precision. Files with a BSD-3-Clause
+header are under that licence, and the rest are under the Apache License 2.0. Both folders keep FlashInfer's own NOTICE.
+
+  Included in  node/engine/src/pluralis/engine/kernels/vendor/flashinfer/
+               node/engine/src/pluralis/engine/kernels/vendor/megamoe/
+
+
+flash-linear-attention
+MIT License, Copyright (c) 2023-2025, Songlin Yang, Yu Zhang
+
+Our Qwen3.5 code runs its gated delta rule kernels. We include vLLM's copy, whose changes are under the Apache License
+2.0.
+
+  Included in  node/engine/src/pluralis/engine/kernels/vendor/flash_linear_attention/
+
+
+Hugging Face Transformers
+Apache License 2.0, Copyright 2025 The Qwen Team and The HuggingFace Inc. team. All rights reserved.
+
+We ported our Qwen3.5 layer code from Transformers 5.10.1.
+
+  Ported to    node/engine/src/pluralis/engine/plugins/qwen3_5/
+               node/engine/src/pluralis/engine/kernels/gated_delta.py
+
+
+Qwen3.5 and Qwen3.8
+Apache License 2.0, Copyright 2026 Alibaba Cloud
+
+We include the models' configuration files and chat templates.
+
+  Included in  node/engine/src/pluralis/engine/plugins/vendor/qwen3_5/
+               tools/testing/vendor/qwen3_5/
+
+
+MiMo-V2.6-Pro-RL
+MIT License, Copyright 2026 Xiaomi Corporation
+Apache License 2.0, Copyright 2026 Xiaomi Corporation
+                    Copyright 2026 The HuggingFace Inc. team
+
+We include the model's configuration files and chat template under the MIT License named in its model card. Our MiMo
+layer code follows the model's own code, which we include for testing under the Apache License 2.0.
+
+  Included in  node/engine/src/pluralis/engine/plugins/vendor/mimo_v2/
+               tools/testing/vendor/mimo_v2/
+  Ported to    node/engine/src/pluralis/engine/plugins/mimo_v2/
+
+
+batch_invariant_ops
+MIT License, Copyright 2025 Thinking Machines Lab
+
+Our Qwen3.5 code uses its matrix product, which gives each row the same result regardless of the other rows in the call.
+
+  Included in  node/engine/src/pluralis/engine/kernels/vendor/batch_invariant_ops/
+
+
+noq-proto
+MIT License, Copyright (c) 2018-2025 The quinn Developers
+             Copyright (c) 2025 N0, Inc.
+
+Our transport builds noq-proto 1.4.0, the QUIC state machine under Iroh, from source. Two files differ from that
+release. We use noq's own later version of src/connection/assembler.rs, and we added a setting, off by default, to
+src/congestion/bbr3/mod.rs. The authors also offer noq-proto under the Apache License 2.0.
+
+  Included in  node/transport/vendor/noq-proto/
+
+
+Agent skills
+MIT License, Copyright (c) 2026 Peter Yang
+
+The no-ai-slop skill is Peter Yang's, with a section we added at the end. Our other skills adapt ideas and a few
+sentences from public skills, and .claude/skills/ADAPTATIONS.md lists each source with its licence and copyright line.
+
+  Included in  .claude/skills/no-ai-slop/

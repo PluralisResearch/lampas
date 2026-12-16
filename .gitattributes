@@ -1,0 +1,9 @@
+# Generated or locked files: GitHub collapses them in pull request diffs and leaves them out of the language counts.
+# Each is written by a tool (the corpus builders, the schema generator, cargo, uv, cargo vet), never by hand.
+contracts/goldens/** linguist-generated=true
+contracts/schemas/*.schema.json linguist-generated=true
+tests/fuzz/corpus/** linguist-generated=true
+Cargo.lock linguist-generated=true
+node/transport/fuzz/Cargo.lock linguist-generated=true
+uv.lock linguist-generated=true
+node/transport/supply-chain/imports.lock linguist-generated=true

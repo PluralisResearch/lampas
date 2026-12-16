@@ -1,0 +1,260 @@
+{
+ "inputs": {
+  "seed.json#terms": "03fcb1e4e6dbc5e680fae7365f24c360941211d59625ecc268f57b50c3a1abb7",
+  "seed.json#c1": "fa8efa831f67d176354df371e9818f82b629e0feceb01d68030ca10f39f95573",
+  "seed.json#c2": "2d109f2975708a46cdb6b67f65ace81a1e2968e52d1336fc7cfef8c916f44aa1",
+  "seed.json#c3": "4dc4a6878af47c321b1dd3fa426ceb0ed9c31343e45958a5ea0530d938183ad3",
+  "seed.json#c4": "855bb7683ed23844d0b3826b638e8fb86fc101579f3dee08ef71fc3b77fbbc06",
+  "seed.json#c5": "5581964c22f2cd19af195746e42aab6278a37f06183a67a30b2a3e5a727e78a2",
+  "seed.json#c6": "021a44dd16803f9814251d9b0474bc51088304b01c270a4ff5e4fbb59ab212d2",
+  "seed.json#c7": "b2bf7e3ae8d722d1bdaad81b24a2152ac3f29e8af85e6f4435640692f0b0f107",
+  "seed.json#c8": "50ea88d2eb59f1f6766c038f3e671b675cf56c5a0287c7e7df607d83952b4048",
+  "seed.json#c9": "5611fbc7a1108fe3c233bd4c2e1c786a452154caa642c00bc7a7971251874e25",
+  "seed.json#c10": "2ec1cbc97377726f3330357224c35f86dd6a9f995768c29e85809a089fcbdfe0",
+  "seed.json#c11": "c8bc164423c57d0bf02227ee343d9bd0ff01f44c258e85476dc5d63a8067842d"
+ },
+ "problems": [],
+ "trace_url": "https://1.1.1.1/cdn-cgi/trace",
+ "hosts": [
+  {
+   "name": "c1",
+   "instance_id": 62277816,
+   "public_ip": "192.0.2.1",
+   "ssh": true,
+   "egress_ip": "192.0.2.1",
+   "egress_loc": "GB",
+   "colo": "LHR",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 24,
+   "loadavg": [
+    0.03,
+    0.05,
+    0.0
+   ],
+   "probe_port": 12170,
+   "burst_port": 12254,
+   "problems": [],
+   "origin": {
+    "asn": 201838,
+    "prefix": "192.0.0.0/8",
+    "country": "NL",
+    "registry": "ripencc",
+    "name": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB"
+   },
+   "ring_port": 12923
+  },
+  {
+   "name": "c3",
+   "instance_id": 62277820,
+   "public_ip": "192.0.2.3",
+   "ssh": true,
+   "egress_ip": "192.0.2.3",
+   "egress_loc": "FR",
+   "colo": "CDG",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 32,
+   "loadavg": [
+    0.06,
+    0.02,
+    0.0
+   ],
+   "probe_port": 45301,
+   "burst_port": 45333,
+   "problems": [],
+   "origin": {
+    "asn": 5410,
+    "prefix": "192.0.0.0/8",
+    "country": "FR",
+    "registry": "ripencc",
+    "name": "BOUYGTEL-ISP - Bouygues Telecom SA, FR"
+   },
+   "ring_port": 45364
+  },
+  {
+   "name": "c5",
+   "instance_id": 62277824,
+   "public_ip": "192.0.2.5",
+   "ssh": true,
+   "egress_ip": "192.0.2.5",
+   "egress_loc": "NL",
+   "colo": "AMS",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+   "nproc": 64,
+   "loadavg": [
+    0.0,
+    0.1,
+    0.4
+   ],
+   "probe_port": 31732,
+   "burst_port": 42312,
+   "problems": [],
+   "origin": {
+    "asn": 15435,
+    "prefix": "192.0.0.0/8",
+    "country": "NL",
+    "registry": "ripencc",
+    "name": "KABELFOON - DELTA Fiber Nederland B.V., NL"
+   },
+   "ring_port": 43449
+  },
+  {
+   "name": "c6",
+   "instance_id": 62277828,
+   "public_ip": "192.0.2.6",
+   "ssh": true,
+   "egress_ip": "192.0.2.6",
+   "egress_loc": "CH",
+   "colo": "ZRH",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 32,
+   "loadavg": [
+    0.05,
+    0.1,
+    0.09
+   ],
+   "probe_port": 41013,
+   "burst_port": 41086,
+   "problems": [],
+   "origin": {
+    "asn": 13030,
+    "prefix": "192.0.0.0/8",
+    "country": "CH",
+    "registry": "ripencc",
+    "name": "INIT7 - Init7 (Switzerland) Ltd., CH"
+   },
+   "ring_port": 41192
+  },
+  {
+   "name": "c7",
+   "instance_id": 62277832,
+   "public_ip": "192.0.2.7",
+   "ssh": true,
+   "egress_ip": "192.0.2.7",
+   "egress_loc": "CZ",
+   "colo": "PRG",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB",
+   "nproc": 16,
+   "loadavg": [
+    0.02,
+    0.05,
+    0.07
+   ],
+   "probe_port": 41002,
+   "burst_port": 41557,
+   "problems": [],
+   "origin": {
+    "asn": 13036,
+    "prefix": "192.0.0.0/8",
+    "country": "CZ",
+    "registry": "ripencc",
+    "name": "TMOBILE-CZ - T-Mobile Czech Republic a.s., CZ"
+   },
+   "ring_port": 41988
+  },
+  {
+   "name": "c8",
+   "instance_id": 62277835,
+   "public_ip": "192.0.2.8",
+   "ssh": true,
+   "egress_ip": "192.0.2.8",
+   "egress_loc": "CZ",
+   "colo": "PRG",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+   "nproc": 224,
+   "loadavg": [
+    2.63,
+    4.22,
+    4.82
+   ],
+   "probe_port": 45241,
+   "burst_port": 46150,
+   "problems": [],
+   "origin": {
+    "asn": 210712,
+    "prefix": "192.0.0.0/8",
+    "country": "CZ",
+    "registry": "ripencc",
+    "name": "GRAPESC-ISP - ISP Alliance a.s., CZ"
+   },
+   "ring_port": 54494
+  },
+  {
+   "name": "c9",
+   "instance_id": "gcp:europe-west2-b:119978106280299819",
+   "public_ip": "192.0.2.9",
+   "ssh": true,
+   "egress_ip": "192.0.2.9",
+   "egress_loc": "GB",
+   "colo": "LHR",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+   "nproc": 48,
+   "loadavg": [
+    0.0,
+    0.04,
+    0.03
+   ],
+   "probe_port": 40000,
+   "burst_port": 40001,
+   "problems": [],
+   "origin": {
+    "asn": 43515,
+    "prefix": "192.0.0.0/8",
+    "country": "US",
+    "registry": "arin",
+    "name": "YOUTUBE - Google Ireland Limited, IE"
+   },
+   "ring_port": 40003
+  },
+  {
+   "name": "c10",
+   "instance_id": "gcp:europe-west4-c:5372874468230778172",
+   "public_ip": "192.0.2.10",
+   "ssh": true,
+   "egress_ip": "192.0.2.10",
+   "egress_loc": "NL",
+   "colo": "AMS",
+   "warp": "off",
+   "proxy_vars": [],
+   "tunnels": [],
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+   "nproc": 48,
+   "loadavg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "probe_port": 40000,
+   "burst_port": 40001,
+   "problems": [],
+   "origin": {
+    "asn": 43515,
+    "prefix": "192.0.0.0/8",
+    "country": "US",
+    "registry": "arin",
+    "name": "YOUTUBE - Google Ireland Limited, IE"
+   },
+   "ring_port": 40003
+  }
+ ]
+}

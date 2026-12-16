@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "ErrorBody": {
+      "description": "An error answer, alone as a body or as a stream's last event.",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/ErrorDetail"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ErrorBody",
+      "type": "object"
+    },
+    "ErrorDetail": {
+      "description": "Why a request failed: a message for a person, OpenAI's error type, the field at fault when one is, and the\n    refusal's code.",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": {
+          "enum": [
+            "invalid_request_error",
+            "server_error"
+          ]
+        }
+      },
+      "required": [
+        "message",
+        "type",
+        "param",
+        "code"
+      ],
+      "title": "ErrorDetail",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ErrorBody"
+}

@@ -1,0 +1,198 @@
+"""The checkpoint the MiMo-V2 plugin loads: MiMo-V2.6-Pro-RL at revision 73875d00 as its per-layer variant in the
+weights store, every file pinned by its size and SHA-256.
+
+The variant holds the revision's text-model and DFlash tensors under their names and with their bytes, a few files a
+layer (`pluralis.testing.variants`, written by `tools/publish-checkpoint repackage`), so a stage fetches its own layers
+alone, where the revision shards each layer's 384 experts over 128 files. Its files exist in the weights store alone
+(`Checkpoint.variant`), and the record is a source file of the engine package, which the engine build hashes
+(`config.ENGINE_BUILD`), so every stage of a ring loads the same bytes. The tokenizer is the revision's own file, its
+SHA-256 the LFS object id the revision's tree lists. The licence is the one the model card names at the revision.
+"""
+
+from collections.abc import Mapping
+from types import MappingProxyType
+from typing import Final
+
+from pluralis.engine.plugins.checkpoint import Checkpoint, PinnedFile
+from pluralis.engine.plugins.mimo_v2.config import MIMO_V26_PRO_RL_ID
+
+REPO: Final = "XiaomiMiMo/MiMo-V2.6-Pro-RL"
+
+
+def _shard(name: str, size_bytes: int, sha256: str) -> PinnedFile:
+    return PinnedFile(name=name, size_bytes=size_bytes, sha256=sha256)
+
+
+# why: the variant's files, one a line as its size in bytes, its SHA-256 and its name, as the repackage listed them
+_FILES: Final = """
+ 377499872 1c286801edb76c62753d1785733ea7767119f93445e36ce48c766889e4694933 dflash-fusion.safetensors
+1031825528 7a92b456fb5f45b86411c97076856e232e394f63bf3c81649c60b56ef953a63c dflash-layer-0.safetensors
+1031825528 6ebb3f5b789082f88ec0a80b88e3a22d202db8714501abdc9aa6d43eb0ef03b8 dflash-layer-1.safetensors
+1031825528 5992eec2e47d1744f62634c6a53ce934dc3921a44282e4f6f66b4f509c5589d4 dflash-layer-2.safetensors
+1031825528 a0c09601bfc67ee0f1708c44782f5377b6a99d65654a98a4d62249b1ece35fb6 dflash-layer-3.safetensors
+1031825528 c4c141e90a460c07f21fb0524f885131ea5cbafe36c618cd7eda22dd9579b7ca dflash-layer-4.safetensors
+     24784 3a93f0fb039335454b94de127dcab503e5cc30ac5c039093ba8713aa77e963fa dflash-tail.safetensors
+1874854032 0722ea80b95609f201b8e28fef6cfc602bc0d26323da6b0be2443ef5a507e029 embedding.safetensors
+1874866400 18cebb4ca253fc65ae29411374380fa4c0139ff516092b3317c477565a0702c2 head.safetensors
+ 670181152 e75292f780825da4f104bd2a1f80867bd3aa136cf1180189485780f7ce30c6bb layer-000.safetensors
+4993648832 eda2cf2329f410174aa10e8bfcaee91d2f72bea03b384c646437fabb09146da5 layer-001-1-of-2.safetensors
+3080218480 a9a3676189367bea4e852cb063050be5706b5d057d1fd1ed7ad2ef51f0df3008 layer-001-2-of-2.safetensors
+4993648832 faf42cf3a24321f43e9bdc3161213f23d1acf49f6b2d39501867b9edaa536d0b layer-002-1-of-2.safetensors
+3080218480 cf6b7cfe1cc5f58c3640133af0b5b1a491453cab48c9ecbab6e4b38ee2291c85 layer-002-2-of-2.safetensors
+4993648832 21cfa1ec2560b186deb846cccf5220de7eaee8733b548bd39b3c3597da2f679e layer-003-1-of-2.safetensors
+3080218480 ec04babae46c782dd2a5045e70fd2145b6535297fe8203e05b6f81558ef849c8 layer-003-2-of-2.safetensors
+4993648832 205182ccf8b4b6c8038c22505f3422664adf8e83b86dd20fb7e12694e9f29486 layer-004-1-of-2.safetensors
+3080218480 7829e02348d5737a34f677609450205036c465c969dae2d53fe39e56fc840f4a layer-004-2-of-2.safetensors
+4993648832 bb3d69f407610b075226285495bfc445e879d0e17de0a1368bd41d18925a85ec layer-005-1-of-2.safetensors
+3080218480 85f4d1a1be01be56dd2937818c5dbc0c86c7952943db40f31456fcf9947327e2 layer-005-2-of-2.safetensors
+4993648832 6c29ca0c6ce5cb3505f33460a351929eea2fe2ffac563aa66f5417279cffc459 layer-006-1-of-2.safetensors
+3080218480 2758ace2b0f75d9901c076e6405cec02f30b5501affae5969427360771dacfef layer-006-2-of-2.safetensors
+4993648832 f41d59636d9c6646c9301a8bf3e045acf938844df0d5ce0e8b43fff47fafbc3e layer-007-1-of-2.safetensors
+3080218104 2da145570f530b9eca9e6f288ecabfb2365817600cd13bb6dfb9e0737ac50d46 layer-007-2-of-2.safetensors
+4993648832 2c1a47aebd2c745c1694edb0f4445651f59cd5b07d57e0a3c2209fd01c03a3c7 layer-008-1-of-2.safetensors
+3080218480 48cf1c6df8364c931ad3183fad69613539cda9c1f9c7ba43b58b982a2edaa76f layer-008-2-of-2.safetensors
+4993648832 0799903b9d4c229afd8f3f258b892d21213f3bf22f6e75618096ec834de5c100 layer-009-1-of-2.safetensors
+3080218480 39280bd8f55a5e5ef2bae3216cb208dfbb4418740ec7882fc080ef03fe0a319f layer-009-2-of-2.safetensors
+4993650328 739f40540f2552d115dfc27f95bd8f9cc410ae564cccc464325f3f7d757eb034 layer-010-1-of-2.safetensors
+3080219296 5cde21a80df6e52364b005e5611e8923f8e8eaf29b3011f72e7766eb6f9cbcc0 layer-010-2-of-2.safetensors
+4993650328 d5504aed6c2b2952253572532e092a26d8930eabd2eb3e863932035f2c475a0f layer-011-1-of-2.safetensors
+3080219296 6c1b39694f5c65f9cb0aee3ad5a7a2e5f20eba961bae00b75194acfd4638a99a layer-011-2-of-2.safetensors
+4993650328 3283a8f3deb9e317a1be90db226e752bd7fa8e18c6b822d13d14b92d2560344c layer-012-1-of-2.safetensors
+3080219296 7bb9e33d04c2a33f3503b7c1ad130c5c68f62e74a34786cd69cdd9174ac136fa layer-012-2-of-2.safetensors
+4993650328 de689a06d94b8895432c4ca62810cae20894fc25c82cbe4a9ff5ecebe2bc142c layer-013-1-of-2.safetensors
+3080219296 42238f9a46c0ac2e78e10acb3fdd95d3f690f5b039759b3f04a44f820aed2d71 layer-013-2-of-2.safetensors
+4993650328 c775191b33b285e220ffee086a12036ecb9437bbb03a2ae332bc22b56a81a788 layer-014-1-of-2.safetensors
+3080219296 43ba70e281d4e8d7a9bce4d6296300895d5ad6f29253e595f89c6db2bc0c926e layer-014-2-of-2.safetensors
+4993650328 889835c7c4cff13b5251727283496adbe73fe8d805fbd79d9e09a85ecb4ce69e layer-015-1-of-2.safetensors
+3080218920 eb0beeeeccdecae334481ef5f37179ddf1400f168ff73417ec9973c36f50c9ff layer-015-2-of-2.safetensors
+4993650328 520cd1fd2a540371c2729c5bb4b41ae9fe8af80b1476181a142bdbbb25ddef63 layer-016-1-of-2.safetensors
+3080219296 c9df1d8738a7d04abefdd9c306dd5187cb73cfb404e4e297d48710f73c3a7b7d layer-016-2-of-2.safetensors
+4993650328 956a5ce69d89b8d5a1c7ad66932839bb76f9d6d56f509703de9537985e31464a layer-017-1-of-2.safetensors
+3080219296 8e86a10fe3f4714555c438d579ced254212861229fec6db9b68c3bbf56b4f35f layer-017-2-of-2.safetensors
+4993650328 8e156233e34d2ebfde14f275b0de142a2850781fff7d78e2b9ae1f5021726538 layer-018-1-of-2.safetensors
+3080219296 55cf0104ed51947510dae7f01d02e6cc5d3512a3223164c8cad938c7c7c6ebd8 layer-018-2-of-2.safetensors
+4993650328 03c943f14c33defdb5b14af9e4a033148712249217cba039d6e4c0993e6baa25 layer-019-1-of-2.safetensors
+3080219296 428167813db054a0507edd1f77930667473cd1febfd594991b8c76213453fd34 layer-019-2-of-2.safetensors
+4993650328 0884c944fc7cb250d8ac6b4a266dcdb5deb14b2a22dc1b597e6f26dba02570eb layer-020-1-of-2.safetensors
+3080219296 583f50ba00ba3672934be3ec791d410018af4c32a6f989743596c3262187cdaf layer-020-2-of-2.safetensors
+4993650328 80045a4ea62092c149c2b0cd5d2e54b91b5e644dd0f2fbd095632eeeee293ba9 layer-021-1-of-2.safetensors
+3080219296 4ed88bcbd4fb9b297e5e4d1cb882150edc6920ff393c765961f911b9e05ebe5f layer-021-2-of-2.safetensors
+4993650328 d14d86b82f539d3aecfe04dca3f43df7627064335b7c18d61a7aabc687dab83e layer-022-1-of-2.safetensors
+3080219296 37a0eb2e7c1561ba75c6ed5cdb65c1102724e0c06126f0f3f23f2fedef51b17a layer-022-2-of-2.safetensors
+4993650328 66fca2b72bcf5c140f9e002337a26fb4a18165b726f8e0f405ae4bccb72606e6 layer-023-1-of-2.safetensors
+3080218920 343c94bf3a5bfd0c481e5d197ca2e960c84a7c3a4dc2b8e203111852129d2ad2 layer-023-2-of-2.safetensors
+4993650328 737ffe1b7d6964d1a6c2ca4d5c066d46cb1043fc072e7a53df0cb04288181cad layer-024-1-of-2.safetensors
+3080219296 8a327ea9c78ecc7fc2e2ac04fab2d15b11ff37b6c5867924132064ebfc4dee3b layer-024-2-of-2.safetensors
+4993650328 df4e6414530da0e39c39b47ace0663e0b82a6028fee854cf67fcee4b6646be23 layer-025-1-of-2.safetensors
+3080219296 8419ff11cadacfe5810800e48586a227343ab104b9175bea83902a28b720cebc layer-025-2-of-2.safetensors
+4993650328 558b0aeca59aa16fbb1f62bf7790cfa4663158368a58c4dad350fd6059e5e292 layer-026-1-of-2.safetensors
+3080219296 30901ec06e731ed0c8deb23cce752962583ac5938d42133613e8ee9a935b81a8 layer-026-2-of-2.safetensors
+4993650328 a391aaafac107cf0c0c865db0d3689c037d7a6f777902af04a5613afc55ae33b layer-027-1-of-2.safetensors
+3080219296 9e94001d6f31d475773962656164c96f8f0d29ce0ea4d8961252fe93a05bdab8 layer-027-2-of-2.safetensors
+4993650328 a5d01392eb323c0155c2ea9ed38c10adc3040aa81b8cf87885a9ebeed082ee51 layer-028-1-of-2.safetensors
+3080219296 52ba16b7484951faaa3ee7a3efd7ccc4ce58e6758d6ffbde7f242980ec6d99a1 layer-028-2-of-2.safetensors
+4993650328 9086e9ce64f8eab333eeb3824a12029fd4a05f21ee61f353d676128ee55099ca layer-029-1-of-2.safetensors
+3080219296 a20a4d987c421e49a2eec6dc6686e1b058811c989b907d4cf09b2b4f0f6b0a22 layer-029-2-of-2.safetensors
+4993650328 2620c872b8d9e9906a1ffb72cf75721bb2413ae98d1c3a6acba440fe83fd9853 layer-030-1-of-2.safetensors
+3080219296 19ff962901f1e7dfb423934b0476f7ba5ad8c4db120e20f06152a23fb5293a78 layer-030-2-of-2.safetensors
+4993650328 550fe3c9b4bc41cee837a1118b35980f909d04572efe44075d2241bb4e656c74 layer-031-1-of-2.safetensors
+3080218920 cd5948ffe07d8ea0d7c0bc6a80de2745d56888f5ed17c66da1aed953a0879964 layer-031-2-of-2.safetensors
+4993650328 0f59761e2cbce1400c13aed03598140e167a43391302f0aba839785d424db244 layer-032-1-of-2.safetensors
+3080219296 2727dd7d6090aeb760381723b7ec72622be5e7f72c6f5f729c29313dcf1d46ee layer-032-2-of-2.safetensors
+4993650328 fdef556414ed293d32f826a47f8d25de8e7e28b09f8964fb08332cf165f2d1a3 layer-033-1-of-2.safetensors
+3080219296 a246d0ccaf796e60205862a10e59c62653e9ad8f239e7a956a02ffe6ca9ece89 layer-033-2-of-2.safetensors
+4993650328 edbfff166eef858c539b044814bf136dee6bdd842e8be7fd3ba78939b8bc59b9 layer-034-1-of-2.safetensors
+3080219296 50d992b4d69ab4163c25456264762038b1bc87d6504f96ab6f9797b269fd36e5 layer-034-2-of-2.safetensors
+4993650328 6058c3e74db84a6f2d8a4629489b6978f24c502e46a81cfab3ba4dbab07dae36 layer-035-1-of-2.safetensors
+3080219296 f6cae030ccaf000ebf8810f86ec362491b851fa52be609e45bddc9609c727808 layer-035-2-of-2.safetensors
+4993650328 16545795cbc08c422c41f9316f99045a83c30eb93ad1886f9d6d54192398da7b layer-036-1-of-2.safetensors
+3080219296 4c8c8b642b4370853fd0b4217bb10c5382f996f139f1f97c2357fc89fc2f3066 layer-036-2-of-2.safetensors
+4993650328 a13b9592ce23f082335d379f512c066c1ec603c53bb0636b3e3a16af59faf48c layer-037-1-of-2.safetensors
+3080219296 80d249165354e8d21f4f48d8c2e76391050bc61ea2f6da90bd0fa3c62eb78cf2 layer-037-2-of-2.safetensors
+4993650328 76e945b2ef2446154c3db4ae308ea50d8fc775b4e12609b2686e2e47ff771aa8 layer-038-1-of-2.safetensors
+3080219296 cbeefedfacd9232fd403bb64866c4a838be0efebb53a9e33704eed38992c6ccc layer-038-2-of-2.safetensors
+4993650328 d4fdc558c195d0cff5e322f46a8c8df25a92cb1d819efcaad2a86c70c48cbd39 layer-039-1-of-2.safetensors
+3080218920 80bef52fec4e7c5a5033d0bb4c72c66891a24a6cdba4ba9aa1068d6addeaa4f6 layer-039-2-of-2.safetensors
+4993650328 427e02a0a4a955d552d96f35d09a57f3131082185c5f1aa22f0d5ce6dde3bf29 layer-040-1-of-2.safetensors
+3080219296 d576ce89248891624998591e13985129cdafb53d7d3a8aeb5bb3c9e1b5595f63 layer-040-2-of-2.safetensors
+4993650328 9b9abddfc65501c4fd427f2c7ff06e1d1790b155d6c6ce448ed629d32c3638b2 layer-041-1-of-2.safetensors
+3080219296 d76250c79a6636e1960861c5f80efed69f3012e1fb6646aa9a6f454676b1086d layer-041-2-of-2.safetensors
+4993650328 d242168551313d29c00e0fbcdb4e6eba74b0f0e57c84dcde7db7dd4a469d4713 layer-042-1-of-2.safetensors
+3080219296 e2de2db6057d1cb092b2122f62760590b2aafb51d67fa10c6237f24313595f0a layer-042-2-of-2.safetensors
+4993650328 f03bec7d190af0d3b993de1cc10b80f2bc5c05a614cf5f0b75cfdf2d80ce66e9 layer-043-1-of-2.safetensors
+3080219296 13bbaa83e9c08a4e59bf2a86d3e68120119f3c51b47f478a4e35b5d511a0cc56 layer-043-2-of-2.safetensors
+4993650328 9f86fb50b4e39337416ca64ba53c6b65e2873a9a2a816586ec5c6da48a9d69d8 layer-044-1-of-2.safetensors
+3080219296 0c5082cc5939c7773af4edc805f4c5384a1296963aaf514e47eadf62dee5314e layer-044-2-of-2.safetensors
+4993650328 d468966f559af498b4484ffdc024d6c402c3b91f805a9c92b1e8f4641c1daa03 layer-045-1-of-2.safetensors
+3080219296 d93479fdf441ae6da48e63129d0761846e8a43e86ddd168b1d5a08099d31ebdb layer-045-2-of-2.safetensors
+4993650328 7beb0e73801799fd7cf4c6761df33e755048f31b68e8a5996f0cc8d1655ddcb4 layer-046-1-of-2.safetensors
+3080219296 6f753271934b54f5ab39484849c8e8cfe9afbbf4e59f9c063403d89de09f2531 layer-046-2-of-2.safetensors
+4993650328 564575b7854c4fb2d313c19f613f73decd47c3c5a74201824b0702e0f73aeaff layer-047-1-of-2.safetensors
+3080218920 bd7a5e93744ed65450fadd5ecaa1c3441b507b2f94aebec230bd21f12ff460ff layer-047-2-of-2.safetensors
+4993650328 a0ef5afc859e5fe8b20582829a6cc7ae897d48a5afde3db1e3ae549546842b58 layer-048-1-of-2.safetensors
+3080219296 97ef30012ed2ef43c26287e8de11f0a7f19f7e950a1cd34bfaf5f7f64ab25cb0 layer-048-2-of-2.safetensors
+4993650328 9e2a9a5848b54e4b923b1aad4aba0508bac019fcd11f54571a78e33c8c5896da layer-049-1-of-2.safetensors
+3080219296 67e5c94228bd0b3d87a435d615d57a0ffae1f332d7ef1a28886fc2a285728d36 layer-049-2-of-2.safetensors
+4993650328 2077fa8afa8d7a3ac8011271d288474be655000d97b0bbdc609276a354143e83 layer-050-1-of-2.safetensors
+3080219296 f587ae854bc2c46e98452ad05192551bec2626cbda896709871674a4d54110a3 layer-050-2-of-2.safetensors
+4993650328 b42a57793f41a41d02a5890111320748d797ca5983a8d4d6f6f4f0b5f42fd728 layer-051-1-of-2.safetensors
+3080219296 6c923d436ea2844ead4b1acd2a9cf41766fcecfe68a82e9db4f85122cdd2726d layer-051-2-of-2.safetensors
+4993650328 b2acf51b8c9a0deaab6d68c9a35fdaed45447ff66f14dfc1dc8abe47f2d6f046 layer-052-1-of-2.safetensors
+3080219296 a4bbc0ac2567cb66f2b09a3f6aa6cb2a91a9be48f5c8fe221ca49f31b261f21f layer-052-2-of-2.safetensors
+4993650328 c8602052fafbe13d243d629ada8e92eb7972edd230ec3247fab9a65b25f1515f layer-053-1-of-2.safetensors
+3080219296 6d2b2427b84948c96a3acf32bae4ce1d1c6814a3d66cca457d3652c074ac951e layer-053-2-of-2.safetensors
+4993650328 9e5ed1c127f8f69d05c7d5d46bee48fd1fb796a1b82cd4a12cb4f9f84def4d32 layer-054-1-of-2.safetensors
+3080219296 870b365c849ee6d86d4f52e0ffe5803f9c6850237b8b40ca5a92013fb709daa2 layer-054-2-of-2.safetensors
+4993650328 33c6b30c9fd9807eef5dc35903d0d343bca15870e7b52849966aab7c8acc941f layer-055-1-of-2.safetensors
+3080218920 eaf0ad20562164d0a392fe8d202710e6613c0d4e457bdd954c2305ac7c789b44 layer-055-2-of-2.safetensors
+4993650328 ff0dfe18a4ce62fd36a0e6267444728481485af5ffde10332dd2ed03242b4c81 layer-056-1-of-2.safetensors
+3080219296 beb249e7b32d11586822b9a4e85d1969892ba5088f9720ca35657d5580cc5d13 layer-056-2-of-2.safetensors
+4993650328 189534f71e6cee45a11397c96658296e47de4b9a1ec5b603824325c610a8e0f5 layer-057-1-of-2.safetensors
+3080219296 36b9373831f8bb5d00f1662cca308cd6e3da55963760ad750aae41bd309f0c6a layer-057-2-of-2.safetensors
+4993650328 35582a7a478c9c6c41e3dd4312dcb752d176ba34dc71a9e5c29f825fcc6bf05a layer-058-1-of-2.safetensors
+3080219296 84444e0bcaae8cebf1b955fd750910e6fa62a9dfe75721bb7879bcf260387246 layer-058-2-of-2.safetensors
+4993650328 ca8f0542072b9cd10c012853f6327cf2f5d8aeaa90eff7f187c8c91f883b5164 layer-059-1-of-2.safetensors
+3080219296 2771e636f259f38c9239bcf73c1c526aa2c7f6a5016a916dd8b7f21f223049ad layer-059-2-of-2.safetensors
+4993650328 411f24bfc3c7567c96b961232af7d613bbc6a72635c74afcd66e09fce835b948 layer-060-1-of-2.safetensors
+3080219296 1250a2ab4c1d33766c285c7d52e4cec72c6f7dd50c6e80fc12d8a0882cf5329e layer-060-2-of-2.safetensors
+4993650328 3fb202e521acaa7a637e5b1ff79fc2c81dc028228c2603525520a4d4ca6d2466 layer-061-1-of-2.safetensors
+3080219296 d0f9f4ce740b2a0fc88c8e5cfe7e54442fd51eabc68b6b01353b618eac3d737a layer-061-2-of-2.safetensors
+4993650328 c09fd78e6db557b6f69587ff96c76f74c72d701382c4f843c3bdf8835900942d layer-062-1-of-2.safetensors
+3080218920 5fcd6be680c9b8172ff707dc37f591100c495b140dc995affd51a3a8afe96a42 layer-062-2-of-2.safetensors
+4993650328 559408b99da957d12e085ba6e85720545ee71632277dab3ef7466056bdae7e36 layer-063-1-of-2.safetensors
+3080219296 773b9363b9f9adc5b30a946dc7cebd5378e4771e789be11fe39c3bdd9112817b layer-063-2-of-2.safetensors
+4993650328 a7a5bfff59edbcac75ea518b317de7a095b5141d84fd8dc46bdca869ab2d4657 layer-064-1-of-2.safetensors
+3080219296 4fc1c34be9dd40fd4731f1005cf013c2ef54ccde9040190ebb946f42bb6b3eea layer-064-2-of-2.safetensors
+4993650328 f4f0ac9c36569579886dfaa5ad6472a6c01bf36de68f814a9a7cba14fe272438 layer-065-1-of-2.safetensors
+3080219296 628dc78b0b1d490887963e845b471b3fb7202a28df54207e1e65ec5d7ba45939 layer-065-2-of-2.safetensors
+4993650328 10cbff2c2ac5b9726b8e0bd9cc6f02a760e8e398b5e4d94f955e9d1e7ef7ab48 layer-066-1-of-2.safetensors
+3080219296 eab9bcf7ed8678c0512fd86e476c98ab57863dceaa12811d6756ee98382d65e7 layer-066-2-of-2.safetensors
+4993650328 e64b4dd306ea51b6e509037d90fc3cb3926a97a434673e36443ab5ee4d3e8d69 layer-067-1-of-2.safetensors
+3080219296 c452d07d8717413d025ca6d0e893c738c0232e4526017f42a5b33cd6270ef32a layer-067-2-of-2.safetensors
+4993650328 79bf52daf65ac95036818679d3c19c22fe9cdcb9704017abd1be99a72bbc90e6 layer-068-1-of-2.safetensors
+3080219296 d8e78a5439a6d1ebb6f4c2be8b30121d60c03cc97a40fb78d9d2248ebcb925c0 layer-068-2-of-2.safetensors
+4993650328 58ec888d079819535dc28d01a9a499c49699456372075fe4e285c6e123ee15f5 layer-069-1-of-2.safetensors
+3080218920 3b5818e687c9c110a24a351720d0935e22e1140294d8586359c2b69ecb7e56f7 layer-069-2-of-2.safetensors
+"""
+# why: the per-layer variant of the pinned revision, 148 files of 567,053,533,744 bytes in all
+MIMO_V26_PRO_RL: Final = Checkpoint(
+    repo=REPO,
+    revision="73875d00b30a89ef8cc353a0b60b0e9f9561952d",
+    index=_shard(
+        "model.safetensors.index.json", 14_345_146, "1629fe86f06bd9f2d405fa95ce7d9d3f4421da71a5b3277d2b285ff9ac825a13"
+    ),
+    shards=tuple(
+        _shard(name, int(size), sha256) for size, sha256, name in map(str.split, _FILES.strip().splitlines())
+    ),
+    tokenizer=_shard("tokenizer.json", 11_423_823, "ff15eb925890d6b71b5160de4b846fbd13178438ab463b38ecc953e8cd1dcb3e"),
+    variant="per-layer",
+)
+
+CHECKPOINTS: Final[Mapping[str, Checkpoint]] = MappingProxyType({MIMO_V26_PRO_RL_ID: MIMO_V26_PRO_RL})
+# why: by model id, the SHA-256 of the weights manifest the store holds beside the variant's files, as the repackage
+# wrote it; a model with a pinned manifest is one a GPU stage fetches and serves (`pluralis.cli.gpu_stage.MODELS`)
+MANIFESTS: Final[Mapping[str, str]] = MappingProxyType(
+    {MIMO_V26_PRO_RL_ID: "6acd2d2273d5816d555fca7669dc49e153f3bf7fd98d071fa3dc4f99a3298fc7"}
+)
+# why: the model card's front matter at the pinned revision, `license: mit`
+LICENCES: Final[Mapping[str, str]] = MappingProxyType({REPO: "mit"})

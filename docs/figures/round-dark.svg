@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 450" width="832" height="450" role="img" aria-label="One decoding round on a ring of six stages, a schematic. Each GPU runs one stage, a consecutive slice of the model&#x27;s layers. Activations for the current token and K drafted tokens cross the public internet from stage to stage. The tail&#x27;s verifier keeps or rejects each draft, its drafter proposes the next K, and only token IDs go back to the head.">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14px; fill: #B4BDC8 }
+.k { font-size: 11.5px; font-weight: 600; letter-spacing: .07em; fill: #95A1AE }
+.i { fill: #E7EAF0 }
+.b { font-weight: 600; fill: #E7EAF0 }
+.n { font-size: 13px; fill: #95A1AE }
+.m { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; fill: #95A1AE }
+.c { text-anchor: middle }
+.e { text-anchor: end }
+.kb { fill: #9CC1E6 }
+.kg { fill: #E6C567 }
+.card { fill: #151B24; stroke: #3D4858 }
+.halo { fill: none; stroke: #1F3D5C; stroke-width: 8; stroke-linecap: round }
+.hop { fill: none; stroke: #9CC1E6; stroke-width: 1.8 }
+.back { fill: none; stroke: #9CC1E6; stroke-width: 1.5; stroke-dasharray: 3 3.5 }
+.lead { fill: none; stroke: #566274 }
+.on { fill: #2B2513; stroke: #D4AF37; stroke-width: 1.2 }
+.new { fill: #14212F; stroke: #7FA6CC; stroke-width: 1.2 }
+.gone { fill: none; stroke: #7A8794; stroke-width: 1.2; stroke-dasharray: 4 3 }
+.drop { fill: none; stroke: #7A8794; stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round }
+.halfrtt { fill: #7FA6CC }
+.comp { fill: #6CA8E8 }
+.oncomp { fill: #0D1117 }
+.span { fill: #1F3D5C }
+.tick { fill: #2C3D50 }
+.paper { fill: #0D1117 }
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8L10 5L0 9.2L2.4 5z" fill="#9CC1E6"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8L10 5L0 9.2L2.4 5z" fill="#95A1AE"/></marker>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#14212F"/><path d="M1 0V4" stroke="#7FA6CC" stroke-width="1.4"/></pattern>
+</defs>
+<rect width="832" height="450" class="paper"/>
+<path d="M451.4 67.8A162 162 0 0 1 494.8 96.0" class="halo"/>
+<path d="M451.4 67.8A162 162 0 0 1 494.8 96.0" class="hop" marker-end="url(#a)"/>
+<path d="M542.0 172.4A162 162 0 0 1 542.5 257.9" class="halo"/>
+<path d="M542.0 172.4A162 162 0 0 1 542.5 257.9" class="hop" marker-end="url(#a)"/>
+<path d="M496.9 334.1A162 162 0 0 1 453.4 363.3" class="halo"/>
+<path d="M496.9 334.1A162 162 0 0 1 453.4 363.3" class="hop" marker-end="url(#a)"/>
+<path d="M320.6 364.2A162 162 0 0 1 277.2 336.0" class="halo"/>
+<path d="M320.6 364.2A162 162 0 0 1 277.2 336.0" class="hop" marker-end="url(#a)"/>
+<path d="M230.0 259.6A162 162 0 0 1 224.0 216.6" class="halo"/>
+<path d="M230.0 259.6A162 162 0 0 1 224.0 216.6" class="hop" marker-end="url(#a)"/>
+<path d="M255.704 99C259.704 66 285.704 54 321 54" class="back" marker-end="url(#a)"/>
+<rect x="330" y="26" width="112" height="56" rx="8" class="card"/>
+<text x="342" y="47" class="k i">HEAD</text>
+<rect x="342" y="57" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="346.95" y="57" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="351.9" y="57" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="356.85" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="361.8" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="366.75" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="371.7" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="376.65" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="381.6" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="386.55" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="391.5" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="396.45" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="401.4" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="406.35" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="411.3" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="416.25" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="421.2" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="426.15" y="57" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="470.296" y="107" width="112" height="56" rx="8" class="card"/>
+<text x="482.296" y="128" class="k i">STAGE 2</text>
+<rect x="482.296" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="487.246" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="492.196" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="497.146" y="138" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="502.096" y="138" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="507.046" y="138" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="511.996" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="516.946" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="521.896" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="526.846" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="531.796" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="536.746" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="541.696" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="546.646" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="551.596" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="556.546" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="561.496" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="566.446" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="470.296" y="269" width="112" height="56" rx="8" class="card"/>
+<text x="482.296" y="290" class="k i">STAGE 3</text>
+<rect x="482.296" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="487.246" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="492.196" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="497.146" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="502.096" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="507.046" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="511.996" y="300" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="516.946" y="300" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="521.896" y="300" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="526.846" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="531.796" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="536.746" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="541.696" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="546.646" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="551.596" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="556.546" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="561.496" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="566.446" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="330" y="350" width="112" height="56" rx="8" class="card"/>
+<text x="342" y="371" class="k i">STAGE 4</text>
+<rect x="342" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="346.95" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="351.9" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="356.85" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="361.8" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="366.75" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="371.7" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="376.65" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="381.6" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="386.55" y="381" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="391.5" y="381" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="396.45" y="381" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="401.4" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="406.35" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="411.3" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="416.25" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="421.2" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="426.15" y="381" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="189.704" y="269" width="112" height="56" rx="8" class="card"/>
+<text x="201.704" y="290" class="k i">STAGE 5</text>
+<rect x="201.704" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="206.654" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="211.604" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="216.554" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="221.504" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="226.454" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="231.404" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="236.354" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="241.304" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="246.254" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="251.204" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="256.154" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="261.104" y="300" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="266.054" y="300" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="271.004" y="300" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="275.954" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="280.904" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="285.854" y="300" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="189.704" y="107" width="112" height="98" rx="8" class="card"/>
+<text x="201.704" y="128" class="k i">TAIL</text>
+<rect x="201.704" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="206.654" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="211.604" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="216.554" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="221.504" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="226.454" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="231.404" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="236.354" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="241.304" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="246.254" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="251.204" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="256.154" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="261.104" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="266.054" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="271.004" y="138" width="3.6" height="13" rx="0.8" class="tick"/>
+<rect x="275.954" y="138" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="280.904" y="138" width="3.6" height="13" rx="0.8" class="comp"/>
+<rect x="285.854" y="138" width="3.6" height="13" rx="0.8" class="comp"/>
+<text x="201.704" y="173">verifier</text>
+<text x="201.704" y="191">drafter</text>
+<rect x="532" y="189" width="32" height="54" rx="4" class="paper"/>
+<rect x="536" y="192.5" width="24" height="6" rx="1" class="on" style="fill:#D4AF37"/>
+<rect x="536" y="200.5" width="24" height="6" rx="1" fill="url(#h)" stroke="#7FA6CC"/>
+<rect x="536" y="208.5" width="24" height="6" rx="1" fill="url(#h)" stroke="#7FA6CC"/>
+<rect x="536" y="216.5" width="24" height="6" rx="1" fill="url(#h)" stroke="#7FA6CC"/>
+<rect x="536" y="224.5" width="24" height="6" rx="1" fill="url(#h)" stroke="#7FA6CC"/>
+<rect x="536" y="232.5" width="24" height="6" rx="1" fill="url(#h)" stroke="#7FA6CC"/>
+<path d="M185.704 135H141.704" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray=".1 3.6" stroke-linecap="round"/>
+<circle cx="174.704" cy="135" r="5.4" fill="#D4AF37" stroke="#D4AF37"/>
+<circle cx="158.704" cy="135" r="5.4" fill="#D4AF37" stroke="#D4AF37"/>
+<circle cx="142.704" cy="135" r="5.4" fill="#D4AF37" stroke="#D4AF37"/>
+<text x="129.704" y="131" class="k kg e">OUTPUT</text>
+<text x="129.704" y="149" class="e">committed tokens</text>
+<text x="251.704" y="70" class="e">token IDs back to the head</text>
+<text x="386" y="214" class="k c">ONE ROUND</text>
+<text x="386" y="233" class="c">once around the ring</text>
+<path d="M587.296 135H610" class="lead"/>
+<text x="618" y="131" class="k i">ONE GPU PER STAGE</text>
+<text x="618" y="149">holds a slice of the layers</text>
+<path d="M567 216H610" class="lead"/>
+<text x="618" y="203" class="k kb">ACTIVATIONS</text>
+<text x="618" y="221">a row for the current token</text>
+<text x="618" y="239">and one for each of K drafts</text>
+<path d="M476.0 356.3H610" class="lead"/>
+<text x="618" y="352.296" class="k kb">PUBLIC INTERNET</text>
+<text x="618" y="370.296">between every two stages</text>
+<text x="416" y="436" class="n c">Schematic with six stages. DeepSeek V4 Pro&#x27;s ring has 11.</text>
+</svg>

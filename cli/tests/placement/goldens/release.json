@@ -1,0 +1,20 @@
+{
+ "inputs": {
+  "seed.json#terms": "89e70749b68ea3d54dc348e26d3ad005376c13f862ec35b46b83d989f3710f0c"
+ },
+ "utc": "2026-10-30T15:52:00+00:00",
+ "scope": "all",
+ "held": {
+  "7001": "erfan-place-0a1b2c3d-1",
+  "7002": "erfan-place-0a1b2c3d-2",
+  "7003": "erfan-place-0a1b2c3d-3"
+ },
+ "kept": [],
+ "destroyed": [
+  7001,
+  7003
+ ],
+ "outstanding": {
+  "7002": "instance 7002 still listed after 6 listings"
+ }
+}

@@ -1,0 +1,69 @@
+# The hard checks under tools/lint/, the workflow linters and the proofs that every gate can fail, and the secret
+# scan over the full history, in one job. Every pull request and every push to main runs them.
+# A reusable workflow, run by ci.yml when a change selects it (tools/runner/gate.py) and by nightly.yml in full. Its
+# callers hold the concurrency group: a called workflow's github.workflow is its caller's, so a group here would be the
+# caller's own and deadlock it.
+name: checks
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  # The secret scan runs whatever the lane did, so one job reports both. The Rust cache's key, `bridge`, is shared with
+  # python.yml's static job, whose sync builds the same bridge; this job runs on the push to main, which keeps the key
+  # current there.
+  hard-checks:
+    name: hard checks, workflow linters, the gate proofs and the secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml, for the fixer's proof and the rust lane's registry proof
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: node/transport
+          shared-key: bridge
+          cache-workspace-crates: true
+      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+        with:
+          tool: cargo-nextest@0.9.148
+      - run: uv sync --frozen
+      # why: the workflow lint runs actionlint's own release, the binary its author published, from PATH, as the
+      # runner and the commit hook take it
+      - name: install actionlint, pinned by version and digest
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/actionlint.tar.gz" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP/bin" actionlint
+          "$RUNNER_TEMP/bin/actionlint" -version
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: tools/check lint --only hard-checks --only workflows --only proofs
+      - name: install gitleaks, pinned by version and digest
+        if: ${{ !cancelled() }}
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+          GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      - name: secrets (gitleaks over the full history)
+        if: ${{ !cancelled() }}
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .

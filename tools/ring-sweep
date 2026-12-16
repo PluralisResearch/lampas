@@ -1,0 +1,6 @@
+#!/bin/sh
+# tools/ring-sweep --owner NAME --purpose WORD --hours H --record FILE: destroy a lost run's boxes, run from the
+# repository root under `op run` so the vast key reaches it only at run time. The logic and its usage are
+# pluralis.cli.placement.sweep, run by the workspace's interpreter after `uv sync --frozen`.
+set -eu
+exec uv run --no-sync python -m pluralis.cli.placement.sweep "$@"

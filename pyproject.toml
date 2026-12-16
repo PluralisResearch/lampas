@@ -1,0 +1,99 @@
+# The uv workspace root. It is virtual (no [project] table): the members are the packages, and the dev group holds the
+# members plus every gate tool at an exact pin, so `uv sync --frozen` installs the whole toolchain from one lock.
+# A pin changes only in its own pull request that cites the release notes.
+
+[tool.uv]
+required-version = "==0.12.3"
+conflicts = [[{ package = "pluralis-engine", extra = "cpu" }, { package = "pluralis-engine", extra = "cuda" }]]
+# why: these pins date from when the lock took no release under 14 days old, and stay until a change needs them
+# moved. Each holds a package below a release its parent's range accepts that was then under 14 days old:
+# - torch 2.14.1+cu130 accepts cuda-bindings >=13.0.3,<14; 13.4.4 and cuda-pathfinder 1.8.4 were younger on 2026-10-27
+# - huggingface-hub 1.33.0 accepts hf-xet >=1.6.0,<2; 1.7.1 was uploaded on 2026-10-28
+# - openai 3.35.1 accepts httpx2 >=2.12,<3, jiter >=0.16,<1 and pydantic <3; httpx2 2.16.0, jiter 0.18.0 and pydantic
+#   2.14.2 were younger on 2026-11-03
+constraint-dependencies = [
+    "cuda-bindings==13.4.3",
+    "cuda-pathfinder==1.8.3",
+    "hf-xet==1.7.0",
+    "httpx2==2.15.1",
+    "jiter==0.17.0",
+    "pydantic==2.14.1",
+]
+
+[tool.uv.workspace]
+members = [
+    "cli",
+    "contracts",
+    "node/engine",
+    "node/telemetry",
+    "node/transport",
+    "tools/testing",
+]
+
+[tool.uv.sources]
+pluralis-cli = { workspace = true }
+pluralis-contracts = { workspace = true }
+pluralis-engine = { workspace = true }
+pluralis-telemetry = { workspace = true }
+pluralis-testing = { workspace = true }
+pluralis-transport = { workspace = true }
+torch = [
+    { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cu130", extra = "cuda", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+]
+
+# PyTorch's CPU wheels for Linux, so CI downloads no CUDA library; elsewhere torch comes from PyPI, whose macOS
+# wheels are CPU builds. Explicit, so no other package resolves from it.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# PyTorch's CUDA 13.0 wheels for a Linux x86_64 GPU machine, through the engine's `cuda` extra and the `gpu` group.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[dependency-groups]
+# The tools every environment syncs: the lanes, the gates and the test kit's dependencies, among them transformers,
+# whose Qwen3.5 layers are the Qwen plugin's oracle in the test kit and which the engine never imports.
+tools = [
+    "pluralis-cli",
+    "pluralis-contracts",
+    "pluralis-telemetry",
+    "pluralis-testing",
+    "pluralis-transport",
+    "ast-grep-cli==0.51.0",
+    "coverage==7.16.2",
+    "deptry==0.25.1",
+    "diff-cover==10.6.0",
+    "hypothesis==6.170.5",
+    "import-linter==2.15",
+    "jsonschema==4.26.0",
+    "numpy==2.5.3",
+    "openai==3.35.1",
+    "pip-audit==2.10.1",
+    "pre-commit==4.7.0",
+    "pre-commit-hooks==6.0.0",
+    "pyright[nodejs]==1.1.414",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "pytest-randomly==5.0.0",
+    "pytest-timeout==2.4.0",
+    "pytest-xdist==3.8.0",
+    "pyyaml==6.0.3",
+    "ruff==0.17.1",
+    "transformers==5.10.1",
+    "zizmor==1.31.1",
+]
+# The default, on every machine and in CI: the engine on torch's CPU build.
+dev = [{ include-group = "tools" }, "pluralis-engine[cpu]"]
+# A Linux x86_64 GPU machine (tools/gpu-setup): the engine on torch's CUDA 13.0 build with its tilelang kernels, and
+# apache-tvm-ffi, which tilelang 0.1.15 needs below 0.1.13, held at 0.1.12, the pin of the engine's `cuda` extra;
+# synced with `uv sync --frozen --no-default-groups --group gpu`.
+gpu = [
+    { include-group = "tools" },
+    "pluralis-engine[cuda]",
+    "apache-tvm-ffi==0.1.12; sys_platform == 'linux' and platform_machine == 'x86_64'",
+]

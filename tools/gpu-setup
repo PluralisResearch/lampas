@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# tools/gpu-setup: prepare a CUDA machine for the gpu lane, run from the root of a checkout with uv and the Rust
+# toolchain on PATH (a box that `box run` rents has them). It syncs the lock's CUDA build, then builds
+# fast_hadamard_transform from source for this GPU's architecture, since it publishes no wheel for this torch: the
+# commit is pinned, its build tools come from tools/gpu-build-requirements.txt by hash, and the architecture is the
+# device's own capability with the arch-specific suffix `a` from Hopper on (sm_120a on an RTX 5090 or RTX PRO 6000),
+# which the CUDA kernels of phase 4 need. It then builds DeepGEMM, vLLM's fork at a pinned commit (vllm-project/DeepGEMM,
+# the commit vLLM 0.33.0 bundles), from source against the environment's torch, since the fork publishes no wheel and
+# DeepSeek's release wheels are another source: DG_FORCE_BUILD keeps its setup from fetching one, and its JIT cache is
+# a folder inside the environment (DG_JIT_CACHE_DIR, which the build records as the package's default), so two
+# environments with two torches never share one cache. Its JIT runtime includes elfutils' libdwfl.h, for the stack
+# traces it opens libdw for at run time, so the build installs that header (Debian's libdw-dev) where it's missing,
+# which takes apt-get and root, as a rented box gives. The environment runs on uv's managed CPython, whose headers the
+# source builds include, since a distribution's own interpreter ships them only in a separate package (python3.12-dev on
+# Ubuntu). Both builds, and the kernels DeepGEMM and tilelang compile at run time, need nvcc of the CUDA the lock's torch
+# was built with, which torch's extension builder checks; a machine whose toolkit is another (GCP's Deep Learning VM
+# image ships CUDA 12.9 against the lock's 13.0) gets that toolkit from NVIDIA's CUDA apt repository, the repository
+# added first where the image lacks it, and /usr/local/cuda then points at it.
+# `tools/gpu-setup --no-gpu` runs every step a machine without a GPU can run, as CI does: the sync, the build tools,
+# and in place of the CUDA build a small torch C++ extension built against the environment's headers with the same
+# compiler and ninja. `tools/gpu-setup --profile` then installs Nsight Systems 2025.3.2.474, the build CUDA 13.0.3
+# pairs with (cuda-nsight-systems-13-0=13.0.3-1), for the gpu lane's profile, from NVIDIA's CUDA apt repository, which
+# the CUDA image configures. The nsys the image links from inside Nsight Compute cannot import its own reports. The
+# install runs apt-get, so it needs root, as a rented box gives. The image's Nsight Compute 2025.3.1 serves as it is,
+# and the last step checks that both tools are where the profile runs them. Both tools are NVIDIA's, under the NVIDIA
+# Software License Agreement each one ships with (Nsight Compute's in its docs/CopyrightAndLicenses), and the box gets
+# them from NVIDIA's own image and repository, so nothing here redistributes them. Every apt-get waits up to 10 minutes
+# for dpkg's lock, which GCP's image holds for its unattended upgrades after boot. Exits non-zero on the first failure.
+set -euo pipefail
+cd "$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
+apt=(env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600)
+fast_hadamard_transform="fast_hadamard_transform @ git+https://github.com/Dao-AILab/fast-hadamard-transform.git@e7706faf8d1c3b9f241e36860640ad1dac644ede"
+deep_gemm="deep_gemm @ git+https://github.com/vllm-project/DeepGEMM.git@0820030756945b2daec208e8e8255268360f337d"
+nsight_systems="nsight-systems-2025.3.2=2025.3.2.474-253236389321v0"
+
+uv sync --frozen --managed-python --no-default-groups --group gpu
+uv pip install --python .venv/bin/python --no-deps --require-hashes -r tools/gpu-build-requirements.txt
+if [ "${1-}" = "--no-gpu" ]; then
+    PATH="$PWD/.venv/bin:$PATH" .venv/bin/python - <<'PROBE'
+import sysconfig
+import tempfile
+
+import torch
+from torch.utils.cpp_extension import load_inline
+
+with tempfile.TemporaryDirectory() as build:
+    probe = load_inline(
+        name="gpu_setup_probe", cpp_sources="int answer() { return 42; }", functions=["answer"], build_directory=build
+    )
+    if probe.answer() != 42:
+        raise SystemExit("the probe extension built but returned the wrong value")
+print("torch", torch.__version__, "built a C++ extension against", sysconfig.get_paths()["include"])
+PROBE
+    exit 0
+fi
+torch_cuda=$(.venv/bin/python -c 'import torch; print(torch.version.cuda)')
+cuda_home="/usr/local/cuda-$torch_cuda"
+if [ ! -x "$cuda_home/bin/nvcc" ]; then
+    echo "installing CUDA $torch_cuda's toolkit, the CUDA torch was built with"
+    toolkit="cuda-toolkit-${torch_cuda//./-}"
+    if ! apt-cache show "$toolkit" > /dev/null 2>&1; then
+        . /etc/os-release
+        keyring="https://developer.download.nvidia.com/compute/cuda/repos/ubuntu${VERSION_ID//./}/$(uname -m)/cuda-keyring_1.1-1_all.deb"
+        curl -fsSLo /tmp/cuda-keyring.deb "$keyring"
+        "${apt[@]}" install -y -qq /tmp/cuda-keyring.deb > /dev/null
+    fi
+    "${apt[@]}" update -qq
+    "${apt[@]}" install -y -qq --no-install-recommends "$toolkit" > /dev/null
+    ln -sfn "$cuda_home" /usr/local/cuda
+fi
+export CUDA_HOME="$cuda_home" PATH="$cuda_home/bin:$PATH"
+arch=$(.venv/bin/python -c 'import torch; major, minor = torch.cuda.get_device_capability(); print(f"{major}.{minor}" + ("a" if major >= 9 else ""))')
+echo "building fast_hadamard_transform for CUDA architecture $arch"
+TORCH_CUDA_ARCH_LIST="$arch" FAST_HADAMARD_TRANSFORM_FORCE_BUILD=TRUE \
+    uv pip install --python .venv/bin/python --no-build-isolation "$fast_hadamard_transform"
+echo "building DeepGEMM for CUDA architecture $arch"
+if [ ! -e /usr/include/elfutils/libdwfl.h ]; then
+    "${apt[@]}" update -qq
+    "${apt[@]}" install -y -qq --no-install-recommends libdw-dev > /dev/null
+fi
+DG_FORCE_BUILD=1 DG_JIT_CACHE_DIR="$PWD/.venv/deep_gemm-jit" TORCH_CUDA_ARCH_LIST="$arch" \
+    uv pip install --python .venv/bin/python --no-build-isolation --no-deps "$deep_gemm"
+.venv/bin/python -c 'import deep_gemm, fast_hadamard_transform, tilelang, torch; print("torch", torch.__version__, "cuda", torch.version.cuda, "tilelang", tilelang.__version__, "deep_gemm", deep_gemm.__version__)'
+if [ "${1-}" = "--profile" ]; then
+    "${apt[@]}" update -qq
+    "${apt[@]}" install -y -qq --no-install-recommends "$nsight_systems" > /dev/null
+    .venv/bin/python -m pluralis.testing.profiling tools
+fi

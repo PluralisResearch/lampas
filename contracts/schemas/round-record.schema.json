@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Operation": {
+      "description": "The stages either prefill a prompt chunk or decode and verify the drafts of a frame's rows.",
+      "enum": [
+        "decode",
+        "prefill"
+      ],
+      "title": "Operation"
+    },
+    "RoundRecord": {
+      "additionalProperties": false,
+      "description": "One round's evidence. It holds its identity (ring epoch, fencing token, plan id), the per-stage stamps, the\n    coordinator's clock readings and the per-session counts.",
+      "properties": {
+        "completed_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "draft_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fencing_token": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "issued_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "operation": {
+          "$ref": "#/$defs/Operation"
+        },
+        "plan_id": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ring_epoch": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/RoundRow"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "stage_stamps": {
+          "items": {
+            "$ref": "#/$defs/StageStamp"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "verify_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "version": {
+          "description": "the contract's version; 1 today",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "ring_epoch",
+        "fencing_token",
+        "plan_id",
+        "operation",
+        "rows",
+        "stage_stamps",
+        "issued_us",
+        "completed_us",
+        "verify_us",
+        "draft_us"
+      ],
+      "title": "RoundRecord",
+      "type": "object"
+    },
+    "RoundRow": {
+      "additionalProperties": false,
+      "description": "One session's share of a round. It counts the positions computed, then the drafts verified, accepted and\n    committed.",
+      "properties": {
+        "accepted_count": {
+          "maximum": 32,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "committed_count": {
+          "maximum": 33,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "draft_count": {
+          "maximum": 32,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "position_count": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "session_epoch": {
+          "description": "an increasing number that starts at 1; 0 is refused, since a zero counter admits everything",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "session_id": {
+          "description": "an opaque name of 1 to 64 ASCII letters, digits, underscores or hyphens",
+          "pattern": "^[A-Za-z0-9_-]{1,64}(?!\\n)$",
+          "type": "string"
+        },
+        "start_position": {
+          "description": "a token position, counted from 0",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "session_epoch",
+        "start_position",
+        "position_count",
+        "draft_count",
+        "accepted_count",
+        "committed_count"
+      ],
+      "title": "RoundRow",
+      "type": "object"
+    },
+    "StageStamp": {
+      "additionalProperties": false,
+      "description": "One stage's stamp, in microseconds on its own monotonic clock (low 32 bits): `arrival_us` when the frame reached\n    the stage, `started_us` when the worker began the frame's compute, `departure_us` when the stage sent its\n    output.",
+      "properties": {
+        "arrival_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "departure_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "started_us": {
+          "description": "the low 32 bits of a monotonic clock in microseconds, on the clock of the stage that wrote it",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "arrival_us",
+        "started_us",
+        "departure_us"
+      ],
+      "title": "StageStamp",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/RoundRecord"
+}

@@ -1,0 +1,117 @@
+# ruff is the only Python formatter and linter. The rule families are selected explicitly, and preview rules only by
+# their exact code, so a ruff release never grows the rule set without a pull request. No nested ruff configuration
+# exists anywhere in the repository.
+line-length = 119
+indent-width = 4
+target-version = "py312"
+src = [
+    "cli/src",
+    "contracts/src",
+    "node/engine/src",
+    "node/telemetry/src",
+    "node/transport/src",
+    "tools/testing/src",
+    "tools/lint",
+    "tools/runner",
+    "tools/scaffold",
+]
+# Artifact directories, and three folders of third-party source, kept as upstream wrote it apart from the changes the
+# PROVENANCE.md files under them name, so that VENDOR-1 can pin their digests: tools/testing/vendor/ (the oracle the
+# ring lane grades against), the engine's kernels/vendor/ (the upstream kernels the CUDA path runs, DeepSeek's among
+# them) and the engine's plugins/vendor/ (DeepSeek's encoding and the models' chat templates and configurations). No
+# gate formats, lints or type-checks them. No other source is excluded wholesale.
+extend-exclude = [
+    "out",
+    "target",
+    "tools/testing/vendor",
+    "node/engine/src/pluralis/engine/kernels/vendor",
+    "node/engine/src/pluralis/engine/plugins/vendor",
+]
+
+[lint]
+preview = true
+explicit-preview-rules = true
+select = [
+    "E", "W", "F", "I", "B", "C4", "UP", "ASYNC", "T20", "TID", "PT", "PL", "SIM", "PERF", "FURB", "RUF", "S", "DTZ",
+    "ERA", "A", "G", "LOG", "C90", "ICN", "BLE", "TRY", "ISC004", "PGH", "PLR1702",
+]
+
+[lint.pycodestyle]
+max-doc-length = 119
+
+[lint.mccabe]
+max-complexity = 12
+
+# The function limits (coding-practices): a function exceeds one only with `# noqa: <code>  # why: <reason>` at its
+# definition, for a formula that must stay in one reading frame; tools/lint/comment_prefixes.py refuses the noqa
+# without the reason.
+[lint.pylint]
+max-args = 7
+max-statements = 50
+max-branches = 12
+max-returns = 6
+max-nested-blocks = 4
+
+[lint.isort]
+known-first-party = ["pluralis"]
+
+[lint.flake8-pytest-style]
+fixture-parentheses = false
+mark-parentheses = false
+parametrize-names-type = "tuple"
+parametrize-values-type = "list"
+parametrize-values-row-type = "tuple"
+raises-require-match-for = ["*"]
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[lint.flake8-tidy-imports.banned-api]
+"logging".msg = "components never call a logger; emit a typed event through the telemetry sink"
+"structlog".msg = "components never call a logger; emit a typed event through the telemetry sink"
+"loguru".msg = "components never call a logger; emit a typed event through the telemetry sink"
+"asyncio.get_event_loop".msg = "use asyncio.get_running_loop() inside a coroutine, or asyncio.run() at the entry point"
+
+[lint.per-file-ignores]
+# Tests assert, use magic numbers in tables, print diagnostics, capture third-party logs and drive real processes.
+"**/tests/**" = ["S101", "PLR2004", "T201", "TID251", "G", "LOG", "BLE001", "S603", "S607"]
+"**/conftest.py" = ["S101", "PLR2004", "T201", "TID251", "G", "LOG", "BLE001", "S603", "S607"]
+# Operational scripts report on stdout and run the gate tools as subprocesses with arguments they build themselves.
+"tools/lint/*.py" = ["T201", "S603", "S607"]
+"tools/runner/*.py" = ["T201", "S603", "S607"]
+"tools/scaffold/*.py" = ["T201", "S603", "S607"]
+".claude/skills/*/scripts/*.py" = ["T201", "S603", "S607"]
+# The CLI's rental modules and the gpu lane's operator command report on stdout, through lines.py, and run ssh, scp,
+# git, ssh-keygen and the vast CLI with arguments they build themselves: git and ssh-keygen in provision.py, git in
+# code_source.py to fetch an installed command's commit, git in checkpoint_run.py to read the registry of the commit a
+# measuring run ships, the vast CLI through vast.py and ssh and scp through box.py.
+"cli/src/pluralis/cli/lines.py" = ["T201"]
+"cli/src/pluralis/cli/provision.py" = ["S603", "S607"]
+"cli/src/pluralis/cli/code_source.py" = ["S603", "S607"]
+"tools/testing/src/pluralis/testing/checkpoint_run.py" = ["S603", "S607"]
+"cli/src/pluralis/cli/vast.py" = ["S603"]
+"cli/src/pluralis/cli/box.py" = ["S603", "S607"]
+# The fixtures the CLI's tests share with the test kit's own run the stand-in programs they write out themselves.
+"tools/testing/src/pluralis/testing/fixtures.py" = ["S603"]
+# The checkpoint fetch reports each file it fetched or refused to the operator on stdout, and starts its own downloads
+# module, pluralis.testing.fetch_worker, as a child process with arguments it builds itself.
+"tools/testing/src/pluralis/testing/fetch.py" = ["T201", "S603"]
+"tools/testing/src/pluralis/testing/publish.py" = ["T201"]
+# The gpu lane's profile runs Nsight Compute and Nsight Systems by their absolute paths with arguments it builds itself,
+# and its command reports each step's outcome on stdout and reads the commit it profiles from git.
+"cli/src/pluralis/cli/nsight.py" = ["S603"]
+"tools/testing/src/pluralis/testing/profiling/__main__.py" = ["T201", "S603"]
+# The tail-round measurement reads the commit it measured from git, by git's absolute path.
+"tools/testing/src/pluralis/testing/profiling/tail_round.py" = ["S603"]
+# MiMo's attention kernel's jit functions take every tensor, scalar and constexpr shape as an argument, since Triton
+# passes no structs, so each helper and the kernel take more than seven.
+"node/engine/src/pluralis/engine/kernels/triton_mimo_attention.py" = ["PLR0913", "PLR0917"]
+# The kernel width gate's measuring process reports each cell on stdout and reads the card's clocks and driver from
+# nvidia-smi by its absolute path; the gate's command reports each step's outcome, and its verdict module the verdict, on
+# stdout.
+"tools/testing/src/pluralis/testing/profiling/widths.py" = ["T201", "S603"]
+"tools/testing/src/pluralis/testing/profiling/width_gate.py" = ["T201"]
+"tools/testing/src/pluralis/testing/profiling/width_verdict.py" = ["T201"]
+# The one sink imports logging and structlog. This lifts all of TID251 in that file, so the asyncio.get_event_loop ban
+# is held there by tools/lint/sentinels.py instead.
+"node/telemetry/src/pluralis/telemetry/sink.py" = ["TID251"]

@@ -1,0 +1,32 @@
+# Clippy's configuration, beside [workspace.lints] in Cargo.toml. The disallowed paths name crates that are not in the
+# graph yet (log, tracing, tokio); `allow-invalid` keeps an unresolved path from being a warning until they are.
+too-many-lines-threshold = 100
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+# why: names of protocols and products the network probe's docs use; `..` keeps clippy's own list
+doc-valid-idents = ["AutoNAT", "WireGuard", "PPPoE", ".."]
+allow-indexing-slicing-in-tests = true
+
+disallowed-macros = [
+    { path = "log::trace", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "log::debug", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "log::info", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "log::warn", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "log::error", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "log::log", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "tracing::trace", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "tracing::debug", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "tracing::info", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "tracing::warn", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "tracing::error", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+    { path = "tracing::event", reason = "Rust calls no logger (toolchain-rust, Logging)", allow-invalid = true },
+]
+
+disallowed-methods = [
+    { path = "std::thread::sleep", reason = "a blocking sleep stalls the runtime; wait on the Clock port's timer" },
+    { path = "std::time::Instant::now", reason = "read time through the Clock port; only the clock adapter calls this" },
+    { path = "std::time::SystemTime::now", reason = "read time through the Clock port; only the clock adapter calls this" },
+    { path = "tokio::spawn", reason = "spawn into an owned JoinSet; only a composition root spawns, under #[expect]", allow-invalid = true },
+    { path = "tokio::runtime::Handle::block_on", reason = "only the PyO3 boundary blocks on the runtime", allow-invalid = true },
+]

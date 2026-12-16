@@ -1,0 +1,18 @@
+[package]
+name = "pluralis-frame"
+description = "The frame v1 codec: the binary prefix and the header every stage-to-stage message carries."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pluralis-contracts.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

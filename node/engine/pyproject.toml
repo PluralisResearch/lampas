@@ -1,0 +1,78 @@
+[project]
+name = "pluralis-engine"
+version = "0.1.0"
+description = "The stage engine: one process per GPU running a range of a model's layers, with the coordinator role on the ring's tail."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+# The coordinator's endpoint renders a chat request with a model's own template and tokenizes it: tokenizers (Apache-2.0)
+# reads a revision's tokenizer.json, and jinja2 (BSD-3-Clause) renders a Jinja chat template in its sandbox, as
+# transformers does; both were already in the lock under transformers, at these versions. It answers over HTTP with
+# Starlette (BSD-3-Clause) under uvicorn (BSD-3-Clause) on its h11 protocol.
+dependencies = [
+    "jinja2==3.1.6",
+    "msgspec>=0.22",
+    "pluralis-contracts",
+    "pluralis-telemetry",
+    "pluralis-transport",
+    "starlette==1.9.0",
+    "tokenizers==0.22.2",
+    "uvicorn==0.54.0",
+]
+
+# torch's CPU and CUDA builds come from different indexes, and uv routes a package to an index by extra only for a
+# requirement declared inside that extra, so torch lives in two conflicting extras: `cpu` for every lane and CI,
+# `cuda` for a GPU machine. The CUDA path runs DeepSeek's tilelang kernels, vendored in `kernels/vendor/deepseek_v4/`,
+# so tilelang comes with `cuda`, on Linux x86_64, where its wheels are. It also runs the Triton kernels vendored in
+# `kernels/vendor/flash_linear_attention/` and `kernels/vendor/batch_invariant_ops/`, so triton comes with `cuda` too,
+# at the version torch 2.14.1's CUDA build pins, since a kernel's bits can change with the compiler.
+# The fp8 attention state's FlashInfer kernel (`kernels/vendor/flashinfer/`) divides through CCCL's
+# `cuda::fast_mod_div`, which CUDA 13.0's own CCCL lacks, so NVIDIA's header-only CCCL wheel comes with `cuda`, its
+# headers put before the toolkit's at the kernel's build (`kernels/fp8_ds_mla.py`). The wheel states its licence as
+# `LicenseRef-NVIDIA-Proprietary`, NVIDIA's CUDA Toolkit End User License Agreement, byte for byte the licence file of
+# 11 of the 15 NVIDIA wheels torch's CUDA build installs (cudnn, cusparselt, nccl and nvtx carry their own); the CCCL
+# headers in it carry CCCL's own licence, the one the build needs (`cuda/__cmath/fast_modulo_division.h`) Apache-2.0
+# WITH LLVM-exception. FlashInfer's split MegaMoE (`kernels/vendor/megamoe/`) runs on NVIDIA's CUTLASS DSL and
+# cuda-core, so both come with `cuda`; cuda-core at 1.2.2, the version MegaMoE's bake-off ran, since 1.3.0 refuses at
+# import any cuda-bindings below 13.5.0 and the lock holds 13.4.3.
+[project.optional-dependencies]
+cpu = ["torch==2.14.1"]
+cuda = [
+    "torch==2.14.1",
+    "tilelang==0.1.15; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "triton==3.8.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "apache-tvm-ffi==0.1.12; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "nvidia-cuda-cccl==13.3.5.0.6; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "nvidia-nvcomp-cu13==6.0.0.12; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "nvidia-cutlass-dsl[cu13]==4.8.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "cuda-core==1.2.2; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "numpy==2.5.3; sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[build-system]
+requires = ["uv_build==0.12.3"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pluralis.engine"
+
+[tool.deptry]
+known_first_party = ["pluralis"]
+# why: the CUTLASS DSL and cuda-core install under other module names, which deptry reads only from an environment
+# that holds them, and the static lane installs no cuda extra
+package_module_name_map = { nvidia-cutlass-dsl = "cutlass", cuda-core = "cuda" }
+
+# Our packages share the top-level name `pluralis`, so deptry cannot see an import of one of them;
+# tools/lint/package_deps.py checks the declarations between our own packages instead. The vendored gated delta rule
+# kernels import five names from vLLM, which is not a dependency: the engine supplies those names while the files
+# import (kernels/vendor/flash_linear_attention/PROVENANCE.md). The activation quantiser imports tvm-ffi by name at its
+# build, for the headers SGLang's vendored kernels include (kernels/group_quant.py, kernels/expert_gate.py), which
+# deptry cannot see, and NVIDIA's CCCL wheel holds headers only, which the fp8 attention state's build includes.
+[tool.deptry.per_rule_ignores]
+# why: the vendored MegaMoE tree (kernels/vendor/megamoe/) imports its own src/ packages by their top-level names,
+# which its shim puts on sys.path, and NVSHMEM and FlashInfer's NVFP4 tree (`moe_nvfp4_swapab`) only inside functions a
+# single-GPU stage never calls
+DEP001 = ["vllm", "src", "common", "moe_sm120_mxfp4mxfp8_split", "moe_nvfp4_swapab", "nvshmem"]
+# why: on Linux an installed wheel ships its own top-level `src` package, so there deptry reads the vendored MegaMoE
+# tree's imports of its own `src/` as a transitive dependency
+DEP003 = ["src"]
+DEP002 = ["pluralis-contracts", "pluralis-telemetry", "pluralis-transport", "apache-tvm-ffi", "nvidia-cuda-cccl", "nvidia-nvcomp-cu13"]

@@ -1,0 +1,31 @@
+# Swallowed-error forms in Rust, matched by ast-grep (tools/lint/catches.py runs them). A match is allowed only in a
+# boundary module (a `boundary/` or `bin/` folder, or a `boundary.rs` file) or on the line after a
+# `// boundary: <name>` comment, and each crate's allowed matches stay within tools/lint/catch-budget.toml. Propagation
+# with `?` and a `.map_err` that adds a variant are not catches and are not matched.
+
+id: err-wildcard-arm
+language: rust
+severity: error
+message: an `Err(_) =>` arm swallows every error variant; match the variants you handle or propagate with `?`
+rule:
+  kind: match_arm
+  has:
+    field: pattern
+    regex: '^Err\(\s*_\s*\)$'
+---
+id: ok-discarded
+language: rust
+severity: error
+message: a `.ok();` statement discards the error; handle its variants or propagate with `?`
+rule:
+  kind: expression_statement
+  has:
+    kind: call_expression
+    pattern: $RECV.ok()
+---
+id: unwrap-or-default
+language: rust
+severity: error
+message: "`unwrap_or_default()` replaces an error with a fabricated value; refuse it by name instead"
+rule:
+  pattern: $RECV.unwrap_or_default()

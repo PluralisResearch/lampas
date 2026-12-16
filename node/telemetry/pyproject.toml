@@ -1,0 +1,19 @@
+[project]
+name = "pluralis-telemetry"
+version = "0.1.0"
+description = "The one event sink for the node's Python processes and the closed event catalog it emits."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+    "structlog==26.1.0",
+]
+
+[build-system]
+requires = ["uv_build==0.12.3"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pluralis.telemetry"
+
+[tool.deptry]
+known_first_party = ["pluralis"]

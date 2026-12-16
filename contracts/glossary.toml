@@ -1,0 +1,357 @@
+# The glossary of wire field names: every field name a contract puts on the wire, with its definition and, where it
+# has one, its unit. The contracts lane (GLOSSARY-1) fails when a contract carries a field name defined nowhere here,
+# when a term here names no field, or when a name is not lowercase ASCII (the canonical form sorts keys as ASCII).
+# A new field lands with its term, in the same change, and uses the field's standard name from the literature.
+
+[[term]]
+name = "accepted_count"
+definition = "How many of a row's drafts the verifier accepted this round."
+unit = "drafts"
+
+[[term]]
+name = "address"
+definition = "How the previous stage reaches a stage: a TCP host and port, a TLS public key, IP literal and port, or an Iroh endpoint id and its direct addresses."
+
+[[term]]
+name = "advertised"
+definition = "The socket address a reachable box gives its neighbours, or the listed address a dial-back didn't reach."
+
+[[term]]
+name = "agentic_top_p_milli"
+definition = "The model card's top-p for agentic turns, the default when such a request sets none."
+unit = "thousandths"
+
+[[term]]
+name = "arrival_us"
+definition = "When a frame arrived at a stage, as the low 32 bits of that stage's monotonic clock."
+unit = "microseconds"
+
+[[term]]
+name = "at"
+definition = "The address in 100.64.0.0/10 that a carrier-NAT refusal matched."
+
+[[term]]
+name = "bound"
+definition = "The one socket address a probe bound, the one its stage binds."
+
+[[term]]
+name = "byte_length"
+definition = "How many bytes a tensor takes in the frame's payload."
+unit = "bytes"
+
+[[term]]
+name = "byte_offset"
+definition = "Where a tensor starts in the frame's payload."
+unit = "bytes"
+
+[[term]]
+name = "class"
+definition = "The network class a probe drew for one address family: reachable, endpoint-independent NAT, symmetric NAT, or no qualifying path."
+
+[[term]]
+name = "code_decode_frames"
+definition = "Whether a decode frame's hidden rows travel coded by the activation codec, lossy by design; false except on the compression arm's ring."
+
+[[term]]
+name = "code_prefill_frames"
+definition = "Whether a prefill frame's hidden rows travel coded by the activation codec, lossy by design; false except on the compression arm's ring."
+
+[[term]]
+name = "codec"
+definition = "How a tensor's bytes are encoded on the wire: raw, as they are in memory, or ans, nvCOMP's ANS stream of them, whose byte_length is the stream's."
+
+[[term]]
+name = "committed_count"
+definition = "How many tokens a row committed this round: the accepted drafts plus the residual or bonus token, fewer at a stop."
+unit = "tokens"
+
+[[term]]
+name = "completed_us"
+definition = "When the round's result was ready, as the low 32 bits of the coordinator's monotonic clock."
+unit = "microseconds"
+
+[[term]]
+name = "coordinator_stage"
+definition = "The index of the stage that holds the coordinator, which schedules the rounds and verifies the drafts."
+
+[[term]]
+name = "departure_us"
+definition = "When a stage sent its output frame, as the low 32 bits of that stage's monotonic clock; departure_us minus started_us is the compute and the send."
+unit = "microseconds"
+
+[[term]]
+name = "dial_back"
+definition = "The dial-back to an address a box would advertise, from a machine its socket never sent to; null when the box has no such address."
+
+[[term]]
+name = "direct_addresses"
+definition = "The socket addresses an Iroh endpoint is reached at directly, with no relay."
+
+[[term]]
+name = "draft_count"
+definition = "How many drafts a row verified this round; the row's first position is the anchor, not a draft."
+unit = "drafts"
+
+[[term]]
+name = "draft_length"
+definition = "K, the number of drafts a decode round verifies; 0 is plain decoding."
+unit = "drafts"
+
+[[term]]
+name = "draft_us"
+definition = "How long the drafter took this round, on the coordinator's clock."
+unit = "microseconds"
+
+[[term]]
+name = "drafting_rule"
+definition = "How the drafter proposes: sampled from its own distribution (the default) or its argmax, a point mass."
+
+[[term]]
+name = "dtype"
+definition = "A tensor's element type, named as safetensors names it (BF16, F16, F32, F8_E4M3, F8_E5M2, I32, I64, U8)."
+
+[[term]]
+name = "egress_interface"
+definition = "The network interface that holds the address a UDP socket connected toward responder A gets."
+
+[[term]]
+name = "endpoint_id"
+definition = "An Iroh endpoint's 32-byte public key, as 64 lowercase hex characters: a stage's, or a probe's."
+
+[[term]]
+name = "engine_build"
+definition = "The engine build every stage of the ring runs, such as a version and a commit; a stage of another build computes other hidden rows."
+
+[[term]]
+name = "family"
+definition = "The address family a probe report measured, ipv4 or ipv6; every address in the report is of it."
+
+[[term]]
+name = "fencing_token"
+definition = "The coordinator incarnation's increasing number; a stage refuses work carrying a lower token than it has seen."
+
+[[term]]
+name = "first_hops"
+definition = "The first traced hops toward responder A, entry k for TTL k + 1, null where nothing answered."
+
+[[term]]
+name = "hop"
+definition = "The traced hop, counted from 1, at which a carrier-NAT refusal matched; null when the matched address is the box's own."
+
+[[term]]
+name = "host"
+definition = "The host name or IP literal of a TCP address, or the IP literal a TLS address's stage listens on."
+
+[[term]]
+name = "interface"
+definition = "The name of the tunnel interface a VPN refusal names."
+
+[[term]]
+name = "issued_us"
+definition = "When the coordinator issued the round's plan, as the low 32 bits of its monotonic clock."
+unit = "microseconds"
+
+[[term]]
+name = "kind"
+definition = "The tag of an address (tcp, tls or iroh) or of a probe report's class, or the kind of an egress interface or of a dial-back's target."
+
+[[term]]
+name = "layer_end"
+definition = "One past the last model layer a stage holds; a stage's layers are a half-open range."
+unit = "layers"
+
+[[term]]
+name = "layer_start"
+definition = "The first model layer a stage holds."
+unit = "layers"
+
+[[term]]
+name = "listed"
+definition = "The public address and port the provider lists for a stage's port; null when it lists none."
+
+[[term]]
+name = "model_id"
+definition = "The model a ring serves, as its publisher names it."
+
+[[term]]
+name = "model_layer_count"
+definition = "How many layers the model has; the stages' ranges cover exactly these."
+unit = "layers"
+
+[[term]]
+name = "name"
+definition = "A tensor's name, unique within its frame, or a network interface's name."
+
+[[term]]
+name = "node_id"
+definition = "The node that holds a stage; a node holds at most one stage of a ring."
+
+[[term]]
+name = "observations"
+definition = "What each responder a probe asked saw, in the order it asked."
+
+[[term]]
+name = "observed"
+definition = "The source address a responder saw a probe's socket at, null when it didn't answer within the step; for a NAT class, the address neighbours reach the box at."
+
+[[term]]
+name = "offset"
+definition = "Where a chat chunk's committed tokens start among its session's committed tokens, counted from 0; a field of the coordinator endpoint's extension of OpenAI's chunk."
+unit = "tokens"
+
+[[term]]
+name = "operation"
+definition = "What the stages compute for a round's rows: prefill (a prompt chunk) or decode (the anchor and the drafts)."
+
+[[term]]
+name = "plan"
+definition = "What the coordinator asks the ring to compute in one round, carried whole in every frame of that round."
+
+[[term]]
+name = "plan_id"
+definition = "A round's number, increasing within one coordinator incarnation; with the ring epoch and the fencing token it names the round, and the coordinator ignores a result whose identity is stale."
+
+[[term]]
+name = "port"
+definition = "The TCP port of a TCP or TLS address."
+
+[[term]]
+name = "position_count"
+definition = "How many consecutive positions a row computes, from its start position."
+unit = "positions"
+
+[[term]]
+name = "prompt_token_ids"
+definition = "The token ids a chat request's prompt rendered to, in order, given on a completion or a stream's first chunk when the request asked for its token ids; a field of the coordinator endpoint's extension of OpenAI's response."
+
+[[term]]
+name = "prefill_chunk_positions"
+definition = "How many prompt positions one prefill chunk carries."
+unit = "positions"
+
+[[term]]
+name = "profile"
+definition = "The execution profile: the ring-wide values every stage reads the same way, carried in the manifest."
+
+[[term]]
+name = "public_key"
+definition = "The 32-byte Ed25519 public key a stage presents in its TLS handshake, as 64 lowercase hex characters."
+
+[[term]]
+name = "reason"
+definition = "The tag of a probe report's refusal: why a box has no qualifying path in a family."
+
+[[term]]
+name = "refusal"
+definition = "Why a probe found no qualifying path in a family."
+
+[[term]]
+name = "released_sessions"
+definition = "The sessions, each with its epoch, whose state every stage frees before it runs the plan's rows; a plan runs none of the sessions it releases."
+
+[[term]]
+name = "responder"
+definition = "The socket address of a machine that answers a probe with the source address it saw."
+
+[[term]]
+name = "return_token_ids"
+definition = "Whether a chat response carries the prompt's and the completion's token ids, a field of the coordinator endpoint's extension of OpenAI's request (the request's `pluralis` object), named as vLLM names the same request."
+
+[[term]]
+name = "ring_epoch"
+definition = "The ring's membership version, increasing; every membership change is a new epoch, and work from an older epoch is refused."
+
+[[term]]
+name = "ring_id"
+definition = "The ring a manifest describes."
+
+[[term]]
+name = "rows"
+definition = "One entry per session in a plan or a round record; a session appears in at most one row."
+
+[[term]]
+name = "sampling"
+definition = "The model card's sampling defaults, applied when a request sets none."
+
+[[term]]
+name = "session_epoch"
+definition = "A session's placement version, increasing; it changes when the session moves, and a stale one is fenced."
+
+[[term]]
+name = "session_id"
+definition = "A session, named by the coordinator."
+
+[[term]]
+name = "shape"
+definition = "A tensor's dimensions, outermost first."
+
+[[term]]
+name = "source"
+definition = "The source address a dial-back arrived from at the box; null when none arrived within the step."
+
+[[term]]
+name = "spare_for"
+definition = "The responder a spare was asked in place of, an earlier responder asked at once that didn't answer; null for a responder asked at once."
+
+[[term]]
+name = "stage_stamps"
+definition = "One arrival, start and departure stamp per stage a frame has passed, in ring order from the head."
+
+[[term]]
+name = "stages"
+definition = "The ring's stages in order, head first."
+
+[[term]]
+name = "start_position"
+definition = "The first position a row computes; a stage overwrites its state from here, so a rejected draft is written again."
+unit = "positions"
+
+[[term]]
+name = "started_us"
+definition = "When a stage's worker began a frame's compute, as the low 32 bits of that stage's monotonic clock; started_us minus arrival_us is the frame's wait in the run queue."
+unit = "microseconds"
+
+[[term]]
+name = "tap_count"
+definition = "How many of a row's last positions a frame carries drafter taps for: the positions a draft reads, which the tail commits to its drafter; it advances the row's other positions."
+unit = "positions"
+
+[[term]]
+name = "target"
+definition = "The socket address a dial-back dialled."
+
+[[term]]
+name = "temperature_milli"
+definition = "A sampling temperature: in a profile, the model card's, the default of a request that names none, and 0, greedy decoding, only in a greedy test ring's, which sets test_ring_greedy; in an admitted session, the temperature it decodes at, 0 for greedy decoding on any ring."
+unit = "thousandths"
+
+[[term]]
+name = "tensors"
+definition = "The descriptors of the frame's payload, packed in this order from offset 0."
+
+[[term]]
+name = "test_ring_greedy"
+definition = "Whether the ring is a greedy test ring, for the identity check of speculative against plain decoding: true only with a temperature_milli of 0, which a request that names no temperature then decodes at, and accepted only by a stage started with --test-ring; false on every other ring."
+
+[[term]]
+name = "token_count"
+definition = "How many committed tokens a chat chunk carries, one round's commit; a field of the coordinator endpoint's extension of OpenAI's chunk."
+unit = "tokens"
+
+[[term]]
+name = "token_ids"
+definition = "The token ids a record carries, in order: in a plan's row, the token at each position the row computes, which DeepSeek V4 routes experts by in its first n_hash_layers layers alone, so only a stage holding one of them reads the ids, though the plan carries them to every stage so that any partition works; in the coordinator endpoint's chat response, the tokens a delivery or a whole completion committed, the stop token included."
+
+[[term]]
+name = "top_p_milli"
+definition = "The model card's top-p, the default when a request sets none."
+unit = "thousandths"
+
+[[term]]
+name = "verify_us"
+definition = "How long the verifier took this round, on the coordinator's clock."
+unit = "microseconds"
+
+[[term]]
+name = "version"
+definition = "The version of a manifest, a round record or a probe report; a decoder refuses one it does not read."

@@ -1,0 +1,167 @@
+{
+  "$defs": {
+    "ChatCompletion": {
+      "description": "A whole chat completion.",
+      "properties": {
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/Choice"
+          },
+          "type": "array"
+        },
+        "created": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "object": {
+          "enum": [
+            "chat.completion"
+          ]
+        },
+        "pluralis": {
+          "$ref": "#/$defs/CompletionExtension"
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage"
+        }
+      },
+      "required": [
+        "id",
+        "object",
+        "created",
+        "model",
+        "choices",
+        "usage",
+        "pluralis"
+      ],
+      "title": "ChatCompletion",
+      "type": "object"
+    },
+    "Choice": {
+      "description": "A whole completion's one choice.",
+      "properties": {
+        "finish_reason": {
+          "enum": [
+            "length",
+            "stop"
+          ]
+        },
+        "index": {
+          "type": "integer"
+        },
+        "logprobs": {
+          "type": "null"
+        },
+        "message": {
+          "$ref": "#/$defs/ResponseMessage"
+        }
+      },
+      "required": [
+        "index",
+        "message",
+        "finish_reason",
+        "logprobs"
+      ],
+      "title": "Choice",
+      "type": "object"
+    },
+    "CompletionExtension": {
+      "description": "A whole completion's extension: its session, and its token ids when the request asked for them.",
+      "properties": {
+        "prompt_token_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "token_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "session_id"
+      ],
+      "title": "CompletionExtension",
+      "type": "object"
+    },
+    "ResponseMessage": {
+      "description": "A whole completion's assistant message: the answer, and the reasoning before it when there was any.",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "reasoning_content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "role": {
+          "enum": [
+            "assistant"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "ResponseMessage",
+      "type": "object"
+    },
+    "Usage": {
+      "description": "The prompt's tokens and the committed tokens, the stop token included, as the rate counts them.",
+      "properties": {
+        "completion_tokens": {
+          "type": "integer"
+        },
+        "prompt_tokens": {
+          "type": "integer"
+        },
+        "total_tokens": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt_tokens",
+        "completion_tokens",
+        "total_tokens"
+      ],
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ChatCompletion"
+}

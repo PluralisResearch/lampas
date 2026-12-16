@@ -1,0 +1,7 @@
+# Allowed swallowed-error sites per crate (tools/lint/catches.py over tools/lint/catches.yml). Every allowed site sits
+# in a boundary module or after a `// boundary: <name>` comment; a crate missing here has a budget of zero. Raising a
+# budget is reviewed like any other gate change.
+
+[crate]
+pluralis-frame = 0
+pluralis-transport = 0

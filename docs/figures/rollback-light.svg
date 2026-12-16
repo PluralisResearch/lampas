@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 222" width="832" height="222" role="img" aria-label="Two rounds of one request at K = 5. Round r computes the committed token x_n and drafts d1 to d5. The verifier keeps d1 and d2, rejects d3 and samples t in its place. Round r + 1 starts at n + 3 and writes t and its new drafts over the slots of d3 to d5.">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14px; fill: #445665 }
+.k { font-size: 11.5px; font-weight: 600; letter-spacing: .07em; fill: #5F6E79 }
+.i { fill: #122A40 }
+.b { font-weight: 600; fill: #122A40 }
+.n { font-size: 13px; fill: #5F6E79 }
+.m { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; fill: #5F6E79 }
+.c { text-anchor: middle }
+.e { text-anchor: end }
+.kb { fill: #3F688F }
+.kg { fill: #7A5A0E }
+.card { fill: #FCFAF6; stroke: #D3C8B2 }
+.halo { fill: none; stroke: #C5D8E8; stroke-width: 8; stroke-linecap: round }
+.hop { fill: none; stroke: #3F688F; stroke-width: 1.8 }
+.back { fill: none; stroke: #3F688F; stroke-width: 1.5; stroke-dasharray: 3 3.5 }
+.lead { fill: none; stroke: #B5AA96 }
+.on { fill: #F8F0DC; stroke: #96700F; stroke-width: 1.2 }
+.new { fill: #EFF4F9; stroke: #6C8FB0; stroke-width: 1.2 }
+.gone { fill: none; stroke: #87929C; stroke-width: 1.2; stroke-dasharray: 4 3 }
+.drop { fill: none; stroke: #87929C; stroke-width: 1.2; stroke-dasharray: 1 4; stroke-linecap: round }
+.halfrtt { fill: #6C8FB0 }
+.comp { fill: #17497A }
+.oncomp { fill: #FFFFFF }
+.span { fill: #C5D8E8 }
+.tick { fill: #D3DFEA }
+.paper { fill: #FFFFFF }
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8L10 5L0 9.2L2.4 5z" fill="#3F688F"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8L10 5L0 9.2L2.4 5z" fill="#5F6E79"/></marker>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#EFF4F9"/><path d="M1 0V4" stroke="#6C8FB0" stroke-width="1.4"/></pattern>
+</defs>
+<rect width="832" height="222" class="paper"/>
+<text x="155" y="64" class="n c">… n − 1</text>
+<text x="226" y="64" class="n c">n</text>
+<text x="297" y="64" class="n c">n + 1</text>
+<text x="368" y="64" class="n c">n + 2</text>
+<text x="439" y="64" class="n c">n + 3</text>
+<text x="510" y="64" class="n c">n + 4</text>
+<text x="581" y="64" class="n c">n + 5</text>
+<text x="652" y="64" class="n c">n + 6</text>
+<text x="723" y="64" class="n c">n + 7</text>
+<text x="794" y="64" class="n c">n + 8</text>
+<path d="M122 42V36H188V42" class="lead"/>
+<text x="155" y="26" class="n c">attention window</text>
+<path d="M193 42V36H614V42" class="lead"/>
+<text x="403.5" y="26" class="n c">K + 1 spare slots</text>
+<rect x="122" y="76" width="66" height="40" rx="5" class="on"/>
+<text x="155" y="101" class="i c">…</text>
+<rect x="193" y="76" width="66" height="40" rx="5" class="on"/>
+<text x="226" y="101" class="i c">x<tspan dy="4" font-size="10.5">n</tspan></text>
+<rect x="264" y="76" width="66" height="40" rx="5" class="on"/>
+<text x="291" y="101" class="i c">d<tspan dy="4" font-size="10.5">1</tspan></text>
+<text x="316" y="101" class="kg c">✓</text>
+<rect x="335" y="76" width="66" height="40" rx="5" class="on"/>
+<text x="362" y="101" class="i c">d<tspan dy="4" font-size="10.5">2</tspan></text>
+<text x="387" y="101" class="kg c">✓</text>
+<rect x="406" y="76" width="66" height="40" rx="5" class="gone"/>
+<text x="433" y="101" class="c">d<tspan dy="4" font-size="10.5">3</tspan></text>
+<text x="458" y="101" class="c">✕</text>
+<rect x="477" y="76" width="66" height="40" rx="5" class="gone"/>
+<text x="510" y="101" class="c">d<tspan dy="4" font-size="10.5">4</tspan></text>
+<rect x="548" y="76" width="66" height="40" rx="5" class="gone"/>
+<text x="581" y="101" class="c">d<tspan dy="4" font-size="10.5">5</tspan></text>
+<rect x="406" y="170" width="66" height="40" rx="5" class="on"/>
+<text x="439" y="195" class="i c">t</text>
+<rect x="477" y="170" width="66" height="40" rx="5" class="new"/>
+<text x="510" y="195" class="i c">d′<tspan dy="4" font-size="10.5">1</tspan></text>
+<rect x="548" y="170" width="66" height="40" rx="5" class="new"/>
+<text x="581" y="195" class="i c">d′<tspan dy="4" font-size="10.5">2</tspan></text>
+<rect x="619" y="170" width="66" height="40" rx="5" class="new"/>
+<text x="652" y="195" class="i c">d′<tspan dy="4" font-size="10.5">3</tspan></text>
+<rect x="690" y="170" width="66" height="40" rx="5" class="new"/>
+<text x="723" y="195" class="i c">d′<tspan dy="4" font-size="10.5">4</tspan></text>
+<rect x="761" y="170" width="66" height="40" rx="5" class="new"/>
+<text x="794" y="195" class="i c">d′<tspan dy="4" font-size="10.5">5</tspan></text>
+<path d="M439 164V125" class="lead" marker-end="url(#g)"/>
+<path d="M510 164V125" class="lead" marker-end="url(#g)"/>
+<path d="M581 164V125" class="lead" marker-end="url(#g)"/>
+<text x="0" y="101" class="b">round r</text>
+<text x="0" y="195" class="b">round r + 1</text>
+<text x="623" y="93">two drafts kept, and t</text>
+<text x="623" y="111">sampled to replace d<tspan dy="4" font-size="10.5">3</tspan></text>
+<text x="623" y="148">same slots, written over</text>
+<path d="M394 190H402" class="hop" marker-end="url(#a)"/>
+<text x="386" y="195" class="kb e">starts at n + 3</text>
+</svg>

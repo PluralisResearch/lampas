@@ -1,0 +1,25 @@
+# Environments and build output
+# the bridge's extension module, which maturin builds beside its Python sources
+node/transport/src/pluralis/transport/*.so
+node/transport/src/pluralis/transport/*.pyd
+.venv/
+target/
+out/
+dist/
+*.egg-info/
+
+# Caches the gates write
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.import_linter_cache/
+.coverage
+.coverage.*
+coverage.xml
+
+# Local files that never leave the machine
+.env
+.env.*
+*.local.md
+.DS_Store

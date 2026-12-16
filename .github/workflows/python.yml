@@ -1,0 +1,220 @@
+# The Python gates, each through the lane runner so CI and a local run share commands and results, and the gates that
+# share a setup in one job.
+# A reusable workflow that only ci.yml runs, on every pull request and merge group (tools/runner/gate.py); nightly.yml
+# leaves it out. ci.yml holds the concurrency group: a called workflow's github.workflow is its caller's, so a group
+# here would be the caller's own and deadlock it.
+name: python
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  # The static gates in one job, one lane run: ruff's format and lint checks, the import contracts, deptry over each
+  # workspace member, and pyright, its strict zone blocking and its full run report-only. The lane runner runs every
+  # step it is given whatever an earlier one did. pyright resolves the transport's package through the bridge's
+  # editable install, so the sync builds it. The Rust cache's key, `bridge`, is shared with checks.yml's hard-checks
+  # job, whose sync builds the same bridge: the push to main runs that job and keeps the key current on main, where
+  # this workflow never runs, so a pull request starts from main's build.
+  static:
+    name: static (ruff, import contracts, deptry and pyright)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml, since uv sync builds the transport bridge
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: node/transport
+          shared-key: bridge
+          cache-workspace-crates: true
+      - run: uv sync --frozen
+      - run: tools/check lint --only ruff --only imports --only deptry --only typecheck --only typecheck-full
+
+  # The lanes that test product code, each with --coverage, as the five jobs of one matrix: the unit, contracts and
+  # network lanes in the entry marked `unit`, and the ring lane in four parts (tools/check ring --shard K/4), one in
+  # each entry marked `ring`. The unit entry then runs the fuzz lane, the frame decoder's saved corpus and its
+  # mutations in Python and in Rust, without coverage and whatever the lanes before it did; its Rust replay reuses the
+  # network lane's build, which takes the same cargo flags. On GitHub's 2-CPU runner the ring lane's tests sum to 1,670
+  # to 2,560 s, by host, so four parts keep each job under 10 minutes. Each job uploads its lane results, JUnit files
+  # and coverage data. The coverage job merges the ring lane's parts into one result, adds every job's coverage data up
+  # into the one report diff-cover reads, and fails the run when either check fails. The network lane runs here and
+  # nowhere else. The jobs restore the static job's Rust cache, which checks.yml's hard-checks job keeps current on
+  # main, and save none: a cache of their own would sit under each pull request's or merge group's ref, where no other
+  # ref's run reads it. The cache's key hashes every CARGO variable its step sees, so warnings are denied only from the
+  # step after it, which keeps the key the static job's; the unit entry still builds the network lane's Rust tests
+  # itself.
+  test:
+    name: test (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: unit, name: "unit, contracts, network and fuzz lanes", unit: true }
+          - { id: ring-1, name: "ring lane, part 1 of 4", ring: "1/4" }
+          - { id: ring-2, name: "ring lane, part 2 of 4", ring: "2/4" }
+          - { id: ring-3, name: "ring lane, part 3 of 4", ring: "3/4" }
+          - { id: ring-4, name: "ring lane, part 4 of 4", ring: "4/4" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml, since uv sync builds the transport bridge
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: node/transport
+          shared-key: bridge
+          cache-workspace-crates: true
+          save-if: false
+      - name: warnings fail every Rust build from here on
+        run: echo "CARGO_BUILD_WARNINGS=deny" >> "$GITHUB_ENV"
+      - name: cargo-nextest, for the network lane's Rust suite and the fuzz lane's Rust replay
+        if: matrix.unit
+        uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+        with:
+          tool: cargo-nextest@0.9.148
+      - run: uv sync --frozen
+      - name: the unit lane, which starts the coverage data
+        if: matrix.unit
+        run: tools/check unit --coverage
+      - name: the contracts lane, which adds to the coverage data
+        if: matrix.unit
+        run: tools/check contracts --coverage
+      - name: the network lane, which adds to the coverage data
+        if: matrix.unit
+        run: tools/check network --coverage
+      - name: the fuzz lane, which runs whatever the lanes before it did
+        if: "!cancelled() && matrix.unit"
+        run: tools/check fuzz
+      - name: the ring lane's part, which starts the coverage data
+        if: matrix.ring
+        env:
+          PART: ${{ matrix.ring }}
+        run: tools/check ring --coverage --shard "$PART"
+      - name: the coverage data, under the name the coverage job adds up
+        if: always()
+        run: mkdir -p out && if [ -f .coverage ]; then mv .coverage out/coverage.data; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: test-${{ matrix.id }}
+          path: |
+            out/*.json
+            out/*.xml
+            out/coverage.data
+          if-no-files-found: warn
+
+  # The clis lane: each argument list the rental tools build for gcloud, the AWS CLI, vast's CLI, ssh and scp, handed to
+  # the real CLI's parser with no credential of the operator's and nothing answering where it connects but a local
+  # compute endpoint that refuses every gcloud request (CLI-1), and each stand-in held to the refusals CLI-2 names.
+  # gcloud, the AWS CLI and OpenSSH come with GitHub's runner image; vast's CLI is installed at its pinned version,
+  # every package of its closure checked against its SHA-256, into an environment of its own, and only its program goes
+  # on PATH. The lane records each CLI's version in its results. The job holds no secret, so no call can reach an
+  # account. It restores the static job's Rust cache, which that job saves.
+  clis:
+    name: clis (each argument list the rental tools build, on the real CLIs' parsers)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml, since uv sync builds the transport bridge
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: node/transport
+          shared-key: bridge
+          cache-workspace-crates: true
+          save-if: false
+      - run: uv sync --frozen
+      - name: the vast CLI at its pinned version, every package of its closure checked against its SHA-256
+        env:
+          UV_NO_CONFIG: "1"
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/vast"
+          uv pip install --python "$RUNNER_TEMP/vast/bin/python" --require-hashes -r tools/nightly/vast-requirements.txt
+          mkdir -p "$RUNNER_TEMP/clis"
+          ln -s "$RUNNER_TEMP/vast/bin/vastai" "$RUNNER_TEMP/clis/vastai"
+          echo "$RUNNER_TEMP/clis" >> "$GITHUB_PATH"
+      - run: tools/check clis
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lane-results-clis
+          path: |
+            out/clis.json
+            out/clis.xml
+          if-no-files-found: warn
+
+  # It runs whenever the test jobs ran, whatever their outcome, so a skipped job never stands for a passed check: a
+  # called workflow whose job was skipped still succeeds. Merging and reporting import no transport code, so the job
+  # syncs the environment without the bridge and builds no Rust.
+  coverage:
+    name: coverage (the ring lane's parts merged, the coverage data added up, diff-cover at 80% of changed lines)
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - run: uv sync --frozen --no-install-package pluralis-transport
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: test-*
+          path: parts
+      - name: the ring lane's result, merged from its parts
+        run: tools/check ring --merge parts/test-ring-*
+      - name: every job's coverage data added up, in the report diff-cover reads
+        run: |
+          uv run --no-sync coverage combine --keep parts/*/coverage.data
+          uv run --no-sync coverage xml
+          uv run --no-sync coverage report --format=total
+      - name: diff coverage, 80% of the changed lines
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: uv run --no-sync diff-cover out/coverage.xml --compare-branch="origin/${BASE_REF}" --fail-under=80
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lane-results-python
+          path: |
+            out/*.json
+            out/coverage.xml
+          if-no-files-found: warn

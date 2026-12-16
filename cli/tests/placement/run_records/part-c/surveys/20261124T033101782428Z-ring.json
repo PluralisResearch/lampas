@@ -1,0 +1,1225 @@
+{
+ "inputs": {
+  "seed.json": "90b6a360db01090127885ec658116c0d4c8514bd9f773e0f9f11f32bcb89940e",
+  "check.json": "1d57b1da7a8f6bfd48e16f369303abb62d6c6c1e9bac25c52f815dda5303f41b",
+  "probe.json": "725406edf4a64f357ee57f398678dd5e1e17b1c4a6130e32e61d2142114a232d",
+  "burst.json": "27c5a6df8accbaaa7a79d41c82d1d85b12cf1ec5de9772fbfc7141e2c7fcfcd0",
+  "traces/20261124T030150528315Z.json": "7d38a0a56b00e46250376f228d8525351a38f4bb89b3f2c361f245249bede022",
+  "choice.json": "84d612796a86e95a868575feb9478fed71de10fdbdd12719c6cf3ebdfe0b9beb"
+ },
+ "problems": [],
+ "utc": "2026-11-24T03:31:01.782428+00:00",
+ "order": [
+  "c1",
+  "c10",
+  "c8",
+  "c7",
+  "c6",
+  "c9",
+  "c5",
+  "c3"
+ ],
+ "iperf_s": 10.0,
+ "omit_s": 2.0,
+ "frame_bytes": 197619,
+ "datagram_bytes": 1200,
+ "datagrams": 171,
+ "rounds": 600,
+ "period_s": 0.139,
+ "prepared": {
+  "c1": null,
+  "c10": null,
+  "c8": null,
+  "c7": null,
+  "c6": null,
+  "c9": null,
+  "c5": null,
+  "c3": null
+ },
+ "hops": [
+  {
+   "src": "c1",
+   "dst": "c10",
+   "target": "192.0.2.10",
+   "round": 1,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 26.2,
+      "received_mbit_s": 26.3,
+      "retransmits": 20
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 138.9,
+      "received_mbit_s": 138.7,
+      "retransmits": 59
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.156,
+      "span_ms_max": 6.489,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 21,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 16777216,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 21.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 84.133,
+      "span_ms_max": 84.341,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102590,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 3,
+      "strays": 0,
+      "rcvbuf_bytes": 16777216,
+      "rcvbuf_errors": 0
+     },
+     "lost": 10
+    }
+   ]
+  },
+  {
+   "src": "c10",
+   "dst": "c8",
+   "target": "192.0.2.8",
+   "round": 1,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 1103.6,
+      "received_mbit_s": 1102.4,
+      "retransmits": 383
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 3477.3,
+      "received_mbit_s": 3477.7,
+      "retransmits": 855
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.088,
+      "span_ms_max": 6.108,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 881.9,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 0.27,
+      "span_ms_max": 0.33,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    }
+   ]
+  },
+  {
+   "src": "c8",
+   "dst": "c7",
+   "target": "192.0.2.7",
+   "round": 1,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 1499.4,
+      "received_mbit_s": 1498.8,
+      "retransmits": 288
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 1933.8,
+      "received_mbit_s": 1933.4,
+      "retransmits": 3446
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.09,
+      "span_ms_max": 6.122,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88267,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14333
+    },
+    {
+     "mbit_s": 1000.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 1.238,
+      "span_ms_max": 1.386,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88263,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 449,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14337
+    }
+   ]
+  },
+  {
+   "src": "c7",
+   "dst": "c6",
+   "target": "192.0.2.6",
+   "round": 1,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 698.5,
+      "received_mbit_s": 698.0,
+      "retransmits": 0
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 701.2,
+      "received_mbit_s": 701.1,
+      "retransmits": 562
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.171,
+      "span_ms_max": 6.4,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88267,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14333
+    },
+    {
+     "mbit_s": 558.4,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 3.494,
+      "span_ms_max": 3.981,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88264,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14336
+    }
+   ]
+  },
+  {
+   "src": "c6",
+   "dst": "c9",
+   "target": "192.0.2.9",
+   "round": 1,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 701.7,
+      "received_mbit_s": 701.9,
+      "retransmits": 36
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 718.0,
+      "received_mbit_s": 716.6,
+      "retransmits": 68
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.107,
+      "span_ms_max": 6.165,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 16777216,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 561.5,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 2.429,
+      "span_ms_max": 2.651,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 16777216,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    }
+   ]
+  },
+  {
+   "src": "c9",
+   "dst": "c5",
+   "target": "192.0.2.5",
+   "round": 1,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 756.8,
+      "received_mbit_s": 757.6,
+      "retransmits": 84
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 1519.6,
+      "received_mbit_s": 1519.4,
+      "retransmits": 738
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.083,
+      "span_ms_max": 6.085,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 606.1,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 2.15,
+      "span_ms_max": 2.162,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 92898,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 156,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 9628
+     },
+     "lost": 9702
+    }
+   ]
+  },
+  {
+   "src": "c5",
+   "dst": "c3",
+   "target": "192.0.2.3",
+   "round": 1,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 1356.5,
+      "received_mbit_s": 1356.4,
+      "retransmits": 0
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 1690.4,
+      "received_mbit_s": 1688.6,
+      "retransmits": 82
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.184,
+      "span_ms_max": 6.322,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 1000.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 3.589,
+      "span_ms_max": 4.434,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    }
+   ]
+  },
+  {
+   "src": "c3",
+   "dst": "c1",
+   "target": "192.0.2.1",
+   "round": 1,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 559.2,
+      "received_mbit_s": 559.8,
+      "retransmits": 21
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 489.3,
+      "received_mbit_s": 489.6,
+      "retransmits": 168
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.093,
+      "span_ms_max": 6.132,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88267,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14333
+    },
+    {
+     "mbit_s": 447.8,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 2.457,
+      "span_ms_max": 2.562,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88261,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14339
+    }
+   ]
+  },
+  {
+   "src": "c1",
+   "dst": "c3",
+   "target": "192.0.2.3",
+   "round": 2,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 351.6,
+      "received_mbit_s": 352.1,
+      "retransmits": 25
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 193.1,
+      "received_mbit_s": 192.3,
+      "retransmits": 14
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.155,
+      "span_ms_max": 6.37,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 281.7,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 4.64,
+      "span_ms_max": 5.051,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    }
+   ]
+  },
+  {
+   "src": "c10",
+   "dst": "c1",
+   "target": "192.0.2.1",
+   "round": 2,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 544.3,
+      "received_mbit_s": 544.5,
+      "retransmits": 0
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 747.4,
+      "received_mbit_s": 749.1,
+      "retransmits": 236
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.101,
+      "span_ms_max": 6.114,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102452,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 3,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 148
+    },
+    {
+     "mbit_s": 435.6,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 2.321,
+      "span_ms_max": 2.38,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102595,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 1,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 5
+    }
+   ]
+  },
+  {
+   "src": "c8",
+   "dst": "c10",
+   "target": "192.0.2.10",
+   "round": 2,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 551.1,
+      "received_mbit_s": 551.9,
+      "retransmits": 38
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 1969.4,
+      "received_mbit_s": 1969.8,
+      "retransmits": 140
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.089,
+      "span_ms_max": 7.959,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88267,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 16777216,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14333
+    },
+    {
+     "mbit_s": 441.5,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 2.575,
+      "span_ms_max": 2.678,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88264,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 16777216,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14336
+    }
+   ]
+  },
+  {
+   "src": "c7",
+   "dst": "c8",
+   "target": "192.0.2.8",
+   "round": 2,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 965.8,
+      "received_mbit_s": 965.4,
+      "retransmits": 1296
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 960.3,
+      "received_mbit_s": 959.3,
+      "retransmits": 4496
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.167,
+      "span_ms_max": 6.227,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88267,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14333
+    },
+    {
+     "mbit_s": 772.3,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 3.506,
+      "span_ms_max": 4.026,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88264,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 0
+     },
+     "lost": 14336
+    }
+   ]
+  },
+  {
+   "src": "c6",
+   "dst": "c7",
+   "target": "192.0.2.7",
+   "round": 2,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 703.1,
+      "received_mbit_s": 702.7,
+      "retransmits": 4
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 693.0,
+      "received_mbit_s": 691.4,
+      "retransmits": 51
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.118,
+      "span_ms_max": 6.156,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 562.2,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 2.431,
+      "span_ms_max": 2.524,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    }
+   ]
+  },
+  {
+   "src": "c9",
+   "dst": "c6",
+   "target": "192.0.2.6",
+   "round": 2,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 489.8,
+      "received_mbit_s": 489.9,
+      "retransmits": 296
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 695.7,
+      "received_mbit_s": 694.4,
+      "retransmits": 74
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.085,
+      "span_ms_max": 6.087,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 391.9,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 4.089,
+      "span_ms_max": 4.1,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 8388608,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    }
+   ]
+  },
+  {
+   "src": "c5",
+   "dst": "c9",
+   "target": "192.0.2.9",
+   "round": 2,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 1823.6,
+      "received_mbit_s": 1823.6,
+      "retransmits": 16
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 4618.2,
+      "received_mbit_s": 4617.9,
+      "retransmits": 636
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.193,
+      "span_ms_max": 6.335,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 16777216,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    },
+    {
+     "mbit_s": 1000.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 3.69,
+      "span_ms_max": 4.361,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 102600,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 0,
+      "strays": 0,
+      "rcvbuf_bytes": 16777216,
+      "rcvbuf_errors": 0
+     },
+     "lost": 0
+    }
+   ]
+  },
+  {
+   "src": "c3",
+   "dst": "c5",
+   "target": "192.0.2.5",
+   "round": 2,
+   "iperf": [
+    {
+     "streams": 1,
+     "refused": null,
+     "bulk": {
+      "streams": 1,
+      "sent_mbit_s": 859.8,
+      "received_mbit_s": 860.3,
+      "retransmits": 318
+     }
+    },
+    {
+     "streams": 4,
+     "refused": null,
+     "bulk": {
+      "streams": 4,
+      "sent_mbit_s": 939.5,
+      "received_mbit_s": 937.9,
+      "retransmits": 101
+     }
+    }
+   ],
+   "datagrams": [
+    {
+     "mbit_s": 266.0,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 6.094,
+      "span_ms_max": 6.162,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 88219,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 448,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 48
+     },
+     "lost": 14381
+    },
+    {
+     "mbit_s": 688.2,
+     "refused": null,
+     "sender": {
+      "sent": 102600,
+      "late_rounds": 0,
+      "span_ms_p50": 2.157,
+      "span_ms_max": 2.318,
+      "sndbuf_errors": 0
+     },
+     "receiver": {
+      "expected": 102600,
+      "received": 78105,
+      "duplicates": 0,
+      "reordered": 0,
+      "lossy_rounds": 565,
+      "strays": 0,
+      "rcvbuf_bytes": 425984,
+      "rcvbuf_errors": 10135
+     },
+     "lost": 24495
+    }
+   ]
+  }
+ ]
+}

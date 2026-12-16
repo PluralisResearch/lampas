@@ -1,0 +1,123 @@
+; Coverage runs in CI only (the test jobs' lanes, added up by the coverage job). The pull-request gate is diff-cover at
+; 80% of changed lines; the global figure is report-only. The test kit (`pluralis.testing`) is measured too, since it
+; rents boxes, lands pull requests and judges kernels, so an untested change there is as costly as one in the node.
+[run]
+; sys.monitoring (PEP 669) stops reporting a line once it has run, where the C tracer traces every call, torch's and
+; the reference models' among them. On GitHub's 2-CPU runner the switch cut coverage's overhead on the unit lane from
+; 87% to 30% of the lane's time without coverage, and on the ring lane's quick tests from 43% to none. Python 3.12's
+; sys.monitoring cannot measure branches, so coverage measures lines, which is all diff-cover reads (it judges a line
+; by its hits unless given --branch-coverage).
+core = sysmon
+relative_files = True
+source_pkgs =
+    pluralis.cli
+    pluralis.contracts
+    pluralis.engine
+    pluralis.telemetry
+    pluralis.transport
+    pluralis.testing
+; The ring lane runs its stages as processes of their own, so coverage measures every Python process a measured
+; process starts and combines their data with the lane's.
+patch = subprocess
+; A lane whose tests import no measured package collects no data, which is a fact about the lane, not a defect;
+; untested changed lines are what diff-cover fails on.
+disable_warnings = no-data-collected
+; Code that runs only on a CUDA device stays out of the measured set, since CI has no GPU: the CUDA backend, its frame
+; copies and its graph capture, the sampler's CUDA graphs, the wrappers of DeepSeek's kernels, the state writes' row
+; scatter, the wrappers of vLLM's and SGLang's hyper-connection kernels, the wrappers of the Qwen kernels (the vendored
+; gated delta rule kernels and the row-invariant GEMM), MiMo's attention kernels, MiMo's norm and router kernels and
+; their launches (`triton_norm_route.py`), the activation codec's graphs and nvCOMP coder (`activation_cuda.py`),
+; SGLang's activation quantiser's launcher and binding (`group_quant.py`), SGLang's expert gate's launcher, binding and
+; router call (`expert_gate.py`), the launchers and binding of vLLM's attention norms, rotation and ring insert
+; (`norm_rope_insert.py`), SGLang's `wo_a` quantiser's launcher and binding (`wo_a_quant.py`), the fused routed experts'
+; launch and binding (`fused_experts.py`, whose bank layout and bind refusals the unit lane still runs), MegaMoE's
+; workspace, staging and launch (`megamoe.py`, whose bank views and bind refusals the unit lane still runs), DeepGEMM's
+; import (`deep_gemm_library.py`), DeepGEMM's dense fp8 GEMM's call, scale layout and binding (`deep_gemm_fp8.py`), the
+; fp8 attention state's FlashInfer attention and row writer (`fp8_ds_mla.py`, `fp8_ds_mla_kernel.py`), V4's fused
+; compressor's Triton kernels and their row arithmetic (`compressor_kernel.py`, `row_math.py`) and V4's branches into
+; them (`if state.fp8:` under [report], which `state.holds_fp8_state` takes only on a CUDA device), each operator's CUDA
+; arms (`case "cuda":` and a guarded `case "cuda" if` under [report]) and the function it calls there when it has one
+; (`def _<operator>_on_device(` under [report]), and the Qwen plugin's decode row layer by layer (`def decode_row(` and
+; `def _decode_row(` under [report]). The gpu lane runs that code on a rented box, and a pull request that touches it
+; attaches the run's result.
+;
+; The test kit's files that only the gpu lane's tests or the profiler on a rented box run stay out for the same reason:
+; the 64-bit formulas and the kernel cases the kernel tests read (`formulas64.py`, `kernel_cases.py`), the stage
+; schedules the checkpoint tests verify against (`stage_schedules.py`), V4's stage kernel references, which only the
+; gpu lane's checkpoint step runs (`reference/deepseek_v4_stage_kernels.py`), Qwen's rows and host on a device
+; (`qwen_rows.py`, `qwen_host.py`), the fp8 attention state's cases (`fp8_state.py`), and the profiler's workloads
+; (`profiling/workload.py`, `profiling/chunk_cost.py`, `profiling/moe_levers.py`). Each read 0% in the CPU lanes'
+; coverage at the change that measured the test kit; a test-kit file the CPU lanes reach stays measured.
+;
+; The namespace kit (`netns.py`) stays out as well: it builds network namespaces as root, so only rust.yml's netns job
+; runs it, on GitHub's runner and outside the data the test jobs add up. The route tool it drives stays measured, since
+; the unit lane runs the tool's way out on the runner's loopback.
+;
+; The copies of the engine tree that ring tests write under pytest's temporary folder, to run a stage from another
+; tree, stay out too: they are no file of the repository, and the coverage job, on another runner, has no copy to
+; report. So does the vendored code, the plugins' (DeepSeek's encoding and the models' chat templates and
+; configurations) and the kernels' (the upstream kernels the CUDA path runs, DeepSeek's among them). VENDOR-1 pins each
+; file's digest, and RENDER-1 checks each plugin's rendering against the upstream's own. The vendored lines are the
+; upstream's, apart from the changes their PROVENANCE.md files name.
+omit =
+    */pytest-of-*/*
+    */pluralis/engine/plugins/vendor/*
+    */pluralis/engine/kernels/vendor/*
+    */pluralis/engine/backends/cuda.py
+    */pluralis/engine/backends/cuda_frames.py
+    */pluralis/engine/backends/cuda_graphs.py
+    */pluralis/engine/frames/activation_cuda.py
+    */pluralis/engine/sampling/graphs.py
+    */pluralis/engine/kernels/tilelang_v4.py
+    */pluralis/engine/kernels/hyper_connections.py
+    */pluralis/engine/kernels/triton_gated_delta.py
+    */pluralis/engine/kernels/triton_mimo_attention.py
+    */pluralis/engine/kernels/triton_norm_route.py
+    */pluralis/engine/kernels/batch_invariant.py
+    */pluralis/engine/kernels/group_quant.py
+    */pluralis/engine/kernels/expert_gate.py
+    */pluralis/engine/kernels/fused_experts.py
+    */pluralis/engine/kernels/megamoe.py
+    */pluralis/engine/kernels/norm_rope_insert.py
+    */pluralis/engine/kernels/wo_a_quant.py
+    */pluralis/engine/kernels/deep_gemm_library.py
+    */pluralis/engine/kernels/deep_gemm_fp8.py
+    */pluralis/engine/kernels/scatter_rows_kernel.py
+    */pluralis/engine/kernels/fp8_ds_mla.py
+    */pluralis/engine/kernels/fp8_ds_mla_kernel.py
+    */pluralis/engine/kernels/compressor_kernel.py
+    */pluralis/engine/kernels/row_math.py
+    */pluralis/testing/formulas64.py
+    */pluralis/testing/kernel_cases.py
+    */pluralis/testing/stage_schedules.py
+    */pluralis/testing/reference/deepseek_v4_stage_kernels.py
+    */pluralis/testing/qwen_rows.py
+    */pluralis/testing/qwen_host.py
+    */pluralis/testing/fp8_state.py
+    */pluralis/testing/profiling/workload.py
+    */pluralis/testing/profiling/chunk_cost.py
+    */pluralis/testing/profiling/moe_levers.py
+    ; why: its hops put rows on a CUDA device, so only the gpu lane's test_profile_workload.py runs them on a rented
+    ; box; the CPU lanes import its constants alone
+    */pluralis/testing/profiling/frame_hops.py
+    ; why: it runs the tiny V4's stages on a CUDA device, so only the gpu lane's test_production_path.py runs it on a
+    ; rented box; the CPU lanes import its constants alone
+    */pluralis/testing/profiling/production.py
+    */pluralis/testing/netns.py
+
+[report]
+show_missing = True
+exclude_also =
+    if TYPE_CHECKING:
+    @overload
+    case "cuda":
+    case "cuda" if
+    def _\w+_on_device\(
+    def _?decode_row\(
+    if state\.fp8:
+    ; why: each plugin's lookup of the checkpoint tensor the codec reads as its embedding table, which only the
+    ; codec's load on a CUDA device calls (`activation_cuda.load_codec`)
+    def stage_tensor\(
+
+[xml]
+output = out/coverage.xml

@@ -1,0 +1,46 @@
+[package]
+name = "pluralis-transport"
+description = "The transport port's adapters: memory, TCP, TLS over TCP and Iroh QUIC, with explicit buffer ownership and credits."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+getrandom.workspace = true
+iroh.workspace = true
+noq-proto.workspace = true
+pluralis-contracts.workspace = true
+pluralis-frame.workspace = true
+ring.workspace = true
+rustls.workspace = true
+# why: the probe command's JSON lines on stdout
+serde_json.workspace = true
+socket2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-stream.workspace = true
+
+[dev-dependencies]
+bytes.workspace = true
+proptest.workspace = true
+# why: the TLS adapter's case of a client that offers TLS 1.2 alone, which only rustls's tls12 feature can build
+rustls = { workspace = true, features = ["tls12"] }
+
+# why: IROH-9, the relay that loses multi-datagram sends, runs on Linux only, where a UDP GSO send over loopback
+# reaches a `UDP_GRO` socket whole
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dev-dependencies]
+noq-udp.workspace = true
+
+[target.'cfg(transport_loom)'.dev-dependencies]
+loom.workspace = true
+
+# The frame path's cost per frame against the round budget; a plain timing loop, run with `cargo bench`.
+[[bench]]
+name = "frame_overhead"
+harness = false
+
+[lints]
+workspace = true

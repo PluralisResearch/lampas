@@ -1,0 +1,35 @@
+{
+  "run_id": "ring-A-off-54bcfc90",
+  "label": "working check",
+  "label_reasons": [
+    "no gate record",
+    "127.0.0.1 is loopback",
+    "127.0.0.1 holds more than one stage"
+  ],
+  "settings": {
+    "draft_length": 5,
+    "temperature": null,
+    "top_p": null,
+    "max_new_tokens": 256,
+    "greedy": false,
+    "endpoint": false,
+    "workload": "/root/ring/workload.jsonl",
+    "plan": "/root/ring/plan.json",
+    "frame_digests": false,
+    "profile": false,
+    "frame_payloads": false,
+    "stop_token_ids": [
+      1
+    ]
+  },
+  "manifest": {
+    "ring_id": "ring-1",
+    "model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "stages": [
+      "head",
+      "body",
+      "tail"
+    ]
+  },
+  "requests": 12
+}

@@ -1,0 +1,425 @@
+{
+  "engine": {
+    "public_store": "https://pub-9418b4c70d364ceb9ce154a62f296ade.r2.dev",
+    "range_bytes": 67108864,
+    "digest_mismatch": "digest_mismatch",
+    "fetch_attempts": 3,
+    "backoff_base_s": 1.0,
+    "backoff_cap_s": 30.0,
+    "hidden": "hidden",
+    "taps": "taps",
+    "payloads_dir": "frame-payloads",
+    "round_records_file": "round-records.jsonl",
+    "finished": [
+      "stop_token",
+      "max_tokens"
+    ],
+    "mimo_prompt_chunk": 32
+  },
+  "gpu_environment": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "models": {
+    "deepseek-ai/DeepSeek-V4-Flash-0731": {
+      "layers": 43,
+      "vocab_size": 129280,
+      "max_positions": 262144,
+      "position_shape": [
+        4,
+        4096
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 5,
+      "graph_steps": true,
+      "prefill_chunk_tile": 1,
+      "ring_cuts": {
+        "3": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            43
+          ]
+        ]
+      },
+      "draft_length": 5,
+      "prefill_chunk": 32,
+      "sampling": {
+        "temperature_milli": 1000,
+        "top_p_milli": 1000,
+        "agentic_top_p_milli": 950
+      },
+      "store_manifest": "87c0868db5b178dbc653793e697e9f8caf24b5fd16a5df64df83bad665e781a9",
+      "tokenizer": true,
+      "stage_gb": {
+        "3": 76
+      }
+    },
+    "deepseek-ai/DeepSeek-V4-Pro-0813": {
+      "layers": 61,
+      "vocab_size": 129280,
+      "max_positions": 262144,
+      "position_shape": [
+        4,
+        7168
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 5,
+      "graph_steps": true,
+      "prefill_chunk_tile": 1,
+      "ring_cuts": {
+        "11": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            17,
+            23
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            29,
+            35
+          ],
+          [
+            35,
+            41
+          ],
+          [
+            41,
+            47
+          ],
+          [
+            47,
+            53
+          ],
+          [
+            53,
+            59
+          ],
+          [
+            59,
+            61
+          ]
+        ]
+      },
+      "draft_length": 5,
+      "prefill_chunk": 32,
+      "sampling": {
+        "temperature_milli": 1000,
+        "top_p_milli": 1000,
+        "agentic_top_p_milli": 950
+      },
+      "store_manifest": "68362a8f7caa0b59c0a72df0dcc8712b4aa2f804e287e5cbea24380e6b255b2e",
+      "tokenizer": true,
+      "stage_gb": {
+        "11": 112
+      }
+    },
+    "deepseek-v4-tiny": {
+      "layers": 8,
+      "vocab_size": 512,
+      "max_positions": 256,
+      "position_shape": [
+        4,
+        256
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 5,
+      "graph_steps": true,
+      "prefill_chunk_tile": 1,
+      "ring_cuts": {},
+      "draft_length": null,
+      "prefill_chunk": null,
+      "sampling": null,
+      "store_manifest": null,
+      "tokenizer": false,
+      "stage_gb": {}
+    },
+    "deepseek-v4-tiny-long": {
+      "layers": 8,
+      "vocab_size": 512,
+      "max_positions": 1024,
+      "position_shape": [
+        4,
+        256
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 5,
+      "graph_steps": true,
+      "prefill_chunk_tile": 1,
+      "ring_cuts": {},
+      "draft_length": null,
+      "prefill_chunk": null,
+      "sampling": null,
+      "store_manifest": null,
+      "tokenizer": false,
+      "stage_gb": {}
+    },
+    "deepseek-v4-tiny-quantised": {
+      "layers": 8,
+      "vocab_size": 512,
+      "max_positions": 256,
+      "position_shape": [
+        4,
+        256
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 5,
+      "graph_steps": true,
+      "prefill_chunk_tile": 1,
+      "ring_cuts": {},
+      "draft_length": null,
+      "prefill_chunk": null,
+      "sampling": null,
+      "store_manifest": null,
+      "tokenizer": false,
+      "stage_gb": {}
+    },
+    "deepseek-v4-tiny-vocab-8": {
+      "layers": 8,
+      "vocab_size": 8,
+      "max_positions": 256,
+      "position_shape": [
+        4,
+        256
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 5,
+      "graph_steps": true,
+      "prefill_chunk_tile": 1,
+      "ring_cuts": {},
+      "draft_length": null,
+      "prefill_chunk": null,
+      "sampling": null,
+      "store_manifest": null,
+      "tokenizer": false,
+      "stage_gb": {}
+    },
+    "mimo-v2-tiny": {
+      "layers": 8,
+      "vocab_size": 512,
+      "max_positions": 256,
+      "position_shape": [
+        256
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": [
+        256
+      ],
+      "draft_block_size": 7,
+      "graph_steps": true,
+      "prefill_chunk_tile": 1,
+      "ring_cuts": {
+        "3": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      },
+      "draft_length": null,
+      "prefill_chunk": null,
+      "sampling": null,
+      "store_manifest": null,
+      "tokenizer": false,
+      "stage_gb": {}
+    },
+    "mimo-v2.6-pro-rl": {
+      "layers": 70,
+      "vocab_size": 152576,
+      "max_positions": 262144,
+      "position_shape": [
+        6144
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": [
+        6144
+      ],
+      "draft_block_size": 7,
+      "graph_steps": true,
+      "prefill_chunk_tile": 1,
+      "ring_cuts": {
+        "8": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            17,
+            26
+          ],
+          [
+            26,
+            35
+          ],
+          [
+            35,
+            44
+          ],
+          [
+            44,
+            53
+          ],
+          [
+            53,
+            62
+          ],
+          [
+            62,
+            70
+          ]
+        ]
+      },
+      "draft_length": 7,
+      "prefill_chunk": 32,
+      "sampling": {
+        "temperature_milli": 1000,
+        "top_p_milli": 950,
+        "agentic_top_p_milli": 950
+      },
+      "store_manifest": "6acd2d2273d5816d555fca7669dc49e153f3bf7fd98d071fa3dc4f99a3298fc7",
+      "tokenizer": true,
+      "stage_gb": {
+        "8": 84
+      }
+    },
+    "qwen3.5-4b": {
+      "layers": 32,
+      "vocab_size": 248320,
+      "max_positions": 8192,
+      "position_shape": [
+        2560
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 32,
+      "graph_steps": false,
+      "prefill_chunk_tile": 64,
+      "ring_cuts": {},
+      "draft_length": null,
+      "prefill_chunk": null,
+      "sampling": null,
+      "store_manifest": "82fe3d862dcd9508e0355205386d2535cd0e3cf1afee865e8b4572fed68d9ea6",
+      "tokenizer": true,
+      "stage_gb": {}
+    },
+    "qwen3.8-27b": {
+      "layers": 64,
+      "vocab_size": 248320,
+      "max_positions": 8192,
+      "position_shape": [
+        5120
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 32,
+      "graph_steps": false,
+      "prefill_chunk_tile": 64,
+      "ring_cuts": {
+        "3": [
+          [
+            0,
+            22
+          ],
+          [
+            22,
+            46
+          ],
+          [
+            46,
+            64
+          ]
+        ]
+      },
+      "draft_length": 3,
+      "prefill_chunk": 64,
+      "sampling": {
+        "temperature_milli": 1000,
+        "top_p_milli": 950,
+        "agentic_top_p_milli": 950
+      },
+      "store_manifest": "4fd689b71e594d6dd6a3bd25ae16e2c46daa878ed35d563df5987522271b7d82",
+      "tokenizer": true,
+      "stage_gb": {
+        "3": 28
+      }
+    },
+    "qwen3.8-tiny": {
+      "layers": 8,
+      "vocab_size": 512,
+      "max_positions": 256,
+      "position_shape": [
+        256
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 32,
+      "graph_steps": false,
+      "prefill_chunk_tile": 64,
+      "ring_cuts": {},
+      "draft_length": null,
+      "prefill_chunk": null,
+      "sampling": null,
+      "store_manifest": null,
+      "tokenizer": false,
+      "stage_gb": {}
+    },
+    "qwen3.8-tiny-tied": {
+      "layers": 8,
+      "vocab_size": 512,
+      "max_positions": 256,
+      "position_shape": [
+        256
+      ],
+      "position_dtype": "BF16",
+      "tap_shape": null,
+      "draft_block_size": 32,
+      "graph_steps": false,
+      "prefill_chunk_tile": 64,
+      "ring_cuts": {},
+      "draft_length": null,
+      "prefill_chunk": null,
+      "sampling": null,
+      "store_manifest": null,
+      "tokenizer": false,
+      "stage_gb": {}
+    }
+  }
+}

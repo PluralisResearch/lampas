@@ -1,0 +1,107 @@
+# The review class: the paths whose change owes one model review before merge, named here and never decided at review
+# time. Every other pull request lands on its checks alone (AGENTS.md, Code Review Rules). The class is code that
+# rents, extends, guards, releases or destroys a box, checks a box is ours, or edits CI. By the maintainer's rule for
+# the single-party release, code that signs or verifies, holds keys or secrets, or parses external input owes no
+# review for that alone, so it has no group here. The landing script and the review runner read this file at the merge
+# base and at the head, and a path either version names owes the review, so a change can't drop itself out of the
+# class. A new module of the class joins a group here in the pull request that adds it.
+#
+# A glob is a path relative to the repository root in which `*` matches any characters within one segment, `?` one
+# character, and `**`, as a whole segment, any number of segments: none when it leads (`**/pyproject.toml` names the
+# root's), at least one when it ends (`node/**` names every file under `node/`). A group's `future` holds globs for
+# paths the repository doesn't hold yet, in the class all the same. tests/review/test_review_bar.py fails a glob in
+# `paths` that names no tracked path and a glob in `future` that names one.
+
+[strict.boxes]
+summary = "code that rents, extends, guards, releases or destroys a box, or checks a box is ours"
+paths = [
+    "cli/src/pluralis/cli/dispatch.py",
+    "tools/ring-sweep",
+    "tools/land",
+    "cli/src/pluralis/cli/provider.py",
+    "cli/src/pluralis/cli/vast.py",
+    "cli/src/pluralis/cli/aws.py",
+    "cli/src/pluralis/cli/aws_groups.py",
+    "cli/src/pluralis/cli/gcp.py",
+    "cli/src/pluralis/cli/gcp_rules.py",
+    "tools/testing/src/pluralis/testing/gcp_rental.py",
+    "cli/src/pluralis/cli/public_address.py",
+    "tools/testing/src/pluralis/testing/renters.py",
+    "cli/src/pluralis/cli/rental.py",
+    "tools/testing/src/pluralis/testing/renting.py",
+    # why: the most creates one vast rental sends, split out of renting.py for the CLI's seed (`placement.fleet`)
+    "cli/src/pluralis/cli/create_tries.py",
+    "cli/src/pluralis/cli/provision.py",
+    "tools/testing/src/pluralis/testing/gpu_run.py",
+    "tools/testing/src/pluralis/testing/gpu_run_args.py",
+    "tools/testing/src/pluralis/testing/land.py",
+    "tools/testing/src/pluralis/testing/land_checks.py",
+    "tools/testing/src/pluralis/testing/land_repo.py",
+    "cli/src/pluralis/cli/guard.py",
+    "cli/src/pluralis/cli/deadline.py",
+    "tools/testing/src/pluralis/testing/extend.py",
+    "tools/testing/src/pluralis/testing/devbox.py",
+    "cli/src/pluralis/cli/stops.py",
+    "cli/src/pluralis/cli/detached.py",
+    "cli/src/pluralis/cli/ring_run.py",
+    "cli/src/pluralis/cli/ring_session.py",
+    # why: shapes and unshapes every box of a kept ring as root, each only after it reads the box's owner again
+    "cli/src/pluralis/cli/ring_links.py",
+    "cli/src/pluralis/cli/ring_serving.py",
+    "cli/src/pluralis/cli/ring_teardown.py",
+    "cli/src/pluralis/cli/down.py",
+    "cli/src/pluralis/cli/runs.py",
+    "cli/src/pluralis/cli/up.py",
+    # why: the seed that rents, every candidate's release and the ring's teardown, the steps a run command shares
+    "cli/src/pluralis/cli/run_steps.py",
+    # why: the most machines a search rents and its stop at one hour of the ring's price, read before each follow-up add
+    "cli/src/pluralis/cli/search_bounds.py",
+    "cli/src/pluralis/cli/placement/areas.py",
+    # why: the plan's price and the cap and balance refusals that stop `up` before it rents
+    "cli/src/pluralis/cli/placement/pricing.py",
+    "cli/src/pluralis/cli/placement/cloud.py",
+    "cli/src/pluralis/cli/placement/command.py",
+    "cli/src/pluralis/cli/placement/extend.py",
+    "cli/src/pluralis/cli/placement/extensions.py",
+    "cli/src/pluralis/cli/placement/fleet.py",
+    "cli/src/pluralis/cli/placement/gcp_boxes.py",
+    "cli/src/pluralis/cli/placement/grow.py",
+    "cli/src/pluralis/cli/placement/release.py",
+    "cli/src/pluralis/cli/placement/sweep.py",
+    "cli/src/pluralis/cli/launcher.py",
+    # why: the rented box over ssh, through which guard.py arms and reads a box's guard and the teardowns run
+    "cli/src/pluralis/cli/box.py",
+    # why: a GCP box's price, from which gcp_rental keeps only the zones whose cost stays within --max-usd
+    "cli/src/pluralis/cli/gcp_prices.py",
+    # why: the order in which gcp_rental tries a GCP box's zones, by the capacity advisor's scores
+    "cli/src/pluralis/cli/gcp_capacity.py",
+    # why: an AWS spot box's MaxPrice, which its rental asks, and the price the cap counts it at
+    "cli/src/pluralis/cli/aws_prices.py",
+    # why: box send, which reads a kept box back by its id and label before it sends the box anything
+    "tools/testing/src/pluralis/testing/send.py",
+    # why: the owner a run's box labels carry and the vast account it rents under, checked before anything rents
+    "cli/src/pluralis/cli/accounts.py",
+    # why: reproduce's run, which rents through the run steps, arms every guard's backstop and tears the ring down
+    "cli/src/pluralis/cli/reproduce.py",
+    # why: a published record's rerun, whose record sets the deadline every guard of its ring is armed for
+    "cli/src/pluralis/cli/published.py",
+    # why: the pins of the records a rerun runs, split out of published.py
+    "cli/src/pluralis/cli/pins.py",
+    # why: the cap and the setup a preregistration's run or a published record's rerun is checked against, which
+    # decide whether reproduce rents
+    "cli/src/pluralis/cli/reproduce_inputs.py",
+    # why: what up asks for, its cap and the serving hours every guard's deadline adds, which decide whether up rents
+    # and how long its guards hold its boxes
+    "cli/src/pluralis/cli/up_inputs.py",
+    # why: the cap stops, reproduce's minute watch and up's serving loop, each ending its run's work at the cap before
+    # the teardown, and the spend both read against it
+    "cli/src/pluralis/cli/part_watch.py",
+    "cli/src/pluralis/cli/serve_loop.py",
+    "cli/src/pluralis/cli/costs.py",
+]
+
+[strict.ci]
+summary = "what runs or configures CI: the workflows, a local action and Dependabot's settings"
+# why: the policy files and templates under .github/ are Markdown that runs nothing, so they land on their checks
+paths = [".github/workflows/**"]
+future = [".github/actions/**", ".github/dependabot.*"]

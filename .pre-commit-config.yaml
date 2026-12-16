@@ -1,0 +1,190 @@
+# Every hook is local and runs its tool from the uv lock, or from the machine for cargo, gitleaks and actionlint, so
+# each pin lives in one place. A commit runs only the fast checks, each a second or two. The test lanes run in CI on
+# every push, and the merge queue is the gate, so no commit or push waits on a local test run; the two hooks that run
+# lanes sit at the manual stage, and `uv run --no-sync pre-commit run --hook-stage manual <id>` runs one by hand.
+# Plain `pre-commit install` installs only the commit stage; the bootstrap names both stages that run:
+#   uv run --no-sync pre-commit install --hook-type pre-commit --hook-type commit-msg
+minimum_pre_commit_version: "4.7.0"
+default_stages: [pre-commit]
+# Four folders hold third-party source, kept as upstream wrote it apart from the changes the PROVENANCE.md files under
+# them name, so that VENDOR-1 can pin its digests: tools/testing/vendor/ (the oracle the ring lane grades against),
+# node/engine/src/pluralis/engine/kernels/vendor/ (the upstream kernels the engine's CUDA path runs, DeepSeek's among
+# them), node/engine/src/pluralis/engine/plugins/vendor/ (DeepSeek's encoding and the models' chat templates and
+# configurations) and node/transport/vendor/ (the noq-proto package the transport builds). The hooks that rewrite files
+# (ruff format and the two fixers) and ruff, which would only report upstream's style, exclude all four, each with its
+# own `exclude`; every other hook reads them, the secret scanners above all, so a credential in a commit that stages
+# only vendored files is still refused. The hard checks under tools/lint/ leave the folders out themselves
+# (repo_files.py). No other source is excluded.
+
+repos:
+  - repo: local
+    hooks:
+      # The commit stage: formatting, secrets, hygiene and the hard checks.
+      - id: ruff-format
+        name: ruff format, Python code blocks in Markdown included
+        entry: uv run --frozen ruff format
+        language: system
+        types_or: [python, pyi, markdown]
+        exclude: ^(tools/testing/vendor|node/engine/src/pluralis/engine/(kernels|plugins)/vendor|node/transport/vendor)/
+      - id: ruff
+        name: ruff check
+        entry: uv run --frozen ruff check
+        language: system
+        types_or: [python, pyi]
+        exclude: ^(tools/testing/vendor|node/engine/src/pluralis/engine/(kernels|plugins)/vendor|node/transport/vendor)/
+      # why: gitleaks has no Python package, so it comes from the machine, as cargo does. The hook refuses any release
+      # but the one the secret scan in checks.yml installs by digest, read from there so the pin lives in one place,
+      # and CONTRIBUTING.md names it; a hook that downloaded its own binary would need a digest per platform.
+      - id: gitleaks
+        name: gitleaks over the staged changes, at the release CI pins
+        entry: |-
+          bash -c '
+          pinned=$(sed -n "s/^ *GITLEAKS_VERSION: \"\([0-9.]*\)\"\$/\1/p" .github/workflows/checks.yml)
+          found=$(gitleaks version 2>/dev/null)
+          if [ -z "$pinned" ] || [ "$found" != "$pinned" ]; then
+            echo "gitleaks ${pinned:-?} is required (CONTRIBUTING.md); this machine has ${found:-none}" >&2
+            exit 1
+          fi
+          exec gitleaks git --pre-commit --staged --redact --no-banner'
+        language: system
+        pass_filenames: false
+      - id: check-yaml
+        name: YAML syntax (ast-grep rule files hold several documents)
+        entry: uv run --frozen check-yaml --allow-multiple-documents
+        language: system
+        types: [yaml]
+      - id: check-toml
+        name: TOML syntax
+        entry: uv run --frozen check-toml
+        language: system
+        types: [toml]
+      - id: check-json
+        name: JSON syntax
+        entry: uv run --frozen check-json
+        language: system
+        types: [json]
+      - id: check-merge-conflict
+        name: no merge conflict markers
+        entry: uv run --frozen check-merge-conflict
+        language: system
+        types: [text]
+      - id: detect-private-key
+        name: no private keys
+        entry: uv run --frozen detect-private-key
+        language: system
+        types: [text]
+      - id: check-added-large-files
+        name: no large files
+        entry: uv run --frozen check-added-large-files --maxkb=500
+        language: system
+      - id: check-case-conflict
+        name: no case-only name conflicts
+        entry: uv run --frozen check-case-conflict
+        language: system
+      # The golden folders hold exact bytes (canonical JSON has no final newline), and the vendored folders hold
+      # upstream's bytes, so the two fixers skip all of them.
+      - id: end-of-file-fixer
+        name: one newline at the end of each file
+        entry: uv run --frozen end-of-file-fixer
+        language: system
+        types: [text]
+        exclude: ^((tools/testing/vendor|node/engine/src/pluralis/engine/(kernels|plugins)/vendor|node/transport/vendor)/|(contracts/goldens|tests/fuzz/corpus)/.*\.bin$)
+      - id: trailing-whitespace
+        name: no trailing whitespace
+        entry: uv run --frozen trailing-whitespace-fixer
+        language: system
+        types: [text]
+        exclude: ^((tools/testing/vendor|node/engine/src/pluralis/engine/(kernels|plugins)/vendor|node/transport/vendor)/|(contracts/goldens|tests/fuzz/corpus)/.*\.bin$)
+      # why: actionlint's author publishes no Python package, so it comes from the machine, as gitleaks does; CI runs
+      # the release checks.yml installs by digest, and CONTRIBUTING.md names it
+      - id: actionlint
+        name: workflows (actionlint)
+        entry: actionlint -shellcheck= -pyflakes=
+        language: system
+        files: ^\.github/workflows/
+      - id: zizmor
+        name: workflows (zizmor, offline)
+        entry: uv run --frozen zizmor --offline
+        language: system
+        files: ^\.github/workflows/
+      - id: try-budget
+        name: the try budget
+        entry: uv run --frozen python tools/lint/try_budget.py
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: comment-prefixes
+        name: comments carry a prefix, suppressions a reason
+        entry: uv run --frozen python tools/lint/comment_prefixes.py
+        language: system
+        types_or: [python, rust]
+      - id: product-name
+        name: the product name only in the root folder and prose
+        entry: uv run --frozen python tools/lint/product_name.py
+        language: system
+      - id: em-dash
+        name: no em-dashes
+        entry: uv run --frozen python tools/lint/em_dash.py
+        language: system
+        types: [text]
+      - id: sentinels
+        name: the repository sentinels
+        entry: uv run --frozen python tools/lint/sentinels.py
+        language: system
+        types: [text]
+      - id: file-size
+        name: the file-size limits
+        entry: uv run --frozen python tools/lint/file_size.py
+        language: system
+        types_or: [python, rust]
+      - id: package-deps
+        name: declarations between our packages
+        entry: uv run --frozen python tools/lint/package_deps.py
+        language: system
+        files: (\.py|pyproject\.toml)$
+        pass_filenames: false
+      - id: catches
+        name: swallowed Rust errors
+        entry: uv run --frozen python tools/lint/catches.py
+        language: system
+        types: [rust]
+        pass_filenames: false
+      - id: cargo-fmt
+        name: cargo fmt --check
+        entry: cargo fmt --manifest-path node/transport/Cargo.toml --all -- --check
+        language: system
+        types: [rust]
+        pass_filenames: false
+      # The manual stage: the lanes, which CI runs on every push, kept here for a run by hand.
+      # why: one call sends the staged tree to the hook box once for both lanes, and there the unit lane enforces its
+      # budgets. With no box set (git's lanes.box) the lanes run here, where other work on the machine slows passing
+      # tests past their budgets, so the unit lane only reports them (tools/runner/hook_lanes.py). The hook is verbose,
+      # since pre-commit shows a passing hook's output only then, and its first lines say where the lanes ran and why.
+      - id: lanes
+        name: tools/check unit and contracts, on the hook box when one is set
+        entry: tools/hook-lanes commit unit contracts
+        language: system
+        pass_filenames: false
+        always_run: true
+        verbose: true
+        stages: [manual]
+      # The strict type zone, the import law and the Rust gates, in one call for the same reason as `lanes`: the staged
+      # tree goes to the hook box once for all five, and with no box set they run here. The hook isn't verbose, since a
+      # passing run prints about 45 KB, most of it cargo deny's inclusion graphs; pre-commit shows the whole output of
+      # a failing one, and a passing run doesn't say where its lanes ran, which `lanes` prints.
+      - id: push-lanes
+        name: pyright, lint-imports, clippy, nextest and cargo deny, on the hook box when one is set
+        entry: >-
+          tools/hook-lanes push "lint --only typecheck" "lint --only imports" "rust --only clippy"
+          "rust --only nextest" "rust --only deny"
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
+
+      # The commit-msg stage: Conventional Commits and no AI attribution.
+      - id: commit-message
+        name: the commit message
+        entry: uv run --frozen python tools/lint/commit_message.py
+        language: system
+        stages: [commit-msg]

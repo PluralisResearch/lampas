@@ -1,0 +1,45 @@
+[project]
+name = "pluralis-testing"
+version = "0.1.0"
+description = "The test kit: the pytest plugin with the assertion-registry hook and the lane flags, the golden fixture, the contracts corpus, the Hypothesis profiles, the fake clock, the reference model drivers, and the gpu lane's rental command."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+    "httpx>=0.28",
+    "huggingface-hub>=1.33",
+    "hypothesis>=6.170",
+    "jsonschema>=4.26",
+    "msgspec>=0.22",
+    "numpy>=2.5",
+    "openai>=3.35",
+    "pluralis-cli",
+    "pluralis-contracts",
+    "pluralis-engine",
+    "pluralis-telemetry",
+    "pluralis-transport",
+    "psutil>=7.2",
+    "pytest>=9.1",
+    "safetensors>=0.8",
+    "tokenizers>=0.22",
+    "torch>=2.14",
+    "transformers>=5.10",
+]
+
+[build-system]
+requires = ["uv_build==0.12.3"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pluralis.testing"
+
+[tool.deptry]
+known_first_party = ["pluralis"]
+# vendor/ is third-party source kept byte for byte as upstream wrote it, so that the ring lane grades against upstream's
+# code and VENDOR-1 can pin its digests; it imports the CPU kernels under the module names upstream's GPU code uses,
+# which the driver registers at run time. No other source is excluded.
+extend_exclude = ["vendor"]
+
+# Our packages share the top-level name `pluralis`, so deptry cannot see an import of one of them;
+# tools/lint/package_deps.py checks the declarations between our own packages instead.
+[tool.deptry.per_rule_ignores]
+DEP002 = ["pluralis-cli", "pluralis-contracts", "pluralis-engine", "pluralis-telemetry", "pluralis-transport"]

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A lane result",
+  "description": "out/<lane>.json, written by tools/check for every lane it runs. The exit code follows the status: 0 pass, 1 fail, 2 inconclusive, 3 infrastructure_error, 4 unsupported. A missing file is never a pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "lane", "status", "exit_code", "reason", "started_at", "finished_at", "duration_s", "budget_s", "over_budget", "seed", "selected_steps", "part", "steps", "tests", "failures", "budget_overruns", "budget_retimed", "missing_oracles", "host", "git"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "lane": {"type": "string", "pattern": "^[a-z][a-z0-9]*$"},
+    "status": {"enum": ["pass", "fail", "inconclusive", "infrastructure_error", "unsupported"]},
+    "exit_code": {"enum": [0, 1, 2, 3, 4]},
+    "reason": {"type": "string", "description": "why the lane is unsupported, or why it failed without a failing step"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "finished_at": {"type": "string", "format": "date-time"},
+    "duration_s": {"type": "number", "minimum": 0},
+    "budget_s": {"type": ["number", "null"], "description": "the lane's target duration from tools/lanes.toml"},
+    "over_budget": {"type": "boolean"},
+    "seed": {"type": ["integer", "null"], "description": "the pytest-randomly seed every replay command carries"},
+    "selected_steps": {"type": ["array", "null"], "items": {"type": "string"}, "description": "the --only selection, or null for the whole lane"},
+    "part": {"type": ["string", "null"], "pattern": "^[1-9][0-9]*/[1-9][0-9]*$", "description": "the share of the lane's tests the run ran, K/N under --shard, or null for the whole lane"},
+    "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}},
+    "tests": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["total", "passed", "failed", "error", "skipped"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "error": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0}
+      }
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nodeid", "assertion_ids", "message", "replay"],
+        "properties": {
+          "nodeid": {"type": "string"},
+          "assertion_ids": {"type": "array", "items": {"type": "string"}},
+          "message": {"type": "string"},
+          "replay": {"type": "string", "description": "the command that reruns this one test with the run's seed"}
+        }
+      }
+    },
+    "budget_overruns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nodeid", "size", "duration_s", "gc_pause_s", "budget_s"],
+        "properties": {
+          "nodeid": {"type": "string"},
+          "size": {"enum": ["unit", "model"]},
+          "duration_s": {"type": "number"},
+          "gc_pause_s": {"type": "number", "minimum": 0, "description": "the seconds of the duration the cyclic garbage collector held the process; the budget holds the rest"},
+          "budget_s": {"type": "number"},
+          "retimed_s": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "budget_retimed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nodeid", "size", "duration_s", "gc_pause_s", "budget_s", "retimed_s"],
+        "properties": {
+          "nodeid": {"type": "string"},
+          "size": {"enum": ["unit", "model"]},
+          "duration_s": {"type": "number"},
+          "gc_pause_s": {"type": "number", "minimum": 0, "description": "the seconds of the duration the cyclic garbage collector held the process; the budget holds the rest"},
+          "budget_s": {"type": "number"},
+          "retimed_s": {"type": "number"}
+        }
+      }
+    },
+    "missing_oracles": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*-[0-9]+$"}},
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "python"],
+      "properties": {"platform": {"type": "string"}, "python": {"type": "string"}}
+    },
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["head", "dirty"],
+      "properties": {"head": {"type": ["string", "null"]}, "dirty": {"type": ["boolean", "null"]}}
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "group", "command", "status", "exit_code", "duration_s", "report_only", "message"],
+      "properties": {
+        "name": {"type": "string"},
+        "group": {"type": "string"},
+        "command": {"type": ["array", "null"], "items": {"type": "string"}},
+        "status": {"enum": ["pass", "fail", "infrastructure_error"]},
+        "exit_code": {"type": ["integer", "null"]},
+        "duration_s": {"type": "number", "minimum": 0},
+        "report_only": {"type": "boolean"},
+        "message": {"type": "string"}
+      }
+    }
+  }
+}

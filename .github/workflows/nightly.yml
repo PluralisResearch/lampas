@@ -1,0 +1,236 @@
+# The full run on main, which a push to main, running only checks, leans on. It runs on a dispatch alone, after a major
+# change (to the transport, the engine or a kernel) and before a ring or a release: rust.yml and checks.yml in full,
+# called as reusable workflows, and audit.yml; and three long jobs of its own, the cargo fuzz target with
+# AddressSanitizer for ten minutes from the shared corpus, miri over the frame codec's and the transport's pure tests,
+# and the ring lane at its nightly sizes. The `changed` rule of tools/runner/gate.py runs all three on every dispatch.
+# python.yml's jobs are not run again here, since every pull request runs them on its merged tree. gpu-setup.yml runs
+# on a dispatch of its own. The fuzz and miri jobs need a nightly compiler, which no lane and no pull-request job uses.
+# A fuzz crash fails the job and leaves its input in the job's log; it becomes a named regression test. On main, any
+# job that fails or hits its time limit opens an issue with the run link and those jobs, and for a failed ring run its
+# seed and replay commands, or comments on the one already open.
+name: nightly
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+# One dated nightly for both jobs, at least 14 days old when pinned, so a commit runs the same compiler and miri on
+# every run; a bump is its own reviewed change.
+env:
+  NIGHTLY: nightly-2026-10-06
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The pull-request workflows' jobs, every one of them, whatever a change would select. Each call carries zizmor's
+  # self-repository ignore for the reason ci.yml gives.
+  rust:
+    name: rust (every job of rust.yml)
+    permissions:
+      contents: read
+    uses: ./.github/workflows/rust.yml # zizmor: ignore[self-repository]
+
+  checks:
+    name: checks (every job of checks.yml)
+    permissions:
+      contents: read
+    uses: ./.github/workflows/checks.yml # zizmor: ignore[self-repository]
+
+  audit:
+    name: audit (pip-audit over uv.lock)
+    permissions:
+      contents: read
+    uses: ./.github/workflows/audit.yml # zizmor: ignore[self-repository]
+
+  # Whether the long jobs run, by gate.py's rule for a nightly's long jobs: always on a dispatch, this workflow's one
+  # trigger. It runs no code but gate.py, which hands the green run's head to git only if it is a commit hash.
+  decide:
+    name: decide (whether the code the long jobs test changed)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # the newest successful run of this workflow, read through the API
+    outputs:
+      run: ${{ steps.changed.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: the head of this workflow's newest successful run on main
+        id: green
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          runs="repos/$GH_REPO/actions/workflows/nightly.yml/runs?branch=main&status=success&per_page=1"
+          head="$(gh api "$runs" --jq '.workflow_runs[0].head_sha // ""')"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+      - id: changed
+        env:
+          EVENT: ${{ github.event_name }}
+          GREEN: ${{ steps.green.outputs.head }}
+        run: python3 tools/runner/gate.py changed --event "$EVENT" --since="$GREEN" --paths tools/nightly/ring-code.txt
+
+  fuzz:
+    name: fuzz (cargo fuzz, AddressSanitizer, 10 minutes)
+    needs: decide
+    if: needs.decide.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the pinned nightly, for cargo fuzz only
+        run: rustup toolchain install "$NIGHTLY" --profile minimal
+      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+        with:
+          tool: cargo-fuzz@0.13.2
+      - name: the folder for new inputs, which libFuzzer needs to exist as its first corpus directory
+        run: mkdir -p "$RUNNER_TEMP/found"
+      # The gnu target is named because a musl build of cargo-fuzz defaults to the musl target, where AddressSanitizer
+      # refuses the statically linked libc; the name holds for either build.
+      - name: fuzz the frame decoder from the shared corpus
+        run: >-
+          cargo "+$NIGHTLY" fuzz run --fuzz-dir node/transport/fuzz --target x86_64-unknown-linux-gnu frame
+          "$RUNNER_TEMP/found" tests/fuzz/corpus/frame -- -max_total_time=600
+
+  miri:
+    name: miri (the frame codec and the transport's pure tests)
+    needs: decide
+    if: needs.decide.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    # Miri's isolation refuses the filesystem, so under Miri PROPTEST_DISABLE_FAILURE_PERSISTENCE keeps proptest from
+    # writing a failure file and from replaying the seeds committed in proptest-regressions/. The native nextest run
+    # still replays them. Proptest runs 16 cases under Miri, where the native run covers its default, and Miri forwards
+    # only the variables named in MIRIFLAGS.
+    env:
+      PROPTEST_DISABLE_FAILURE_PERSISTENCE: "1"
+      PROPTEST_CASES: "16"
+      MIRIFLAGS: -Zmiri-env-forward=PROPTEST_DISABLE_FAILURE_PERSISTENCE -Zmiri-env-forward=PROPTEST_CASES
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the pinned nightly with miri
+        run: rustup toolchain install "$NIGHTLY" --profile minimal --component miri
+      - run: cargo "+$NIGHTLY" miri test --manifest-path node/transport/Cargo.toml --locked --package pluralis-frame --package pluralis-contracts --lib
+      - run: cargo "+$NIGHTLY" miri test --manifest-path node/transport/Cargo.toml --locked --package pluralis-transport --lib
+
+  # The pull-request run of the ring lane serves DIST-1 at sizes that fit a 2-CPU runner under coverage; this one serves
+  # it at ten times the tokens, so each band narrows by the square root of ten. The job's bound holds 10 minutes of
+  # setup, the transport bridge's build among them, and the bounds of the lane's two steps (tools/runner/steps.py), 30
+  # and 140 minutes, so a slow runner meets the lane's own bound first and the run keeps the lane's record.
+  ring:
+    name: ring (the lane at its nightly sizes, DIST-1 at ten times the tokens)
+    needs: decide
+    if: needs.decide.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    outputs:
+      seed: ${{ steps.failure.outputs.seed }}
+      replay: ${{ steps.failure.outputs.replay }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.12.3"
+          enable-cache: true
+      - name: the Rust toolchain from rust-toolchain.toml, since uv sync builds the transport bridge
+        run: rustup toolchain install
+      - run: uv sync --frozen
+      # The stages write their stderr and round records under pytest's temporary directories; a fixed root keeps
+      # both pytest sessions' directories where the upload below finds them. pytest makes its own folder inside the
+      # root but never the root itself, so a root that is missing stops each session at its start.
+      - name: the root of pytest's temporary directories, which pytest needs to exist before it makes its own folder
+        run: mkdir -p "$RUNNER_TEMP/pytest"
+      - run: tools/check ring --nightly
+        env:
+          PYTEST_DEBUG_TEMPROOT: ${{ runner.temp }}/pytest
+      # The lane's record holds the seed and each failure's replay command, which keeps --nightly; a heredoc with a
+      # random delimiter carries the commands into the job's outputs, so no line of them can end the value early.
+      - name: the seed and the replay commands of the failed run
+        id: failure
+        if: failure()
+        run: |
+          seed="$(jq -r '.seed // "unknown"' out/ring.json 2>/dev/null || echo unknown)"
+          replays="$(jq -r '.failures[].replay' out/ring.json 2>/dev/null || true)"
+          delimiter="replay_$(openssl rand -hex 16)"
+          {
+            echo "seed=$seed"
+            echo "replay<<$delimiter"
+            echo "${replays:-tools/check ring --nightly}"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lane-results-ring-nightly
+          path: |
+            out/*.json
+            out/*.xml
+            ${{ runner.temp }}/pytest/**/stderr.txt
+            ${{ runner.temp }}/pytest/**/round-records.jsonl
+          if-no-files-found: warn
+
+  # On main, any job that fails or hits its time limit opens one issue, or comments on the one already open, so the
+  # next session starts from it; a dispatch on another branch leaves main's issue alone. The job needs every other
+  # job, so failure() holds when any of them, or a job before one, failed. A job stopped at its time limit ends
+  # cancelled, which failure() misses, so a cancelled job counts too. A cancelled run opens nothing: cancelled() holds
+  # only when the whole run was cancelled, as a newer run of this workflow does, and that run reports in its place.
+  # The job runs no code from the repository and is the only one that may write issues. The open issue it comments on
+  # is one this workflow's token opened, since anyone who can open an issue can give it the same title.
+  issue:
+    name: issue (opens or updates the nightly's issue when any job failed or hit its time limit)
+    needs: [rust, checks, audit, decide, fuzz, miri, ring]
+    if: github.ref == 'refs/heads/main' && !cancelled() && (failure() || contains(needs.*.result, 'cancelled'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: the issue with the run link, the failed jobs and a failed ring run's seed and replay commands
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NEEDS: ${{ toJSON(needs) }}
+          SEED: ${{ needs.ring.outputs.seed }}
+          REPLAY: ${{ needs.ring.outputs.replay }}
+        run: |
+          title="The nightly run is failing"
+          failed_jobs='[to_entries[] | .value.result as $r | select($r == "failure" or $r == "cancelled")'
+          failed_jobs+=' | "`\(.key)`" + (if $r == "cancelled" then " (cancelled)" else "" end)] | join(", ")'
+          failed="$(jq -r "$failed_jobs" <<< "$NEEDS")"
+          body="$(mktemp)"
+          {
+            printf 'The nightly run failed on %s: %s\n\nFailed jobs: %s.\n\n' "$(date -u +%F)" "$RUN_URL" "$failed"
+            if [ "$(jq -r '.ring.result' <<< "$NEEDS")" = failure ]; then
+              printf 'Seed: `%s`\n\n' "$SEED"
+              printf 'Replay each ring failure at the nightly sizes:\n\n```\n%s\n```\n\n' "$REPLAY"
+              printf 'The JUnit files and the stage logs are the run'\''s `lane-results-ring-nightly` artifact.\n\n'
+            fi
+            printf 'Investigate it with the debugging skill; the fix lands with a regression test shown red then green. '
+            printf 'While this run is red, no phase closes and no phase starts.\n'
+          } > "$body"
+          ours=(--state open --author app/github-actions --search "\"$title\" in:title")
+          open="$(gh issue list "${ours[@]}" --json number --jq '.[0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$body"
+          else
+            gh issue create --title "$title" --body-file "$body"
+          fi

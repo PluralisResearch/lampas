@@ -1,0 +1,28 @@
+# The cargo-fuzz targets, a workspace of their own as cargo-fuzz lays it out: building a target needs a nightly
+# compiler and libFuzzer, which no lane uses. The nightly fuzz job runs them; the fuzz lane replays their corpus on the
+# pinned stable compiler through `pluralis-frame`'s corpus test.
+[package]
+name = "pluralis-fuzz"
+description = "The cargo-fuzz targets of the frame decoder."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+members = ["."]
+
+[dependencies]
+libfuzzer-sys = "0.4.13"
+pluralis-frame = { path = "../crates/frame", version = "0.1.0" }
+
+[[bin]]
+name = "frame"
+path = "fuzz_targets/frame.rs"
+test = false
+doc = false
+bench = false

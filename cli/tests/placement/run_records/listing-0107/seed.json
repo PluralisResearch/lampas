@@ -1,0 +1,399 @@
+{
+ "run": "cc7ad297",
+ "owner": "erfan",
+ "model_id": "mimo-v2.6-pro-rl",
+ "drafts": 7,
+ "stages": 8,
+ "verify_bytes": 197619,
+ "plan_bytes": 378,
+ "gpu_names": [
+  "RTX PRO 6000 S",
+  "RTX PRO 6000 WS"
+ ],
+ "location": "United Kingdom, GB + France, FR + Switzerland, CH + Czechia, CZ + Hungary, HU + Sweden, SE + Norway, NO + The Netherlands, NL + Germany, DE + Austria, AT + Belgium, BE + Slovakia, SK",
+ "max_usd": 400.0,
+ "hours": 12.0,
+ "estimate_usd": 341.9282553350818,
+ "created_utc": "2026-11-24T01:09:39.593422+00:00",
+ "deadline_utc": "2099-01-01T00:00:00+00:00",
+ "vastai": "vastai",
+ "refused": {
+  "download_too_slow": 1,
+  "driver_below_cuda": 1,
+  "unreliable_host": 4
+ },
+ "candidates": [
+  {
+   "name": "c1",
+   "label": "erfan-mimo-bench-cc7ad297-1",
+   "offer_id": 58257843,
+   "instance_id": 62270062,
+   "host_id": 520984,
+   "machine_id": 100923,
+   "location": "United Kingdom, GB",
+   "listed_ip": "192.0.2.1",
+   "usd_per_hour": 1.347037037037037,
+   "usd_per_download_gb": 0.00013020833333333333,
+   "usd_per_upload_gb": 0.00013020833333333333,
+   "state": "answering",
+   "public_ip": "192.0.2.1",
+   "ssh_port": 24302,
+   "tcp_ports": {
+    "16753": 16753,
+    "16905": 16905,
+    "23236": 23236,
+    "31656": 31656
+   },
+   "udp_ports": {
+    "17112": 17112
+   },
+   "note": ""
+  },
+  {
+   "name": "c2",
+   "label": "erfan-mimo-bench-cc7ad297-2",
+   "offer_id": 60041084,
+   "instance_id": 62270064,
+   "host_id": 565809,
+   "machine_id": 141476,
+   "location": "United Kingdom, GB",
+   "listed_ip": "192.0.2.2",
+   "usd_per_hour": 1.4144444444444444,
+   "usd_per_download_gb": 0.0026041666666666665,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.2",
+   "ssh_port": 12288,
+   "tcp_ports": {
+    "12014": 12014,
+    "12092": 12092,
+    "12176": 12176,
+    "12939": 12939
+   },
+   "udp_ports": {
+    "12130": 12130
+   },
+   "note": ""
+  },
+  {
+   "name": "c3",
+   "label": "erfan-mimo-bench-cc7ad297-3",
+   "offer_id": 53281772,
+   "instance_id": 62270068,
+   "host_id": 637030,
+   "machine_id": 150381,
+   "location": "France, FR",
+   "listed_ip": "192.0.2.3",
+   "usd_per_hour": 1.4944444444444445,
+   "usd_per_download_gb": 0.0026041666666666665,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.3",
+   "ssh_port": 45315,
+   "tcp_ports": {
+    "45323": 45323,
+    "45362": 45362,
+    "45363": 45363,
+    "45392": 45392
+   },
+   "udp_ports": {
+    "45357": 45357
+   },
+   "note": ""
+  },
+  {
+   "name": "c4",
+   "label": "erfan-mimo-bench-cc7ad297-4",
+   "offer_id": 59760587,
+   "instance_id": 62270071,
+   "host_id": 462409,
+   "machine_id": 138611,
+   "location": "France, FR",
+   "listed_ip": "192.0.2.4",
+   "usd_per_hour": 1.5077764444444444,
+   "usd_per_download_gb": 0.005208333333333333,
+   "usd_per_upload_gb": 0.005208333333333333,
+   "state": "destroyed",
+   "public_ip": "192.0.2.4",
+   "ssh_port": 40357,
+   "tcp_ports": {
+    "40258": 40258,
+    "40277": 40277,
+    "40297": 40297,
+    "40474": 40474
+   },
+   "udp_ports": {
+    "40203": 40203
+   },
+   "note": "no ssh answer within 300 s of running"
+  },
+  {
+   "name": "c5",
+   "label": "erfan-mimo-bench-cc7ad297-5",
+   "offer_id": 56694954,
+   "instance_id": 62270079,
+   "host_id": 151822,
+   "machine_id": 151550,
+   "location": "Czechia, CZ",
+   "listed_ip": "192.0.2.5",
+   "usd_per_hour": 1.6281481481481481,
+   "usd_per_download_gb": 0.0026041666666666665,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.5",
+   "ssh_port": 13408,
+   "tcp_ports": {
+    "10582": 10582,
+    "10967": 10967,
+    "14557": 14557,
+    "18669": 18669
+   },
+   "udp_ports": {
+    "19898": 19898
+   },
+   "note": ""
+  },
+  {
+   "name": "c6",
+   "label": "erfan-mimo-bench-cc7ad297-6",
+   "offer_id": 60896108,
+   "instance_id": 62270083,
+   "host_id": 618916,
+   "machine_id": 151020,
+   "location": "Sweden, SE",
+   "listed_ip": "192.0.2.6",
+   "usd_per_hour": 1.6548148148148147,
+   "usd_per_download_gb": 0.006510416666666667,
+   "usd_per_upload_gb": 0.006510416666666667,
+   "state": "answering",
+   "public_ip": "192.0.2.6",
+   "ssh_port": 50926,
+   "tcp_ports": {
+    "50084": 50084,
+    "50177": 50177,
+    "50346": 50346,
+    "50648": 50648
+   },
+   "udp_ports": {
+    "50937": 50937
+   },
+   "note": ""
+  },
+  {
+   "name": "c7",
+   "label": "erfan-mimo-bench-cc7ad297-7",
+   "offer_id": 61508076,
+   "instance_id": 62270088,
+   "host_id": 428692,
+   "machine_id": 138056,
+   "location": "The Netherlands, NL",
+   "listed_ip": "192.0.2.7",
+   "usd_per_hour": 1.761111111111111,
+   "usd_per_download_gb": 0.0026041666666666665,
+   "usd_per_upload_gb": 0.00390625,
+   "state": "answering",
+   "public_ip": "192.0.2.7",
+   "ssh_port": 30013,
+   "tcp_ports": {
+    "37031": 37031,
+    "42852": 42852,
+    "46267": 46267,
+    "49461": 49461
+   },
+   "udp_ports": {
+    "47960": 47960
+   },
+   "note": ""
+  },
+  {
+   "name": "c8",
+   "label": "erfan-mimo-bench-cc7ad297-8",
+   "offer_id": 62238841,
+   "instance_id": 62270091,
+   "host_id": 233636,
+   "machine_id": 151325,
+   "location": "Switzerland, CH",
+   "listed_ip": "192.0.2.8",
+   "usd_per_hour": 1.602222222222222,
+   "usd_per_download_gb": 0.013020833333333334,
+   "usd_per_upload_gb": 0.013020833333333334,
+   "state": "answering",
+   "public_ip": "192.0.2.8",
+   "ssh_port": 41116,
+   "tcp_ports": {
+    "41040": 41040,
+    "41049": 41049,
+    "41069": 41069,
+    "41142": 41142
+   },
+   "udp_ports": {
+    "41139": 41139
+   },
+   "note": ""
+  },
+  {
+   "name": "c9",
+   "label": "erfan-mimo-bench-cc7ad297-9",
+   "offer_id": 61129383,
+   "instance_id": 62270093,
+   "host_id": 34031,
+   "machine_id": 39274,
+   "location": "Sweden, SE",
+   "listed_ip": "192.0.2.9",
+   "usd_per_hour": 1.6220118518518516,
+   "usd_per_download_gb": 0.026041666666666668,
+   "usd_per_upload_gb": 0.026041666666666668,
+   "state": "answering",
+   "public_ip": "192.0.2.9",
+   "ssh_port": 23126,
+   "tcp_ports": {
+    "23114": 23114,
+    "23134": 23134,
+    "23186": 23186,
+    "23195": 23195
+   },
+   "udp_ports": {
+    "23190": 23190
+   },
+   "note": ""
+  },
+  {
+   "name": "c10",
+   "label": "erfan-mimo-bench-cc7ad297-10",
+   "offer_id": 54973944,
+   "instance_id": 62270099,
+   "host_id": 459384,
+   "machine_id": 133467,
+   "location": "Switzerland, CH",
+   "listed_ip": "192.0.2.10",
+   "usd_per_hour": 1.6037037037037039,
+   "usd_per_download_gb": 0.0390625,
+   "usd_per_upload_gb": 0.0390625,
+   "state": "answering",
+   "public_ip": "192.0.2.10",
+   "ssh_port": 60302,
+   "tcp_ports": {
+    "60082": 60082,
+    "60165": 60165,
+    "60209": 60209,
+    "60661": 60661
+   },
+   "udp_ports": {
+    "60182": 60182
+   },
+   "note": ""
+  },
+  {
+   "name": "c11",
+   "label": "erfan-mimo-bench-cc7ad297-11",
+   "offer_id": 62157416,
+   "instance_id": 62270101,
+   "host_id": 3497,
+   "machine_id": 154998,
+   "location": "Czechia, CZ",
+   "listed_ip": "192.0.2.11",
+   "usd_per_hour": 2.1531111111111114,
+   "usd_per_download_gb": 0.01171875,
+   "usd_per_upload_gb": 0.01171875,
+   "state": "answering",
+   "public_ip": "192.0.2.11",
+   "ssh_port": 42748,
+   "tcp_ports": {
+    "42555": 42555,
+    "42653": 42653,
+    "42770": 42770,
+    "42785": 42785
+   },
+   "udp_ports": {
+    "42747": 42747
+   },
+   "note": ""
+  },
+  {
+   "name": "c12",
+   "label": "erfan-mimo-bench-cc7ad297-12",
+   "offer_id": 62021270,
+   "instance_id": 62270107,
+   "host_id": 520617,
+   "machine_id": 142266,
+   "location": "Norway, NO",
+   "listed_ip": "192.0.2.12",
+   "usd_per_hour": 1.7863703703703702,
+   "usd_per_download_gb": 0.04,
+   "usd_per_upload_gb": 0.02666666666666667,
+   "state": "destroyed",
+   "public_ip": "192.0.2.12",
+   "ssh_port": 40090,
+   "tcp_ports": {
+    "40050": 40050,
+    "40358": 40358,
+    "40763": 40763,
+    "40899": 40899
+   },
+   "udp_ports": {
+    "40625": 40625
+   },
+   "note": "no ssh answer within 300 s of running"
+  },
+  {
+   "name": "c13",
+   "label": "erfan-mimo-bench-cc7ad297-13",
+   "offer_id": 51122671,
+   "instance_id": 62270112,
+   "host_id": 80573,
+   "machine_id": 136523,
+   "location": "Hungary, HU",
+   "listed_ip": "192.0.2.13",
+   "usd_per_hour": 1.6685185185185183,
+   "usd_per_download_gb": 0.0390625,
+   "usd_per_upload_gb": 0.052083333333333336,
+   "state": "answering",
+   "public_ip": "192.0.2.13",
+   "ssh_port": 34176,
+   "tcp_ports": {
+    "34697": 34697,
+    "34911": 34911,
+    "34923": 34923,
+    "34948": 34948
+   },
+   "udp_ports": {
+    "34547": 34547
+   },
+   "note": ""
+  },
+  {
+   "name": "c14",
+   "label": "erfan-mimo-bench-cc7ad297-14",
+   "offer_id": 55590378,
+   "instance_id": 62270116,
+   "host_id": 81036,
+   "machine_id": 48995,
+   "location": "Hungary, HU",
+   "listed_ip": "192.0.2.14",
+   "usd_per_hour": 2.3214814814814813,
+   "usd_per_download_gb": 0.0390625,
+   "usd_per_upload_gb": 0.0390625,
+   "state": "answering",
+   "public_ip": "192.0.2.14",
+   "ssh_port": 33961,
+   "tcp_ports": {
+    "32408": 32408,
+    "33454": 33454,
+    "33568": 33568,
+    "33874": 33874
+   },
+   "udp_ports": {
+    "33499": 33499
+   },
+   "note": ""
+  }
+ ],
+ "spare": false,
+ "bar": {
+  "mean_ms": 15.0,
+  "ceiling_ms": 25.0
+ },
+ "purpose": "mimo-bench",
+ "max_usd_per_download_gb": 0.06,
+ "transport": "tls"
+}

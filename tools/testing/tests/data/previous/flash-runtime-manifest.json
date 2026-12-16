@@ -1,0 +1,18 @@
+{
+ "schema": "v4ring-runtime/2",
+ "partition": [
+  15,
+  16,
+  12
+ ],
+ "sampling": {
+  "K": 5
+ },
+ "eos_ids": [
+  1
+ ],
+ "engine": {
+  "repo": "wan-pp",
+  "commit": "020a01c84553cefa8747ccfe2d351c1b0ae37bc4"
+ }
+}

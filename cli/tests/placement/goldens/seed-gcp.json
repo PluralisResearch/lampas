@@ -1,0 +1,104 @@
+{
+ "run": "0a1b2c3d",
+ "owner": "erfan",
+ "model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+ "drafts": 5,
+ "stages": 2,
+ "verify_bytes": 197225,
+ "plan_bytes": 364,
+ "gpu_names": [
+  "RTX 3060"
+ ],
+ "location": "Testland, XX",
+ "max_usd": 3.0,
+ "hours": 0.5,
+ "estimate_usd": 2.1,
+ "created_utc": "2026-10-30T15:42:00+00:00",
+ "deadline_utc": "2026-10-30T16:12:00+00:00",
+ "vastai": "/usr/local/bin/vastai",
+ "refused": {
+  "above_hourly_ceiling": 3
+ },
+ "candidates": [
+  {
+   "name": "c1",
+   "label": "erfan-place-0a1b2c3d-1",
+   "offer_id": 901,
+   "instance_id": 7001,
+   "host_id": 101,
+   "machine_id": 201,
+   "location": "Testland, XX",
+   "listed_ip": "192.31.196.1",
+   "usd_per_hour": 0.1,
+   "usd_per_download_gb": 0.0039,
+   "usd_per_upload_gb": 0.0039,
+   "state": "answering",
+   "public_ip": "192.31.196.1",
+   "ssh_port": 22001,
+   "tcp_ports": {
+    "40000": 40000,
+    "40001": 40001,
+    "40002": 40002
+   },
+   "udp_ports": {},
+   "note": ""
+  },
+  {
+   "name": "c2",
+   "label": "erfan-place-0a1b2c3d-2",
+   "offer_id": 902,
+   "instance_id": 7002,
+   "host_id": 102,
+   "machine_id": 202,
+   "location": "Testland, XX",
+   "listed_ip": "192.52.193.1",
+   "usd_per_hour": 0.1,
+   "usd_per_download_gb": 0.0039,
+   "usd_per_upload_gb": 0.0039,
+   "state": "answering",
+   "public_ip": "192.52.193.1",
+   "ssh_port": 22002,
+   "tcp_ports": {
+    "40000": 40000,
+    "40001": 40001,
+    "40002": 40002
+   },
+   "udp_ports": {},
+   "note": ""
+  },
+  {
+   "name": "c3",
+   "label": "erfan-place-0a1b2c3d-3",
+   "offer_id": null,
+   "instance_id": "gcp:us-east4-c:4000000000000000001",
+   "host_id": null,
+   "machine_id": null,
+   "location": "us-east4-c, US",
+   "listed_ip": null,
+   "usd_per_hour": 1.828881,
+   "usd_per_download_gb": 0.0,
+   "usd_per_upload_gb": null,
+   "state": "answering",
+   "public_ip": "192.0.2.20",
+   "ssh_port": 22,
+   "tcp_ports": {
+    "40000": 40000,
+    "40001": 40001,
+    "40002": 40002
+   },
+   "udp_ports": {
+    "40003": 40003
+   },
+   "note": ""
+  }
+ ],
+ "bar": {
+  "mean_ms": 15.0,
+  "ceiling_ms": 25.0
+ },
+ "clouds": {
+  "gcp:us-east4-c": 1
+ },
+ "gcloud": "/usr/local/bin/gcloud",
+ "limit_utc": 1793378348
+}
