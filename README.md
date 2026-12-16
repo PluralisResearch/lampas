@@ -22,10 +22,8 @@ consecutive slice of the model's layers.
   <img alt="A ring of six stages, a schematic. Each GPU runs one stage, a slice of the model's layers. Activations for the current token and K drafted tokens cross the public internet from stage to stage. The last stage, the tail, holds the verifier and the drafter, outputs the committed tokens and sends only token IDs back to the first stage, the head." src="docs/figures/round-light.svg">
 </picture>
 
-To learn more about how we designed Lampas, read our blog post,
-[Decentralized Serving of 1T+ Models on Consumer Hardware](https://pluralis.ai/blog/decentralized-serving-of-1t-models/).
-To be connected with other GPU owners and run inference pools together, register on our
-[compute pool page](https://pluralis.ai/pool-inference-compute/).
+To learn how we designed Lampas, read [our blog post](https://pluralis.ai/blog/decentralized-serving-of-1t-models/).
+To pool your GPUs with other owners for inference, [register here](https://pluralis.ai/pool-inference-compute/).
 
 ## Quick start
 
