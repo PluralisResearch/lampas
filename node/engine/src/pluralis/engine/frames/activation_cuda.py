@@ -277,9 +277,9 @@ class ActivationCodec:
                 tables = table_ans.spectrum_tables(spectrum, step)
                 self._tables[side, operation] = table_ans.TableAns(tables, self._d, self._device)
 
-    def codes(self, operation: Operation) -> bool:
-        """Whether a frame of `operation` travels coded."""
-        return operation in self.operations
+    def codes(self, side: Side, operation: Operation) -> bool:
+        """Whether `side` codes frames of `operation`."""
+        return (side, operation) in self._deltas
 
     def encode(self, rows: Tensor, token_ids: Sequence[int], operation: Operation) -> tuple[Tensor, Tensor]:
         """`rows` (bf16 [n, *position_shape], n >= 1) of tokens `token_ids` as their gains (bf16 [n]) and the coder's
@@ -350,7 +350,7 @@ class ActivationCodec:
                     for rows in range(1, self._max_rows[operation] + 1):
                         coder.prepare(PLANES * rows * self._d, self._device)
             for side in Side:
-                if self._cuts[side] is None:
+                if not self.codes(side, operation):
                     continue
                 for width in self._widths[operation]:
                     with self._backend.priority(operation):

@@ -18,7 +18,7 @@ from pluralis.contracts.frame import Codec, Dtype, FrameHeader, TensorDescriptor
 from pluralis.contracts.manifest import EpochManifest
 from pluralis.contracts.plan import Operation, Plan, PlanRow
 from pluralis.engine.backends.cpu import CpuBackend
-from pluralis.engine.frames.activation import EMBEDDING_FILE, CodecRefusedError, Side, codec_plan, cut_file
+from pluralis.engine.frames.activation import EMBEDDING_FILE, CodecPlan, CodecRefusedError, Side, codec_plan, cut_file
 from pluralis.engine.frames.activation_cuda import ActivationCodec, CutState
 from pluralis.engine.frames.codec import FrameCodec, FrameRefusedError
 from pluralis.engine.plugins.deepseek_v4.config import CODECS, PRO_0813_CUTS, PRO_0813_ID, RING_CUTS
@@ -244,3 +244,69 @@ def test_a_stage_codes_with_the_coder_it_was_started_with_or_else_the_models(tmp
     cuts = dataclasses.replace(CODECS[PRO_0813_ID], state_folder=state_folder(tmp_path, PRO_0813_CUTS))
     plans = [codec_plan(cuts, ring(BOTH), index, coder=started) for index in (0, len(STAGES) - 1)]
     assert all(plan is not None and plan.coder is coder for plan in plans)
+
+
+@pytest.mark.unit
+@pytest.mark.assertion("ACODEC-5")
+def test_each_side_checks_its_own_coding_steps():
+    """A stage whose codec holds only receive steps sends raw hidden rows instead of encoding on a missing send cut,
+    and a stage holding only send steps accepts raw incoming frames and refuses coded ones as payload_mismatch."""
+    plan = Plan(
+        ring_epoch=1, fencing_token=1, plan_id=1, operation=Operation.PREFILL, rows=PROMPTS, released_sessions=()
+    )
+    hidden = torch.zeros((5, *TINY_SPEC.position_shape), dtype=torch.bfloat16)
+    encoded = RECEIVER.encode_rows(hidden, None, plan)
+    assert list(encoded) == ["hidden"]
+    assert encoded["hidden"] is hidden
+
+    sender = FrameCodec(
+        TINY_SPEC,
+        head=False,
+        copies=CpuBackend(),
+        activation=ActivationCodec(
+            CpuBackend(),
+            torch.zeros(TINY_SPEC.vocab_size, TINY_SPEC.position_shape[1], dtype=torch.bfloat16),
+            receive=None,
+            send=CutState(
+                mu_h=torch.zeros(TINY_WIDTH),
+                mu_e=torch.zeros(TINY_SPEC.position_shape[1], dtype=torch.bfloat16),
+                w=torch.zeros(TINY_SPEC.position_shape[1], TINY_WIDTH, dtype=torch.bfloat16),
+                v=torch.eye(TINY_WIDTH, dtype=torch.bfloat16),
+                root_energy=torch.tensor(1.0),
+                root_mean=torch.tensor(1.0),
+            ),
+            steps={(Side.ENCODE, Operation.PREFILL): 1.0},
+            max_rows={Operation.PREFILL: 16},
+        ),
+    )
+    raw = (("hidden", Dtype.BF16, (5, 4, 256), Codec.RAW),)
+    assert sender.decode(frame(Operation.PREFILL, raw), 0).plan.rows == PROMPTS
+    with pytest.raises(FrameRefusedError, match="payload_mismatch"):
+        sender.decode(frame(Operation.PREFILL, (GAIN, EXACT, SYMBOLS)), 0)
+
+
+@pytest.mark.unit
+@pytest.mark.assertion("ACODEC-4")
+def test_codec_plan_graph_count_counts_only_coded_side_operation_pairs(tmp_path):
+    """CodecPlan.graph_count counts graphs from the coded (side, operation) pairs in steps: symmetric body plans match
+    both sides across every operation, and asymmetric plans count only the pairs each side codes."""
+    folder = state_folder(tmp_path, PRO_0813_CUTS)
+    symmetric = CodecPlan(
+        folder=folder,
+        receive=4,
+        send=10,
+        embedding=None,
+        steps={
+            (Side.DECODE, Operation.PREFILL): 1.0,
+            (Side.DECODE, Operation.DECODE): 0.3,
+            (Side.ENCODE, Operation.PREFILL): 1.0,
+            (Side.ENCODE, Operation.DECODE): 0.2,
+        },
+        max_rows={Operation.PREFILL: 16, Operation.DECODE: 4},
+    )
+    asymmetric = dataclasses.replace(
+        symmetric,
+        steps={(Side.DECODE, Operation.PREFILL): 1.0, (Side.ENCODE, Operation.DECODE): 0.2},
+    )
+    assert symmetric.graph_count() == 6
+    assert asymmetric.graph_count() == 3
