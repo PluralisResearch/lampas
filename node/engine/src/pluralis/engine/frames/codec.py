@@ -51,7 +51,7 @@ from pluralis.contracts.frame import (
 from pluralis.contracts.limits import CLOCK32_MAX
 from pluralis.contracts.plan import Operation, Plan
 from pluralis.contracts.stamps import StageStamp
-from pluralis.engine.frames.activation import PLANES
+from pluralis.engine.frames.activation import PLANES, Side
 from pluralis.engine.frames.activation_cuda import ActivationCodec
 from pluralis.engine.frames.table_ans import HEAD_BYTES as STREAM_HEAD_BYTES
 from pluralis.engine.frames.timings import FrameMarks
@@ -182,7 +182,7 @@ class FrameCodec:
             return {}
         carried = None if taps is None or self._spec.tap_shape is None else _marked(taps, plan)
         activation = self._activation
-        if activation is None or not activation.codes(plan.operation):
+        if activation is None or not activation.codes(Side.ENCODE, plan.operation):
             return {HIDDEN: hidden} if carried is None else {HIDDEN: hidden, TAPS: carried}
         exact, coded = _split_positions(plan)
         payload: dict[str, Tensor | CodedTensor] = {}
@@ -324,7 +324,7 @@ class FrameCodec:
         shape, dtype, tap_shape = self._spec.position_shape, self._spec.position_dtype, self._spec.tap_shape
         tapped = sum(row.tap_count for row in plan.rows)
         taps = () if tap_shape is None or tapped == 0 else ((TAPS, dtype, (tapped, *tap_shape), Codec.RAW),)
-        if self._activation is None or not self._activation.codes(plan.operation):
+        if self._activation is None or not self._activation.codes(Side.DECODE, plan.operation):
             return ((HIDDEN, dtype, (positions, *shape), Codec.RAW), *taps)
         exact, coded = _split_positions(plan)
         layout: list[tuple[str, Dtype, tuple[int, ...], Codec]] = []

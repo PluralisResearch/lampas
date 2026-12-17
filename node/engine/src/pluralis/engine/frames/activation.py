@@ -33,12 +33,6 @@ def widths(rows: int) -> tuple[int, ...]:
     return WIDTHS[: last + 1]
 
 
-def graph_count(sides: int, max_rows: Mapping[Operation, int]) -> int:
-    """The graphs a stage's codec holds: one for each of its `sides`, each operation it codes and each width that
-    operation's frames meet."""
-    return sides * sum(len(widths(rows)) for rows in max_rows.values())
-
-
 def cut_file(cut: int) -> str:
     """The name of cut `cut`'s state file, as the codec team's fit writes it."""
     return f"b{cut}.pt"
@@ -64,6 +58,12 @@ class Side(StrEnum):
 
     ENCODE = "encode"
     DECODE = "decode"
+
+
+def graph_count(steps: Collection[tuple[Side, Operation]], max_rows: Mapping[Operation, int]) -> int:
+    """The graphs a stage's codec holds: one for each coded `(side, operation)` pair in `steps` and each width that
+    operation's frames meet."""
+    return sum(len(widths(max_rows[operation])) for _, operation in steps)
 
 
 def stage_cuts(layers: range, layer_count: int) -> tuple[int | None, int | None]:
@@ -107,7 +107,7 @@ class CodecPlan:
         return state_files(cuts, embedding=self.embedding)
 
     def graph_count(self) -> int:
-        return graph_count((self.receive is not None) + (self.send is not None), self.max_rows)
+        return graph_count(self.steps, self.max_rows)
 
 
 def codec_plan(
